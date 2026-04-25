@@ -28,11 +28,7 @@ const progressColor = (val: number) => {
 
 const Projects = () => {
   return (
-    <div className="min-h-screen bg-background font-body">
-      <DashboardSidebar />
-      <main className="mr-64 p-6 lg:p-8 transition-all duration-300">
-        <DashboardHeader />
-        <div className="space-y-6">
+    <div className="space-y-6">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-xl font-heading font-bold text-foreground">إدارة المشاريع</h2>
@@ -108,8 +104,6 @@ const Projects = () => {
             ))}
           </div>
         </div>
-      </main>
-    </div>
   );
 };
 

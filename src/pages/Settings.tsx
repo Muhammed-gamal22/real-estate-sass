@@ -9,11 +9,7 @@ import { Building2, Globe, Bell, Shield, Palette } from "lucide-react";
 
 const Settings = () => {
   return (
-    <div className="min-h-screen bg-background font-body">
-      <DashboardSidebar />
-      <main className="mr-64 p-6 lg:p-8 transition-all duration-300">
-        <DashboardHeader />
-        <div className="space-y-6">
+    <div className="space-y-6">
           <div>
             <h2 className="text-xl font-heading font-bold text-foreground">الإعدادات</h2>
             <p className="text-sm text-muted-foreground mt-1">إدارة إعدادات المنصة</p>
@@ -147,9 +143,8 @@ const Settings = () => {
               </div>
             </TabsContent>
           </Tabs>
-        </div>
-      </main>
     </div>
+
   );
 };
 

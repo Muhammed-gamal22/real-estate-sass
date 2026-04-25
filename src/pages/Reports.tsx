@@ -44,11 +44,7 @@ const stats = [
 
 const Reports = () => {
   return (
-    <div className="min-h-screen bg-background font-body">
-      <DashboardSidebar />
-      <main className="mr-64 p-6 lg:p-8 transition-all duration-300">
-        <DashboardHeader />
-        <div className="space-y-6">
+    <div className="space-y-6">
           <div>
             <h2 className="text-xl font-heading font-bold text-foreground">التقارير والتحليلات</h2>
             <p className="text-sm text-muted-foreground mt-1">نظرة شاملة على أداء المنصة</p>
@@ -169,9 +165,7 @@ const Reports = () => {
               </div>
             </TabsContent>
           </Tabs>
-        </div>
-      </main>
-    </div>
+     </div>
   );
 };
 
