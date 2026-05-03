@@ -3,6 +3,9 @@ import DashboardHeader from "@/components/DashboardHeader";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Plus, Calendar, MapPin, Building2, Users } from "lucide-react";
+import { openModal } from "@/store/modalReducer/modalReducer";
+import { useDispatch } from "react-redux";
+import AddNewProject from "@/modals/AddNewProject";
 
 const projects = [
   { id: 1, name: "مشروع واحة النرجس", location: "الرياض، حي النرجس", units: 120, sold: 89, progress: 74, status: "قيد التنفيذ", startDate: "2024-01", endDate: "2025-06", manager: "م. خالد العمري", budget: "45,000,000" },
@@ -27,14 +30,17 @@ const progressColor = (val: number) => {
 };
 
 const Projects = () => {
+  const dispatch = useDispatch()
+
   return (
+    <>
     <div className="space-y-6">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-xl font-heading font-bold text-foreground">إدارة المشاريع</h2>
               <p className="text-sm text-muted-foreground mt-1">{projects.length} مشاريع</p>
             </div>
-            <Button className="gap-2"><Plus className="w-4 h-4" />مشروع جديد</Button>
+            <Button onClick={() => dispatch(openModal())} className="gap-2"><Plus className="w-4 h-4" />مشروع جديد</Button>
           </div>
 
           {/* Stats */}
@@ -104,6 +110,8 @@ const Projects = () => {
             ))}
           </div>
         </div>
+        <AddNewProject/>
+        </>
   );
 };
 

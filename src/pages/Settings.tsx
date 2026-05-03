@@ -5,9 +5,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Building2, Globe, Bell, Shield, Palette } from "lucide-react";
+import { Building2, Bell, Shield, Palette } from "lucide-react";
+import { useState } from "react";
 
 const Settings = () => {
+  const [selectedColorIndex,setSelectedColorIndex] = useState(0)
   return (
     <div className="space-y-6">
           <div>
@@ -135,7 +137,11 @@ const Settings = () => {
                     <p className="text-sm font-medium text-foreground mb-3">اللون الرئيسي</p>
                     <div className="flex gap-3">
                       {["bg-[hsl(215,80%,52%)]", "bg-[hsl(152,60%,42%)]", "bg-[hsl(280,60%,55%)]", "bg-[hsl(30,85%,55%)]", "bg-[hsl(0,72%,51%)]"].map((color, i) => (
-                        <button key={i} className={`w-8 h-8 rounded-full ${color} ${i === 0 ? "ring-2 ring-offset-2 ring-primary" : ""}`} />
+                        <button onClick={()=>{
+                          setSelectedColorIndex(i)
+                          document.documentElement.style.setProperty("--primary", color.split("").slice(8, color.length-2).join(""));
+                          document.documentElement.style.setProperty("--sidebar-primary", color.split("").slice(8, color.length-2).join(""));
+                        }} key={i} className={`w-8 h-8 rounded-full ${color} ${i === selectedColorIndex ? "ring-2 ring-offset-2 ring-primary" : ""}`} />
                       ))}
                     </div>
                   </div>

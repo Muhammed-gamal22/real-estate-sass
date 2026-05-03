@@ -131,26 +131,5 @@
 
 
 
-.image-gallery {
-  height: 100%;
-}
-
-.image-gallery-content {
-  height: 100%;
-}
-
-.image-gallery-slide-wrapper {
-  height: 100%;
-}
-
-.image-gallery-slides {
-  height: 100%;
-}
-
-.image-gallery-slide img {
-  height: 100%;
-  width: 100%;
-  object-fit: cover;
-}
 
 
