@@ -144,6 +144,8 @@ const Settings = () => {
                         }} key={i} className={`w-8 h-8 rounded-full ${color} ${i === selectedColorIndex ? "ring-2 ring-offset-2 ring-primary" : ""}`} />
                       ))}
                     </div>
+
+                    
                   </div>
                 </div>
               </div>
