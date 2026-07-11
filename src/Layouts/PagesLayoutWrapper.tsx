@@ -15,9 +15,9 @@ const PagesLayoutWrapper = () => {
       localStorage.setItem("token", token);
       // navigate(`/companies/${params.id}`, { replace: true });
     }
-    if(!token){
-      navigate(`/login/${params.id}`);
-    }
+    // if(!token){
+    //   navigate(`/login/${params.id}`);
+    // }
   }, [params.id]);
 
   
