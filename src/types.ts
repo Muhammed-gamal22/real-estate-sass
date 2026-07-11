@@ -14,3 +14,7 @@ export type PropertyType = {
 export type ChildrenType = {
     children: React.ReactNode
 }
+export interface ErrorResponse {
+    status: string;
+    message: string;
+  }

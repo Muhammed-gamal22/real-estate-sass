@@ -4,24 +4,25 @@ import {
   ChevronLeft
 } from "lucide-react";
 import { useState } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate, useLocation, useParams } from "react-router-dom";
 
-const menuItems = [
-  { icon: LayoutDashboard, label: "لوحة التحكم", path: "/" },
-  { icon: Building2, label: "العقارات", path: "/properties" },
-  { icon: FolderKanban, label: "المشاريع", path: "/projects" },
-  { icon: Home, label: "الوحدات", path: "/units" },
-  { icon: Users, label: "العملاء المحتملين", path: "/leads" },
-  { icon: UserCog, label: "المستخدمين", path: "/users" },
-  { icon: BarChart3, label: "التقارير", path: "/reports" },
-  { icon: Settings, label: "الإعدادات", path: "/settings" },
-];
 
 const DashboardSidebar = () => {
+  const {id} = useParams()
   const [collapsed, setCollapsed] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
-
+  const menuItems = [
+    { icon: LayoutDashboard, label: "لوحة التحكم", path: `/companies/${id}` },
+    { icon: Building2, label: "العقارات", path: `/companies/${id}/properties` },
+    { icon: FolderKanban, label: "المشاريع", path:`/companies/${id}/projects`},
+    { icon: Home, label: "الوحدات", path: `/companies/${id}/units` },
+    { icon: Users, label: "العملاء المحتملين", path: `/companies/${id}/leads` },
+    { icon: UserCog, label: "المستخدمين", path: `/companies/${id}/users` },
+    { icon: BarChart3, label: "التقارير", path: `/companies/${id}/reports` },
+    { icon: Settings, label: "الإعدادات", path: `/companies/${id}/settings` },
+  ];
+  
   return (
     <aside
       className={`fixed top-0 right-0 h-screen bg-sidebar text-sidebar-foreground flex flex-col transition-all duration-300 z-50 ${
@@ -30,7 +31,8 @@ const DashboardSidebar = () => {
     >
       {/* Logo */}
       <div className="flex items-center gap-3 px-5 py-6 border-b border-sidebar-border">
-        <div className="w-10 h-10 rounded-xl stat-gradient-blue flex items-center justify-center shrink-0 cursor-pointer" onClick={() => navigate("/")}>
+        <div className="w-10 h-10 rounded-xl stat-gradient-blue flex items-center justify-center shrink-0 cursor-pointer" onClick={
+          () => navigate("/")}>
           <Building2 className="w-5 h-5 text-primary-foreground" />
         </div>
         {!collapsed && (
@@ -48,7 +50,7 @@ const DashboardSidebar = () => {
           return (
             <button
               key={item.label}
-              onClick={() => navigate(item.path)}
+              onClick={() => navigate(item.path,{replace:true})}
               className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                 isActive
                   ? "bg-sidebar-primary text-sidebar-primary-foreground"

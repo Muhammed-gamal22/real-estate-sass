@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useParams } from "react-router-dom";
 import Index from "./pages/Index";
 import Properties from "./pages/Properties/Properties";
 import Projects from "./pages/Projects";
@@ -17,27 +17,33 @@ import store from "./store/store";
 import Property from "./pages/Property/Property";
 import PagesLayoutWrapper from "./Layouts/PagesLayoutWrapper";
 import EditProperty from "./pages/EditProperty/EditProperty";
+import Login from "./pages/auth/Login";
+import { useTokenStore } from "./store/services/token-store";
+import { Navigate } from "react-router-dom";
 const queryClient = new QueryClient();
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <Provider store={store}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
+const App = () => {
+  const { token } = useTokenStore();
+  return (
+    <QueryClientProvider client={queryClient}>
+      <Provider store={store}>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
         <Routes>
-        <Route element={<PagesLayoutWrapper />}>
-          <Route path="/" element={<Index />} />
-          <Route path="/properties" element={<Properties />} />
-          <Route path="/property/:id" element={<Property />} />
-          <Route path="/property/:id/edit/*" element={<EditProperty />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/units" element={<Units />} />
-          <Route path="/leads" element={<Leads />} />
-          <Route path="/users" element={<UsersPage />} />
-          <Route path="/reports" element={<Reports />} />
-          <Route path="/settings" element={<Settings />} />
+        <Route path="/login/:id" element={ <Login/>} />
+        <Route path="companies/:id"  element={<PagesLayoutWrapper />}>
+          <Route index  element={<Index />} />
+          <Route path="properties" element={<Properties />} />
+          <Route path="property/:id" element={<Property />} />
+          <Route path="property/:id/edit/*" element={<EditProperty />} />
+          <Route path="projects" element={<Projects />} />
+          <Route path="units" element={<Units />} />
+          <Route path="leads" element={<Leads />} />
+          <Route path="users" element={<UsersPage />} />
+          <Route path="reports" element={<Reports />} />
+          <Route path="settings" element={<Settings />} />
           <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
@@ -45,6 +51,7 @@ const App = () => (
     </TooltipProvider>
     </Provider>
   </QueryClientProvider>
-);
+  );
+};
 
 export default App;

@@ -5,7 +5,6 @@ import { useState } from "react";
 import "swiper/css";
 import "swiper/css/thumbs";
 
-
 const images = [
   "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=400&h=250&fit=crop",
   "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=400&h=250&fit=crop",
