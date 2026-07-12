@@ -19,7 +19,6 @@ import PagesLayoutWrapper from "./Layouts/PagesLayoutWrapper";
 import EditProperty from "./pages/EditProperty/EditProperty";
 import Login from "./pages/auth/Login";
 import { useTokenStore } from "./store/services/token-store";
-import { Navigate } from "react-router-dom";
 import DashboardRedirect from "./pages/auth/DashboardRedirect";
 import LoginRedirect from "./pages/auth/LoginRedirect";
 const queryClient = new QueryClient();
@@ -27,7 +26,6 @@ const queryClient = new QueryClient();
 const App = () => {
   const { token } = useTokenStore();
   const isAuthenticated = !!token;
-  console.log(isAuthenticated);
   return (
     <QueryClientProvider client={queryClient}>
       <Provider store={store}>

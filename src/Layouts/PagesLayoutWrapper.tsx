@@ -1,9 +1,8 @@
 import React from 'react'
 import DashboardHeader from '@/components/DashboardHeader'
 import DashboardSidebar from '@/components/DashboardSidebar'
-import { Outlet, useNavigate, useParams } from 'react-router-dom'
-import { useEffect } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Outlet } from 'react-router-dom'
+
 
 const PagesLayoutWrapper = () => {
   return (
