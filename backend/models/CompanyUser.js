@@ -38,8 +38,7 @@ const CompanyUserSchema = new mongoose.Schema({
         this.user_password = await bcrypt.hash(this.user_password, 12);
     });
     CompanyUserSchema.methods.comparePassword = async function(candidatePassword) {
-        return candidatePassword === this.user_password;
-        // return await bcrypt.compare(candidatePassword, this.user_password);
+        return await bcrypt.compare(candidatePassword, this.user_password);
     };
 const CompanyUser = mongoose.model("CompanyUser",CompanyUserSchema);
 module.exports = CompanyUser;

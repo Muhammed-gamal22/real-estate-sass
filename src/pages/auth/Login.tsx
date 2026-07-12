@@ -76,11 +76,11 @@ export default function Login() {
     <div className="flex min-h-screen items-center justify-center bg-muted/40 px-4">
       <Card className="w-full max-w-md shadow-xl">
         <CardHeader className="space-y-2 text-center">
-          <CardTitle className="text-3xl flex flex-col items-center justify-center font-bold">
+          <CardTitle className="text-2xl flex gap-2 flex-col items-center justify-center font-bold">
             <img
-              src="/akar.png"
+              src="../public/building-2.png"
               alt="Logo"
-              className="h-20 w-20 object-contain"
+              className="h-10 w-10 object-contain"
             />
             <h2>Admin Login</h2>
           </CardTitle>
