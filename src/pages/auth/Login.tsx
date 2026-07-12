@@ -12,32 +12,39 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useMutation } from "@tanstack/react-query";
 import { postData } from "@/services/services";
-import { Navigate, useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
  import { useTokenStore } from "@/store/services/token-store";
 import { toast } from "sonner";
+import { useEffect } from "react";
 import { AxiosError } from "axios";
 import { ErrorResponse } from "@/types";
 
 type LoginForm = {
   user_email: string;
   user_password: string;
+  company_id: string;
 };
 
 export default function Login() {
+  const { setToken } = useTokenStore();
+  const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const { setToken ,token } = useTokenStore();
-  const { id } = useParams();
-  if (token) {
-    return <Navigate to={`/companies/${id}`} replace />;
+  const params = useParams();
+  useEffect(() => {
+  const token = searchParams.get("token");
+    if (token) {
+       localStorage.setItem("token", token);
+       setToken(token);
   }
- 
+}, [params.id]);
+
   const { mutate ,isPending} = useMutation({
-    mutationFn: async (data: LoginForm) => postData("/headquarters/login", data),
+    mutationFn: async (data: LoginForm) => postData("/auth/login", data),
     onSuccess: (response) => {
       localStorage.setItem("token", response.token);
        if(response.token){
         setToken(response.token);
-        navigate("/hq");
+        // navigate("/hq");
        }
       
     },
@@ -53,11 +60,16 @@ export default function Login() {
     defaultValues: {
       user_email: "",
       user_password: "",
+      company_id: "",
     },
   });
 
   const onSubmit = async (data: LoginForm) => {
-    // await mutate(data);
+    console.log(params?.id);
+     await mutate({
+      ...data,
+      company_id: params?.id || "",
+     });
   };
 
   return (
@@ -131,7 +143,7 @@ export default function Login() {
               className="w-full"
               disabled={isSubmitting}
             >
-              {/* {isPending ? "جاري تسجيل الدخول..." : "تسجيل الدخول"} */}
+              {isPending ? "جاري تسجيل الدخول..." : "تسجيل الدخول"}
             </Button>
           </form>
         </CardContent>

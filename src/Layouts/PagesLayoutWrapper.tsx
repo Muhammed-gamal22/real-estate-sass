@@ -6,21 +6,6 @@ import { useEffect } from 'react'
 import { useSearchParams } from 'react-router-dom'
 
 const PagesLayoutWrapper = () => {
-  const [searchParams] = useSearchParams();
-  const navigate = useNavigate();
-  const params = useParams();
-  useEffect(() => {
-    const token = searchParams.get("token");
-    if (token) {
-      localStorage.setItem("token", token);
-      // navigate(`/companies/${params.id}`, { replace: true });
-    }
-    // if(!token){
-    //   navigate(`/login/${params.id}`);
-    // }
-  }, [params.id]);
-
-  
   return (
     <div className="min-h-screen  bg-background font-body">
       <DashboardSidebar />

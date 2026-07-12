@@ -3,7 +3,7 @@ const AppError = require('./utils/appError');
 const globalAppError =  require("./controller/errorController")
 const authRouter = require("./routes/authRouter");
 const app = express();
-const cors = require("cors");
+const cors =require("cors")
 app.use(express.json());
 app.use(cors());
 app.use("/auth",authRouter);
