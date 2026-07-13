@@ -65,7 +65,6 @@ export default function Login() {
   });
 
   const onSubmit = async (data: LoginForm) => {
-    console.log(params?.id);
      await mutate({
       ...data,
       company_id: params?.id || "",
