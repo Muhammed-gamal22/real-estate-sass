@@ -12,9 +12,11 @@ exports.companyUserLogin = catchAsync(async (req, res, next) => {
      if (!user_email || !user_password ) {
         return next(new AppError("Please provide email and password", 400));
      }
+
+     
      
      if(!companyUser || !(await companyUser.comparePassword(user_password))) {
-      return next(new AppError("Invalid email or password", 401));
+      return next(new AppError("Invalid email or password or company id", 401));
     }
      if(!companyUser){
         return next(new AppError("Unauthorized", 401));
