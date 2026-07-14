@@ -29,30 +29,30 @@ const App = () => {
   return (
     <QueryClientProvider client={queryClient}>
       <Provider store={store}>
-      <TooltipProvider>
-        <Toaster />
-        <Sonner />
-        <BrowserRouter>
-        <Routes>
-        <Route path="/login/:id" element={ isAuthenticated ? <DashboardRedirect /> : <Login/>} />
-        <Route path="companies/:id"  element={isAuthenticated ? <PagesLayoutWrapper /> : <LoginRedirect />}>
-          <Route index  element={<Index />} />
-          <Route path="properties" element={<Properties />} />
-          <Route path="property/:id" element={<Property />} />
-          <Route path="property/:id/edit/*" element={<EditProperty />} />
-          <Route path="projects" element={<Projects />} />
-          <Route path="units" element={<Units />} />
-          <Route path="leads" element={<Leads />} />
-          <Route path="users" element={<UsersPage />} />
-          <Route path="reports" element={<Reports />} />
-          <Route path="settings" element={<Settings />} />
-          <Route path="*" element={<NotFound />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
-    </Provider>
-  </QueryClientProvider>
+        <TooltipProvider>
+          <Toaster />
+          <Sonner />
+          <BrowserRouter>
+            <Routes>
+              <Route path="/login/:id" element={isAuthenticated ? <DashboardRedirect /> : <Login />} />
+              <Route path="companies/:id" element={isAuthenticated ? <PagesLayoutWrapper /> : <LoginRedirect />}>
+                <Route index element={<Index />} />
+                <Route path="properties" element={<Properties />} />
+                <Route path="property/:id" element={<Property />} />
+                <Route path="property/:id/edit/*" element={<EditProperty />} />
+                <Route path="projects" element={<Projects />} />
+                <Route path="units" element={<Units />} />
+                <Route path="leads" element={<Leads />} />
+                <Route path="users" element={<UsersPage />} />
+                <Route path="reports" element={<Reports />} />
+                <Route path="settings" element={<Settings />} />
+                <Route path="*" element={<NotFound />} />
+              </Route>
+            </Routes>
+          </BrowserRouter>
+        </TooltipProvider>
+      </Provider>
+    </QueryClientProvider>
   );
 };
 

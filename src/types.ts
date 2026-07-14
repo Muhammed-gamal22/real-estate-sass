@@ -1,6 +1,6 @@
 export type PropertyType = {
-    id:number,
-    "property-name": string, 
+    id: number,
+    "property-name": string,
     "location": string,
     "property-type": string,
     beds: number,
@@ -8,7 +8,7 @@ export type PropertyType = {
     area: number,
     price: number,
     status: string,
-    image:string
+    image: string
 }
 
 export type ChildrenType = {
@@ -17,4 +17,18 @@ export type ChildrenType = {
 export interface ErrorResponse {
     status: string;
     message: string;
-  }
+}
+export interface ProjectType {
+    _id: string,
+    company_id: string,
+    project_name: string,
+    project_location: string,
+    project_delivery_date: string,
+    num_of_units: number,
+    location_lat: number,
+    location_lng: number,
+    project_budget: number,
+    project_status: string,
+    num_of_sold_units: number,
+    project_manager: string,
+}

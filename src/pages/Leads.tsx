@@ -25,79 +25,79 @@ const stageColors: Record<string, string> = {
 
 const Leads = () => {
   return (
-        <div className="space-y-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <h2 className="text-xl font-heading font-bold text-foreground">العملاء المحتملين</h2>
-              <p className="text-sm text-muted-foreground mt-1">{leads.length} عميل</p>
-            </div>
-            <Button className="gap-2"><Plus className="w-4 h-4" />إضافة عميل</Button>
-          </div>
-
-          {/* Pipeline Stats */}
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">
-            {["جديد", "متابعة", "تفاوض", "مغلق", "ملغي"].map(stage => (
-              <div key={stage} className="glass-card rounded-xl p-4 text-center">
-                <p className="text-2xl font-heading font-bold text-foreground">{leads.filter(l => l.stage === stage).length}</p>
-                <span className={`inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium border mt-1 ${stageColors[stage]}`}>{stage}</span>
-              </div>
-            ))}
-          </div>
-
-          {/* Search */}
-          <div className="glass-card rounded-xl p-4 flex items-center gap-3">
-            <div className="flex items-center gap-2 bg-background border border-border rounded-lg px-3 py-2 flex-1">
-              <Search className="w-4 h-4 text-muted-foreground" />
-              <input type="text" placeholder="بحث بالاسم أو الهاتف..." className="bg-transparent text-sm outline-none w-full placeholder:text-muted-foreground" />
-            </div>
-            <Button variant="outline" size="sm" className="gap-2"><Filter className="w-4 h-4" />فلترة</Button>
-          </div>
-
-          {/* Leads Table */}
-          <div className="glass-card rounded-xl overflow-hidden">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-border bg-muted/30">
-                  <th className="text-right py-3 px-4 text-muted-foreground font-medium">العميل</th>
-                  <th className="text-right py-3 px-4 text-muted-foreground font-medium">التواصل</th>
-                  <th className="text-right py-3 px-4 text-muted-foreground font-medium">العقار</th>
-                  <th className="text-right py-3 px-4 text-muted-foreground font-medium">المصدر</th>
-                  <th className="text-right py-3 px-4 text-muted-foreground font-medium">المرحلة</th>
-                  <th className="text-right py-3 px-4 text-muted-foreground font-medium">التاريخ</th>
-                  <th className="text-right py-3 px-4 text-muted-foreground font-medium">إجراء</th>
-                </tr>
-              </thead>
-              <tbody>
-                {leads.map(lead => (
-                  <tr key={lead.id} className="border-b border-border/50 hover:bg-muted/50 transition-colors">
-                    <td className="py-3 px-4">
-                      <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-lg stat-gradient-blue flex items-center justify-center text-primary-foreground font-heading font-bold text-sm">
-                          {lead.name.charAt(0)}
-                        </div>
-                        <div>
-                          <p className="font-medium text-foreground">{lead.name}</p>
-                          <p className="text-xs text-muted-foreground">{lead.notes}</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="py-3 px-4">
-                      <div className="flex items-center gap-2">
-                        <button className="w-7 h-7 rounded-lg bg-success/10 flex items-center justify-center text-success hover:bg-success/20"><Phone className="w-3.5 h-3.5" /></button>
-                        <button className="w-7 h-7 rounded-lg bg-info/10 flex items-center justify-center text-info hover:bg-info/20"><Mail className="w-3.5 h-3.5" /></button>
-                      </div>
-                    </td>
-                    <td className="py-3 px-4 text-muted-foreground">{lead.property}</td>
-                    <td className="py-3 px-4 text-muted-foreground">{lead.source}</td>
-                    <td className="py-3 px-4"><span className={`px-2.5 py-0.5 rounded-full text-xs font-medium border ${stageColors[lead.stage]}`}>{lead.stage}</span></td>
-                    <td className="py-3 px-4 text-muted-foreground text-xs">{lead.date}</td>
-                    <td className="py-3 px-4"><button className="text-muted-foreground hover:text-foreground"><MoreVertical className="w-4 h-4" /></button></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <div>
+          <h2 className="text-xl font-heading font-bold text-foreground">العملاء المحتملين</h2>
+          <p className="text-sm text-muted-foreground mt-1">{leads.length} عميل</p>
         </div>
+        <Button className="gap-2"><Plus className="w-4 h-4" />إضافة عميل</Button>
+      </div>
+
+      {/* Pipeline Stats */}
+      <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">
+        {["جديد", "متابعة", "تفاوض", "مغلق", "ملغي"].map(stage => (
+          <div key={stage} className="glass-card rounded-xl p-4 text-center">
+            <p className="text-2xl font-heading font-bold text-foreground">{leads.filter(l => l.stage === stage).length}</p>
+            <span className={`inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium border mt-1 ${stageColors[stage]}`}>{stage}</span>
+          </div>
+        ))}
+      </div>
+
+      {/* Search */}
+      <div className="glass-card rounded-xl p-4 flex items-center gap-3">
+        <div className="flex items-center gap-2 bg-background border border-border rounded-lg px-3 py-2 flex-1">
+          <Search className="w-4 h-4 text-muted-foreground" />
+          <input type="text" placeholder="بحث بالاسم أو الهاتف..." className="bg-transparent text-sm outline-none w-full placeholder:text-muted-foreground" />
+        </div>
+        <Button variant="outline" size="sm" className="gap-2"><Filter className="w-4 h-4" />فلترة</Button>
+      </div>
+
+      {/* Leads Table */}
+      <div className="glass-card rounded-xl overflow-hidden">
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="border-b border-border bg-muted/30">
+              <th className="text-right py-3 px-4 text-muted-foreground font-medium">العميل</th>
+              <th className="text-right py-3 px-4 text-muted-foreground font-medium">التواصل</th>
+              <th className="text-right py-3 px-4 text-muted-foreground font-medium">العقار</th>
+              <th className="text-right py-3 px-4 text-muted-foreground font-medium">المصدر</th>
+              <th className="text-right py-3 px-4 text-muted-foreground font-medium">المرحلة</th>
+              <th className="text-right py-3 px-4 text-muted-foreground font-medium">التاريخ</th>
+              <th className="text-right py-3 px-4 text-muted-foreground font-medium">إجراء</th>
+            </tr>
+          </thead>
+          <tbody>
+            {leads.map(lead => (
+              <tr key={lead.id} className="border-b border-border/50 hover:bg-muted/50 transition-colors">
+                <td className="py-3 px-4">
+                  <div className="flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-lg stat-gradient-blue flex items-center justify-center text-primary-foreground font-heading font-bold text-sm">
+                      {lead.name.charAt(0)}
+                    </div>
+                    <div>
+                      <p className="font-medium text-foreground">{lead.name}</p>
+                      <p className="text-xs text-muted-foreground">{lead.notes}</p>
+                    </div>
+                  </div>
+                </td>
+                <td className="py-3 px-4">
+                  <div className="flex items-center gap-2">
+                    <button className="w-7 h-7 rounded-lg bg-success/10 flex items-center justify-center text-success hover:bg-success/20"><Phone className="w-3.5 h-3.5" /></button>
+                    <button className="w-7 h-7 rounded-lg bg-info/10 flex items-center justify-center text-info hover:bg-info/20"><Mail className="w-3.5 h-3.5" /></button>
+                  </div>
+                </td>
+                <td className="py-3 px-4 text-muted-foreground">{lead.property}</td>
+                <td className="py-3 px-4 text-muted-foreground">{lead.source}</td>
+                <td className="py-3 px-4"><span className={`px-2.5 py-0.5 rounded-full text-xs font-medium border ${stageColors[lead.stage]}`}>{lead.stage}</span></td>
+                <td className="py-3 px-4 text-muted-foreground text-xs">{lead.date}</td>
+                <td className="py-3 px-4"><button className="text-muted-foreground hover:text-foreground"><MoreVertical className="w-4 h-4" /></button></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
   );
 };
 
