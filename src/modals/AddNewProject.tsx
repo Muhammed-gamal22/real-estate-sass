@@ -1,6 +1,5 @@
 import CustomInput from '@/customs/Input'
 import ModalLayout from '@/Layouts/ModalLayout'
-import { closeModal } from '@/store/modalReducer/modalReducer'
 import { DialogDescription, DialogTitle } from '@radix-ui/react-dialog'
 import { useDispatch, useSelector } from 'react-redux'
 import { FormProvider, useForm } from 'react-hook-form'
@@ -9,16 +8,38 @@ import SelectBox from '@/customs/SelectBox'
 import { InputFile } from '@/customs/InputFile'
 import { DialogFooter } from '@/components/ui/dialog'
 import { Home } from 'lucide-react'
+import { useModalStore } from '@/store/models/model-store'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { getData, postData } from '@/services/services'
+import { ProjectType } from '@/types'
 
 const AddNewProject = () => {
-  const dispatch = useDispatch()
-  const isOpen = useSelector((state: { modal: { isOpen: boolean } }) => state.modal.isOpen);
+  const queryClient = useQueryClient()
+  const { isOpenProjectModal, closeProjectModal } = useModalStore();
+  const { data: resData } = useQuery({
+    queryKey: ["project-status"],
+    queryFn: () => getData("projects/status"),
+  })
+
+  const { mutate, isPending } = useMutation({
+    mutationFn: (data: any) => postData("projects", data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["projects"] })
+      closeProjectModal()
+    }
+  })
+
+  const PROJECT_STATUS = resData?.status.map((item: string) => ({
+    value: item,
+    label: item
+  }))
   const methods = useForm({
     mode: "onChange",
     defaultValues: {
       "project_name": "",
       "project_location": "",
       "project_delivery_date": "",
+      "project_start_date": "",
       "num_of_units": 0,
       "location_lat": 0,
       "location_lng": 0,
@@ -28,34 +49,16 @@ const AddNewProject = () => {
       "project_manager": ""
     },
   });
-  const onOpenChange = () => {
-    dispatch(closeModal())
+  // const onOpenChange = () => {
+  //   dispatch(closeModal())
+  // }
+  const onSubmit = (data: ProjectType) => {
+    mutate(data)
   }
-  const onSubmit = (data: any) => {
-    console.log(data)
-  }
-
-
-
-  const PROJECT_STATUS = [
-    {
-      value: "1",
-      label: "قيد التنفيذ"
-    },
-    {
-      value: "2",
-      label: "مكتمل"
-    },
-    {
-      value: "3",
-      label: "تخطيط"
-    }
-  ]
-
 
 
   return (
-    <ModalLayout open={isOpen} onOpenChange={onOpenChange} className="max-w-2xl w-full">
+    <ModalLayout open={isOpenProjectModal} onOpenChange={closeProjectModal} className="max-w-2xl w-full">
       <FormProvider  {...methods}>
         <form onSubmit={methods.handleSubmit(onSubmit)}>
           <div className='max-h-[600px] overflow-y-auto'>
@@ -95,9 +98,36 @@ const AddNewProject = () => {
                 </div>
                 <div className='grid  w-full grid-cols-4 gap-4'>
                   <div className='col-span-1'>
-                    <CustomInput className='w-full' type="date" name="project_delivery_date" placeholder="تاريخ التسليم" rules={{ required: "هذا الحقل مطلوب" }} />
+                    <CustomInput className='w-full' type="date" name="project_start_date"
+                      placeholder="تاريخ البدء" rules={{
+                        required: "هذا الحقل مطلوب", validate: (value) => {
+                          const selectedDate = new Date(value);
+                          const today = new Date();
+                          selectedDate.setHours(0, 0, 0, 0);
+                          today.setHours(0, 0, 0, 0);
+                          return (
+                            selectedDate >= today ||
+                            "تاريخ بداية المشروع لا يمكن أن يكون في الماضي"
+                          );
+                        },
+                      }}
+                    />
                   </div>
-                  <div className='col-span-3'>
+                  <div className='col-span-1'>
+                    <CustomInput className='w-full' type="date" name="project_delivery_date" placeholder="تاريخ التسليم" rules={{
+                      required: "هذا الحقل مطلوب",
+                      validate: (value) => {
+                        const startDate = methods.getValues("project_start_date");
+
+                        return (
+                          new Date(value) > new Date(startDate) ||
+                          "تاريخ التسليم يجب أن يكون بعد تاريخ بداية المشروع"
+                        );
+                      },
+
+                    }} />
+                  </div>
+                  <div className='col-span-2'>
                     <CustomInput className='w-full' type="number" name="project_budget" placeholder="ميزانية المشروع" rules={{ required: "هذا الحقل مطلوب" }} />
                   </div>
                 </div>
@@ -114,11 +144,11 @@ const AddNewProject = () => {
                 className='bg-primary text-white px-4 py-2 rounded-lg'
                 type="submit">إضافة المشروع</CustomButton>
               <CustomButton
+                type='button'
                 className='bg-secondary hover:text-white border-card-foreground text-card-foreground px-4 py-2 rounded-lg'
-                onClick={onOpenChange}>إلغاء</CustomButton>
+                onClick={closeProjectModal}>إلغاء</CustomButton>
             </div>
           </DialogFooter>
-
         </form>
       </FormProvider>
     </ModalLayout>

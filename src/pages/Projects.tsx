@@ -3,12 +3,13 @@ import DashboardHeader from "@/components/DashboardHeader";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Plus, Calendar, MapPin, Building2, Users } from "lucide-react";
-import { openModal } from "@/store/modalReducer/modalReducer";
 import { useDispatch } from "react-redux";
 import AddNewProject from "@/modals/AddNewProject";
 import Project from "./Projects/Project";
 import { useQuery } from "@tanstack/react-query";
 import { getData } from "@/services/services";
+import { useModalStore } from "@/store/models/model-store";
+import CustomButton from "@/customs/Button";
 // const projects = [
 //   { id: 1, name: "مشروع واحة النرجس", location: "الرياض، حي النرجس", units: 120, sold: 89, progress: 74, status: "قيد التنفيذ", startDate: "2024-01", endDate: "2025-06", manager: "م. خالد العمري", budget: "45,000,000" },
 //   { id: 2, name: "أبراج الروضة السكنية", location: "جدة، حي الروضة", units: 200, sold: 156, progress: 92, status: "قيد التنفيذ", startDate: "2023-06", endDate: "2025-03", manager: "م. سعد الحربي", budget: "120,000,000" },
@@ -17,11 +18,14 @@ import { getData } from "@/services/services";
 //   { id: 5, name: "مشروع بوابة مكة", location: "مكة المكرمة، الشوقية", units: 80, sold: 5, progress: 15, status: "تخطيط", startDate: "2025-01", endDate: "2027-06", manager: "م. ناصر القحطاني", budget: "60,000,000" },
 // ];
 const Projects = () => {
+  const { isOpenProjectModal, openProjectModal, closeProjectModal } = useModalStore();
   const { data: resData, isLoading } = useQuery({
     queryKey: ['projects'],
     queryFn: () => getData("/projects"),
   })
   const projects = resData?.projects || []
+
+
   return (
     <>
       <div className="space-y-6">
@@ -30,7 +34,10 @@ const Projects = () => {
             <h2 className="text-xl font-heading font-bold text-foreground">إدارة المشاريع</h2>
             {/* <p className="text-sm text-muted-foreground mt-1">{projects.length} مشاريع</p> */}
           </div>
-          {/* <Button onClick={() => dispatch(openModal())} className="gap-2"><Plus className="w-4 h-4" />مشروع جديد</Button> */}
+          <CustomButton onClick={() => openProjectModal()} className="gap-2">
+            <Plus className="w-4 h-4" />
+            مشروع جديد
+          </CustomButton>
         </div>
 
         {/* Stats */}

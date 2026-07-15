@@ -26,6 +26,7 @@ export interface ProjectType {
     project_delivery_date: string,
     num_of_units: number,
     location_lat: number,
+    project_start_date: string,
     location_lng: number,
     project_budget: number,
     project_status: string,

@@ -8,16 +8,20 @@ const statusColor: Record<string, string> = {
     "متوقف": "bg-destructive/10 text-destructive border-destructive/20",
 };
 
-// const progressColor = (val: number) => {
-//   if (val >= 80) return "bg-success";
-//   if (val >= 50) return "bg-info";
-//   if (val >= 25) return "bg-warning";
-//   return "bg-muted-foreground";
-// };
+const progressColor = (val: number) => {
+    if (val >= 80) return "bg-success";
+    if (val >= 50) return "bg-info";
+    if (val >= 25) return "bg-warning";
+    return "bg-muted-foreground";
+};
 
 
 
 const Project = ({ project }: { project: ProjectType }) => {
+    const progress =
+        project.num_of_units > 0
+            ? Math.round((project.num_of_sold_units / project.num_of_units) * 100)
+            : 0;
     return (
         <div key={project._id} className="glass-card rounded-xl p-5 hover:shadow-md transition-shadow cursor-pointer">
             <div className="flex items-start justify-between mb-3">
@@ -51,15 +55,15 @@ const Project = ({ project }: { project: ProjectType }) => {
                 </div>
             </div>
 
-            {/* <div className="space-y-2">
+            <div className="space-y-2">
                 <div className="flex items-center justify-between text-sm">
                     <span className="text-muted-foreground">نسبة الإنجاز</span>
-                    <span className="font-heading font-bold text-foreground">{project.progress}%</span>
+                    <span className="font-heading font-bold text-foreground">{progress}%</span>
                 </div>
                 <div className="w-full h-2 bg-muted rounded-full overflow-hidden">
-                    <div className={`h-full rounded-full transition-all ${progressColor(project.progress)}`} style={{ width: `${project.progress}%` }} />
+                    <div className={`h-full rounded-full transition-all ${progressColor(progress)}`} style={{ width: `${progress}%` }} />
                 </div>
-            </div> */}
+            </div>
 
             <div className="flex items-center justify-between mt-4 pt-3 border-t border-border">
                 <span className="text-xs text-muted-foreground">المدير: {project.project_manager}</span>

@@ -13,7 +13,7 @@ import { Label } from "@/components/ui/label";
 import { useMutation } from "@tanstack/react-query";
 import { postData } from "@/services/services";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
- import { useTokenStore } from "@/store/services/token-store";
+import { useTokenStore } from "@/store/services/token-store";
 import { toast } from "sonner";
 import { useEffect } from "react";
 import { AxiosError } from "axios";
@@ -31,25 +31,25 @@ export default function Login() {
   const navigate = useNavigate();
   const params = useParams();
   useEffect(() => {
-  const token = searchParams.get("token");
+    const token = searchParams.get("token");
     if (token) {
-       localStorage.setItem("token", token);
-       setToken(token);
-  }
-}, [params.id]);
+      localStorage.setItem("token", token);
+      setToken(token);
+    }
+  }, [params.id]);
 
-  const { mutate ,isPending} = useMutation({
+  const { mutate, isPending } = useMutation({
     mutationFn: async (data: LoginForm) => postData("/auth/login", data),
     onSuccess: (response) => {
       localStorage.setItem("token", response.token);
-       if(response.token){
+      if (response.token) {
         setToken(response.token);
         // navigate("/hq");
-       }
-      
+      }
+
     },
     onError: (error: AxiosError<ErrorResponse>) => {
-        toast.error(error?.response?.data?.message || error.message);
+      toast.error(error?.response?.data?.message || error.message);
     },
   });
   const {
@@ -65,10 +65,10 @@ export default function Login() {
   });
 
   const onSubmit = async (data: LoginForm) => {
-     await mutate({
+    await mutate({
       ...data,
       company_id: params?.id || "",
-     });
+    });
   };
 
   return (
@@ -77,7 +77,7 @@ export default function Login() {
         <CardHeader className="space-y-2 text-center">
           <CardTitle className="text-2xl flex gap-2 flex-col items-center justify-center font-bold">
             <img
-              src="../public/building-2.png"
+              src="/building-2.png"
               alt="Logo"
               className="h-10 w-10 object-contain"
             />

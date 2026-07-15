@@ -7,7 +7,7 @@ const projectSchema = new mongoose.Schema({
   project_name: { type: String, required: true, trim: true, unique: true },
   project_status: {
     type: String,
-    enums: ["قيد التنفيذ", "مكتمل", "تخطيط"],
+    enum: ["قيد التنفيذ", "مكتمل", "تخطيط"],
     default: "قيد التنفيذ"
   },
   project_location: { type: String, required: true, trim: true },
@@ -41,14 +41,31 @@ const projectSchema = new mongoose.Schema({
       validator: function (value) {
         return value <= this.num_of_units;
       },
-      message: "عدد الوحدات المباعة لا يمكن أن يكون أكبر من إجمالي عدد الوحدات"
+      message: "The number of units sold cannot exceed the total number of units."
+    }
+  },
+  project_start_date: {
+    type: Date,
+    required: true,
+    validate: {
+      validator: function (value) {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        return value >= today;
+      },
+      message: "تاريخ بداية المشروع لا يمكن أن يكون في الماضي"
     }
   },
 
   project_delivery_date: {
     type: Date,
     required: true,
-    default: Date.now()
+    validate: {
+      validator: function (value) {
+        return value > this.project_start_date;
+      },
+      message: "تاريخ التسليم يجب أن يكون بعد تاريخ بداية المشروع"
+    }
   },
   project_manager: {
     type: String,

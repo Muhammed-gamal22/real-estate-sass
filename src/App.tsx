@@ -13,7 +13,6 @@ import Reports from "./pages/Reports";
 import Settings from "./pages/Settings";
 import NotFound from "./pages/NotFound";
 import { Provider } from "react-redux";
-import store from "./store/store";
 import Property from "./pages/Property/Property";
 import PagesLayoutWrapper from "./Layouts/PagesLayoutWrapper";
 import EditProperty from "./pages/EditProperty/EditProperty";
@@ -28,30 +27,28 @@ const App = () => {
   const isAuthenticated = !!token;
   return (
     <QueryClientProvider client={queryClient}>
-      <Provider store={store}>
-        <TooltipProvider>
-          <Toaster />
-          <Sonner />
-          <BrowserRouter>
-            <Routes>
-              <Route path="/login/:id" element={isAuthenticated ? <DashboardRedirect /> : <Login />} />
-              <Route path="companies/:id" element={isAuthenticated ? <PagesLayoutWrapper /> : <LoginRedirect />}>
-                <Route index element={<Index />} />
-                <Route path="properties" element={<Properties />} />
-                <Route path="property/:id" element={<Property />} />
-                <Route path="property/:id/edit/*" element={<EditProperty />} />
-                <Route path="projects" element={<Projects />} />
-                <Route path="units" element={<Units />} />
-                <Route path="leads" element={<Leads />} />
-                <Route path="users" element={<UsersPage />} />
-                <Route path="reports" element={<Reports />} />
-                <Route path="settings" element={<Settings />} />
-                <Route path="*" element={<NotFound />} />
-              </Route>
-            </Routes>
-          </BrowserRouter>
-        </TooltipProvider>
-      </Provider>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <Routes>
+            <Route path="/login/:id" element={isAuthenticated ? <DashboardRedirect /> : <Login />} />
+            <Route path="companies/:id" element={isAuthenticated ? <PagesLayoutWrapper /> : <LoginRedirect />}>
+              <Route index element={<Index />} />
+              <Route path="properties" element={<Properties />} />
+              <Route path="property/:id" element={<Property />} />
+              <Route path="property/:id/edit/*" element={<EditProperty />} />
+              <Route path="projects" element={<Projects />} />
+              <Route path="units" element={<Units />} />
+              <Route path="leads" element={<Leads />} />
+              <Route path="users" element={<UsersPage />} />
+              <Route path="reports" element={<Reports />} />
+              <Route path="settings" element={<Settings />} />
+              <Route path="*" element={<NotFound />} />
+            </Route>
+          </Routes>
+        </BrowserRouter>
+      </TooltipProvider>
     </QueryClientProvider>
   );
 };
