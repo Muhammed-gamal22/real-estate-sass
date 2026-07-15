@@ -21,6 +21,15 @@ exports.getAllProjects = catchAsync(async (req, res, next) => {
     })
 })
 
+exports.getProject = catchAsync(async (req, res, next) => {
+    const { id } = req.params;
+    const project = await Project.findById(id);
+    res.status(200).json({
+        status: "success",
+        project
+    })
+})
+
 exports.deleteProject = catchAsync(async (req, res, next) => {
     const { id } = req.params;
     const project = await Project.findByIdAndDelete(id);

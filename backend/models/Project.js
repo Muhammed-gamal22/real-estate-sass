@@ -11,11 +11,6 @@ const projectSchema = new mongoose.Schema({
     default: "قيد التنفيذ"
   },
   project_location: { type: String, required: true, trim: true },
-  num_of_units: {
-    type: Number,
-    required: true,
-    default: 0
-  },
   location_lat: {
     type: Number,
     required: true,
@@ -31,10 +26,23 @@ const projectSchema = new mongoose.Schema({
     required: true,
     default: 0
   },
+  num_of_units: {
+    type: Number,
+    required: true,
+    min: 0,
+    default: 0
+  },
   num_of_sold_units: {
     type: Number,
     required: true,
-    default: 0
+    min: 0,
+    default: 0,
+    validate: {
+      validator: function (value) {
+        return value <= this.num_of_units;
+      },
+      message: "عدد الوحدات المباعة لا يمكن أن يكون أكبر من إجمالي عدد الوحدات"
+    }
   },
 
   project_delivery_date: {
