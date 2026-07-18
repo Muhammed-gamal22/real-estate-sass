@@ -3,12 +3,14 @@ const AppError = require('./utils/appError');
 const globalAppError = require("./controller/errorController")
 const authRouter = require("./routes/authRouter");
 const projectRouter = require("./routes/projectRouter.js")
+const unitRouter = require("./routes/unitRouter.js")
 const app = express();
 const cors = require("cors")
 app.use(express.json());
 app.use(cors());
 app.use("/projects", projectRouter);
 app.use("/auth", authRouter);
+app.use("/units", unitRouter);
 app.use((req, res, next) => {
     next(new AppError(`can't find ${req.originalUrl} on this server`, 404));
 })

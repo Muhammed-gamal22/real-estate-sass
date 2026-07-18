@@ -3,6 +3,7 @@ import DashboardHeader from "@/components/DashboardHeader";
 import { Button } from "@/components/ui/button";
 import { Plus, Search, Filter, Home, Bed, Bath, Maximize } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import CustomTable from "@/customs/CustomTable";
 
 const units = [
   { id: "U-001", name: "وحدة A-101", project: "واحة النرجس", floor: 1, type: "شقة", beds: 3, baths: 2, area: 165, price: "750,000", status: "متاح" },
@@ -56,7 +57,8 @@ const Units = () => {
             </TabsList>
             {["all", "available", "reserved", "sold"].map(tab => (
               <TabsContent key={tab} value={tab}>
-                <div className="glass-card rounded-xl overflow-hidden">
+                <CustomTable data={[]} columns={[]} />
+                {/* <div className="glass-card rounded-xl overflow-hidden">
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="border-b border-border bg-muted/30">
@@ -85,7 +87,7 @@ const Units = () => {
                       ))}
                     </tbody>
                   </table>
-                </div>
+                </div> */}
               </TabsContent>
             ))}
           </Tabs>
