@@ -92,10 +92,6 @@ const AddNewProject = () => {
                   <CustomInput type='number' className='w-[15%]' name='location_lat' placeholder='خطوط العرض' rules={{ required: "هذا الحقل مطلوب" }} />
                   <CustomInput type='number' className='w-[15%]' name='location_lng' placeholder='خطوط الطول' rules={{ required: "هذا الحقل مطلوب" }} />
                 </div>
-                <div className='grid grid-cols-2 gap-4'>
-                  <CustomInput type="number" name="num_of_units" placeholder="اجمالى الوحدات " rules={{ required: "هذا الحقل مطلوب" }} />
-                  <CustomInput type="number" name="num_of_sold_units" placeholder="الوحدات المباعة" rules={{ required: "هذا الحقل مطلوب" }} />
-                </div>
                 <div className='grid  w-full grid-cols-4 gap-4'>
                   <div className='col-span-1'>
                     <CustomInput className='w-full' type="date" name="project_start_date"
@@ -126,9 +122,6 @@ const AddNewProject = () => {
                       },
 
                     }} />
-                  </div>
-                  <div className='col-span-2'>
-                    <CustomInput className='w-full' type="number" name="project_budget" placeholder="ميزانية المشروع" rules={{ required: "هذا الحقل مطلوب" }} />
                   </div>
                 </div>
                 <div>

@@ -7,6 +7,8 @@ import CustomTable from "@/customs/CustomTable";
 import { useQuery } from "@tanstack/react-query";
 import { getData } from "@/services/services";
 import { useState } from "react";
+import { useModalStore } from "@/store/models/model-store";
+import AddNewUnit from "@/modals/AddNewUnit";
 
 const units = [
   { id: "U-001", name: "وحدة A-101", project: "واحة النرجس", floor: 1, type: "شقة", beds: 3, baths: 2, area: 165, price: "750,000", status: "متاح" },
@@ -27,8 +29,9 @@ const statusColor: Record<string, string> = {
 
 const Units = () => {
   const [pageIndex, setPageIndex] = useState(0)
+  const { openUnitModal } = useModalStore()
   const { data: dataRes = { units: [], totalPages: 0 }, isLoading } = useQuery({
-    queryKey: ["all-units", pageIndex],
+    queryKey: ["units", pageIndex],
     queryFn: () => getData("/units", {
       page: pageIndex + 1,
       limit: 10,
@@ -74,7 +77,7 @@ const Units = () => {
           <h2 className="text-xl font-heading font-bold text-foreground">إدارة الوحدات</h2>
           {/* <p className="text-sm text-muted-foreground mt-1">{units.length} وحدة</p> */}
         </div>
-        <Button className="gap-2"><Plus className="w-4 h-4" />إضافة وحدة</Button>
+        <Button onClick={openUnitModal} className="gap-2"><Plus className="w-4 h-4" />إضافة وحدة</Button>
       </div>
 
       {/* Stats */}
@@ -144,6 +147,7 @@ const Units = () => {
           </TabsContent>
         ))}
       </Tabs>
+      <AddNewUnit />
     </div>
   );
 };

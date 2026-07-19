@@ -33,3 +33,13 @@ export interface ProjectType {
     num_of_sold_units: number,
     project_manager: string,
 }
+export interface UnitType {
+    _id: string,
+    company_id: string,
+    project_name: string,
+    unit_name: string,
+    unit_status: string,
+    unit_type: string,
+    unit_space: string,
+    unit_price: string,
+}

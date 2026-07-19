@@ -21,29 +21,6 @@ const projectSchema = new mongoose.Schema({
     required: true,
     default: 0
   },
-  project_budget: {
-    type: Number,
-    required: true,
-    default: 0
-  },
-  num_of_units: {
-    type: Number,
-    required: true,
-    min: 0,
-    default: 0
-  },
-  num_of_sold_units: {
-    type: Number,
-    required: true,
-    min: 0,
-    default: 0,
-    validate: {
-      validator: function (value) {
-        return value <= this.num_of_units;
-      },
-      message: "The number of units sold cannot exceed the total number of units."
-    }
-  },
   project_start_date: {
     type: Date,
     required: true,

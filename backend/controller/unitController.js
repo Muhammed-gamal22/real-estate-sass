@@ -1,7 +1,8 @@
+const { default: mongoose } = require("mongoose");
+const Project = require("../models/Project");
 const Unit = require("../models/Unit");
 const catchAsync = require("../utils/catchAsync");
 exports.addUnit = catchAsync(async (req, res, next) => {
-    console.log(req.companyUser.company_id);
     const count_documents = await Unit.countDocuments({
         company_id: req.companyUser.company_id
     }) + 1;
@@ -14,6 +15,17 @@ exports.addUnit = catchAsync(async (req, res, next) => {
     res.status(201).json({
         status: "success",
         data: newUnit
+    })
+})
+
+
+exports.getProjectNames = catchAsync(async (req, res, next) => {
+    const projects = await Project.find({
+        company_id: req.companyUser.company_id
+    }).select("project_name").select("-__v")
+    res.status(200).json({
+        status: "success",
+        project_names: projects.map((project) => project.project_name)
     })
 })
 
@@ -37,5 +49,20 @@ exports.getAllUnits = catchAsync(async (req, res, next) => {
         status: "success",
         totalPages,
         units
+    })
+})
+exports.deleteUnit = catchAsync(async (req, res, next) => {
+    const { id } = req.params;
+    const unit = await Unit.findByIdAndDelete(id);
+    res.status(200).json({
+        status: "success",
+        unit
+    })
+})
+exports.getUnitStatus = catchAsync(async (req, res, next) => {
+    const units = Unit.schema.path('unit_status').enumValues
+    res.status(200).json({
+        status: "success",
+        unit_status: units
     })
 })
