@@ -1,11 +1,15 @@
 const Unit = require("../models/Unit");
 const catchAsync = require("../utils/catchAsync");
 exports.addUnit = catchAsync(async (req, res, next) => {
-    const count_documents = await Unit.countDocuments() + 1;
+    console.log(req.companyUser.company_id);
+    const count_documents = await Unit.countDocuments({
+        company_id: req.companyUser.company_id
+    }) + 1;
     const unit_number = `U-00${count_documents}`;
     const newUnit = await Unit.create({
         unit_number,
-        ...req.body
+        company_id: req.companyUser.company_id,
+        ...req.body,
     });
     res.status(201).json({
         status: "success",
@@ -14,21 +18,21 @@ exports.addUnit = catchAsync(async (req, res, next) => {
 })
 
 exports.getAllUnits = catchAsync(async (req, res, next) => {
-    const queryObj = {...req.query};
-    let totalPages=0;
-    const excludeFields = ["page","limit"];
+    const queryObj = { ...req.query, company_id: req.companyUser.company_id };
+    let totalPages = 0;
+    const excludeFields = ["page", "limit"];
     excludeFields.forEach((el) => delete queryObj[el]);
-    const page =req.query.page * 1 || 1;
+    const page = req.query.page * 1 || 1;
     const limit = req.query.limit * 1 || 100;
-    const skip = (page - 1 ) * limit;
-    let units = await Unit.find(queryObj).sort({created_at: -1}).skip(skip).limit(limit).select("-__v")
-    if(req.query.page){
+    const skip = (page - 1) * limit;
+    let units = await Unit.find(queryObj).sort({ created_at: -1 }).skip(skip).limit(limit).select("-__v")
+    if (req.query.page) {
         const allUnits = await Unit.countDocuments(queryObj);
         totalPages = Math.ceil(allUnits / limit);
-        if(skip>=allUnits){
-            return res.status(404).json({message:"No units found"})
+        if (skip >= allUnits) {
+            return res.status(404).json({ message: "No units found" })
         }
-     }
+    }
     res.status(200).json({
         status: "success",
         totalPages,

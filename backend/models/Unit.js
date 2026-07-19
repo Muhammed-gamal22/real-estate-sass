@@ -1,30 +1,38 @@
 const mongoose = require("mongoose");
 const unitSchema = new mongoose.Schema({
-    unit_number:{
-        type:String,
-        required:[true,"unit number is required"]
+    company_id: {
+        type: String,
+        required: [true, "company id is required"]
     },
-    unit_name:{
-        type:String,
-        required:[true,"unit name is required"]
+    unit_number: {
+        type: String,
+        required: [true, "unit number is required"]
     },
-    project_name:{
-        type:String,
-        required:[true,"project name is required"]
+    unit_name: {
+        type: String,
+        required: [true, "unit name is required"]
     },
-    unit_type:{
-        type:String,
-        required:[true,"unit type is required"]
+    project_name: {
+        type: String,
+        required: [true, "project name is required"]
     },
-    unit_space:{
-        type:String,
-        required:[true,"unit space is required"]
+    unit_type: {
+        type: String,
+        required: [true, "unit type is required"]
     },
-    unit_status:{
-        type:String,
-        required:[true,"unit status is required"],
-        enum:["مباع","محجوز","متاح"]
+    unit_space: {
+        type: String,
+        required: [true, "unit space is required"]
+    },
+    unit_price: {
+        type: Number,
+        required: [true, "unit price is required"]
+    },
+    unit_status: {
+        type: String,
+        required: [true, "unit status is required"],
+        enum: ["مباع", "محجوز", "متاح"]
     }
 })
-const Unit = mongoose.model("Unit",unitSchema)
+const Unit = mongoose.model("Unit", unitSchema)
 module.exports = Unit

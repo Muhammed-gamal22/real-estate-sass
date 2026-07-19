@@ -13,46 +13,46 @@ api.interceptors.request.use((config) => {
   }
   return config;
 });
-export const getData = async(url:string,queryObj?:Object)=>{
-  try{
-    const response = await api.get(url,queryObj ? { params: queryObj } : undefined)
+export const getData = async (url: string, queryObj?: Object) => {
+  try {
+    const response = await api.get(url, queryObj ? { params: queryObj } : undefined)
     return response.data
-  }catch(error){
+  } catch (error) {
     console.log(error)
   }
 }
 
 
-export const postData = async (url:string,data:Object)=>{
-  try{
-    const response = await api.post(url,data)
+export const postData = async (url: string, data: Object) => {
+  try {
+    const response = await api.post(url, data)
     console.log(response.data)
     return response.data
-  }catch(error){
+  } catch (error) {
     throw error;
   }
 }
-export const putData = async (url:string,data:Object)=>{
-  try{
-    const response = await api.put(url,data)
+export const putData = async (url: string, data: Object) => {
+  try {
+    const response = await api.put(url, data)
     return response.data
-  }catch(error){
+  } catch (error) {
     console.log(error)
   }
 }
-export const patchData = async (url:string,data:Object)=>{
-  try{
-    const response = await api.patch(url,data)
+export const patchData = async (url: string, data: Object) => {
+  try {
+    const response = await api.patch(url, data)
     return response.data
-  }catch(error){
+  } catch (error) {
     console.log(error)
   }
 }
-export const  deleteData = async(url:string)=>{
-  try{
+export const deleteData = async (url: string) => {
+  try {
     const response = await api.delete(url)
     return response.data
-  }catch(error){
+  } catch (error) {
     console.log(error)
   }
 }

@@ -4,6 +4,9 @@ import { Button } from "@/components/ui/button";
 import { Plus, Search, Filter, Home, Bed, Bath, Maximize } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import CustomTable from "@/customs/CustomTable";
+import { useQuery } from "@tanstack/react-query";
+import { getData } from "@/services/services";
+import { useState } from "react";
 
 const units = [
   { id: "U-001", name: "وحدة A-101", project: "واحة النرجس", floor: 1, type: "شقة", beds: 3, baths: 2, area: 165, price: "750,000", status: "متاح" },
@@ -23,42 +26,92 @@ const statusColor: Record<string, string> = {
 };
 
 const Units = () => {
+  const [pageIndex, setPageIndex] = useState(0)
+  const { data: dataRes = { units: [], totalPages: 0 }, isLoading } = useQuery({
+    queryKey: ["all-units", pageIndex],
+    queryFn: () => getData("/units", {
+      page: pageIndex + 1,
+      limit: 10,
+    })
+  })
+  const { units, totalPages } = dataRes;
+  const columns = [
+    {
+      accessorKey: "unit_number",
+      header: "رقم الوحدة",
+    },
+    {
+      accessorKey: "unit_name",
+      header: "الاسم",
+    },
+    {
+      accessorKey: "project_name",
+      header: "المشروع",
+    },
+    {
+      accessorKey: "unit_type",
+      header: "النوع",
+    },
+    {
+      accessorKey: "unit_space",
+      header: "المساحة",
+    },
+    {
+      accessorKey: "unit_price",
+      header: "السعر",
+    },
+    {
+      accessorKey: "unit_status",
+      header: "الحالة",
+    },
+  ]
+
+
   return (
     <div className="space-y-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <h2 className="text-xl font-heading font-bold text-foreground">إدارة الوحدات</h2>
-              <p className="text-sm text-muted-foreground mt-1">{units.length} وحدة</p>
-            </div>
-            <Button className="gap-2"><Plus className="w-4 h-4" />إضافة وحدة</Button>
-          </div>
+      <div className="flex items-center justify-between">
+        <div>
+          <h2 className="text-xl font-heading font-bold text-foreground">إدارة الوحدات</h2>
+          {/* <p className="text-sm text-muted-foreground mt-1">{units.length} وحدة</p> */}
+        </div>
+        <Button className="gap-2"><Plus className="w-4 h-4" />إضافة وحدة</Button>
+      </div>
 
-          {/* Stats */}
-          <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-            {[
-              { label: "إجمالي الوحدات", value: units.length, color: "text-foreground" },
-              { label: "متاحة", value: units.filter(u => u.status === "متاح").length, color: "text-success" },
-              { label: "محجوزة", value: units.filter(u => u.status === "محجوز").length, color: "text-warning" },
-              { label: "مباعة", value: units.filter(u => u.status === "مباع").length, color: "text-destructive" },
-            ].map(s => (
-              <div key={s.label} className="glass-card rounded-xl p-4 text-center">
-                <p className={`text-2xl font-heading font-bold ${s.color}`}>{s.value}</p>
-                <p className="text-sm text-muted-foreground">{s.label}</p>
-              </div>
-            ))}
+      {/* Stats */}
+      <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
+        {[
+          { label: "إجمالي الوحدات", value: units.length, color: "text-foreground" },
+          { label: "متاحة", value: units.filter(u => u.status === "متاح").length, color: "text-success" },
+          { label: "محجوزة", value: units.filter(u => u.status === "محجوز").length, color: "text-warning" },
+          { label: "مباعة", value: units.filter(u => u.status === "مباع").length, color: "text-destructive" },
+        ].map(s => (
+          <div key={s.label} className="glass-card rounded-xl p-4 text-center">
+            <p className={`text-2xl font-heading font-bold ${s.color}`}>{s.value}</p>
+            <p className="text-sm text-muted-foreground">{s.label}</p>
           </div>
+        ))}
+      </div>
 
-          <Tabs defaultValue="all" dir="rtl">
-            <TabsList>
-              <TabsTrigger value="all">الكل</TabsTrigger>
-              <TabsTrigger value="available">متاح</TabsTrigger>
-              <TabsTrigger value="reserved">محجوز</TabsTrigger>
-              <TabsTrigger value="sold">مباع</TabsTrigger>
-            </TabsList>
-            {["all", "available", "reserved", "sold"].map(tab => (
-              <TabsContent key={tab} value={tab}>
-                <CustomTable data={[]} columns={[]} />
-                {/* <div className="glass-card rounded-xl overflow-hidden">
+      <Tabs defaultValue="all" dir="rtl">
+        <TabsList>
+          <TabsTrigger value="all">الكل</TabsTrigger>
+          <TabsTrigger value="available">متاح</TabsTrigger>
+          <TabsTrigger value="reserved">محجوز</TabsTrigger>
+          <TabsTrigger value="sold">مباع</TabsTrigger>
+        </TabsList>
+        {["all", "available", "reserved", "sold"].map(tab => (
+          <TabsContent key={tab} value={tab}>
+            <CustomTable
+              columns={columns}
+              data={units}
+              onPageChange={(page) => {
+                setPageIndex(page)
+              }}
+              pageSize={10}
+              totalPages={totalPages}
+              pageIndex={pageIndex}
+            />
+            {/* <div className="glass-card rounded-xl overflow-hidden">
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="border-b border-border bg-muted/30">
@@ -88,10 +141,10 @@ const Units = () => {
                     </tbody>
                   </table>
                 </div> */}
-              </TabsContent>
-            ))}
-          </Tabs>
-        </div>
+          </TabsContent>
+        ))}
+      </Tabs>
+    </div>
   );
 };
 

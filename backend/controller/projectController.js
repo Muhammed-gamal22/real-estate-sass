@@ -1,6 +1,7 @@
 const { default: mongoose } = require("mongoose");
 const Project = require("../models/Project");
 const AppError = require("../utils/appError");
+const Unit = require("../models/Unit");
 const catchAsync = require("../utils/catchAsync");
 exports.createProject = catchAsync(async (req, res, next) => {
     if (req.body.num_of_sold_units > req.body.num_of_units) {
@@ -23,13 +24,43 @@ exports.createProject = catchAsync(async (req, res, next) => {
 })
 
 exports.getAllProjects = catchAsync(async (req, res, next) => {
-    const projects = await Project.find({
+    const units = await Unit.find({
         company_id: req.companyUser.company_id
     })
-    res.status(200).json({
-        status: "success",
-        projects
-    })
+    const [projects, projectsCount] = await Unit.aggregate(
+        [
+            {
+                $match: {
+                    company_id: req.companyUser.company_id,
+
+                }
+            },
+            {
+                $group: {
+                    _id: "$project_name",
+                    totalUnits: { $sum: 1 },
+                    soldUnits: { $sum: { $cond: [{ $eq: ["$unit_status", "مباع"] }, 1, 0] } },
+                }
+
+            },
+            {
+                $project: {
+                    project_name: "$_id",
+                    totalUnits: 1,
+                    soldUnits: 1,
+                    progress: { $round: [{ $multiply: [{ $divide: ["$soldUnits", "$totalUnits"] }, 100] }, 2] }
+                }
+            }
+        ]
+    )
+    console.log(projects);
+    // const projects = await Project.find({
+    //     company_id: req.companyUser.company_id
+    // })
+    // res.status(200).json({
+    //     status: "success",
+    //     projects
+    // })
 })
 
 
