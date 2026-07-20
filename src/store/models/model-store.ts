@@ -7,5 +7,4 @@ export const useModalStore = create<ModalStoreProps>((set) => ({
     closeProjectModal: () => set({ isOpenProjectModal: false }),
     openUnitModal: () => set({ isOpenUnitModal: true }),
     closeUnitModal: () => set({ isOpenUnitModal: false }),
-
 }))

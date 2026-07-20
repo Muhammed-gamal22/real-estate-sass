@@ -53,12 +53,7 @@ const Units = () => {
   })
 
 
-  const { data: projectStaticsRes } = useQuery({
-    queryKey: ["project-statics"],
-    queryFn: () => getData("/projects/get-project-statics")
-  })
 
-  console.log(projectStaticsRes)
 
 
   const unitsStatics = unitStaticsRes?.unitStatics || []
