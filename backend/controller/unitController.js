@@ -66,3 +66,67 @@ exports.getUnitStatus = catchAsync(async (req, res, next) => {
         unit_status: units
     })
 })
+exports.getSingleUnit = catchAsync(async (req, res, next) => {
+    const { id } = req.params;
+    const unit = await Unit.findById(id).select("-__v")
+    res.status(200).json({
+        status: "success",
+        unit
+    })
+})
+exports.updateUnit = catchAsync(async (req, res, next) => {
+    const { id } = req.params;
+    const unit = await Unit.findByIdAndUpdate(id, req.body, { new: true, runValidators: true });
+    res.status(200).json({
+        status: "success",
+        unit
+    })
+})
+
+exports.getUnitStatics = catchAsync(async (req, res, next) => {
+    const units = await Unit.aggregate([
+        {
+            $match: {
+                company_id: req.companyUser.company_id
+            }
+        },
+        {
+            $group: {
+                _id: "$unit_status",
+                allUnits: { $sum: 1 },
+                availableUnits: { $sum: { $cond: [{ $eq: ["$unit_status", "متاح"] }, 1, 0] } },
+                reservedUnits: { $sum: { $cond: [{ $eq: ["$unit_status", "محجوز"] }, 1, 0] } },
+                soldUnits: { $sum: { $cond: [{ $eq: ["$unit_status", "مباع"] }, 1, 0] } },
+            }
+        }
+    ])
+
+    const unitStatics = [
+        {
+            title: "إجمالي الوحدات",
+            count: units[0].allUnits,
+            color: "text-foreground"
+
+        },
+        {
+            title: "الوحدات المتاحة",
+            count: units[0].availableUnits,
+            color: "text-success"
+        },
+        {
+            title: "الوحدات المحجوزة",
+            count: units[0].reservedUnits,
+            color: "text-warning"
+        },
+        {
+            title: "الوحدات المباعة",
+            count: units[0].soldUnits,
+            color: "text-destructive"
+        }
+    ]
+
+    res.status(200).json({
+        status: "success",
+        unitStatics
+    })
+})

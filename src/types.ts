@@ -24,14 +24,17 @@ export interface ProjectType {
     project_name: string,
     project_location: string,
     project_delivery_date: string,
-    num_of_units: number,
     location_lat: number,
     project_start_date: string,
     location_lng: number,
     project_budget: number,
     project_status: string,
-    num_of_sold_units: number,
     project_manager: string,
+    totalUnits: number,
+    soldUnits: number,
+    progress: number,
+    totalPrice: number,
+    project: ProjectType
 }
 export interface UnitType {
     _id: string,

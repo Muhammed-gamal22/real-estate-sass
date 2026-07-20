@@ -1,9 +1,10 @@
 const express = require("express");
 const router = express.Router();
 const { protectCompanyUserLogin } = require("../controller/authController");
-const { addUnit, getAllUnits, deleteUnit, getProjectNames, getUnitStatus } = require("../controller/unitController");
-router.route("/").post(protectCompanyUserLogin, addUnit).get(protectCompanyUserLogin, getAllUnits)
-router.route("/get-project-names").get(protectCompanyUserLogin, getProjectNames)
-router.route("/get-unit-status").get(protectCompanyUserLogin, getUnitStatus)
-router.route("/:id").delete(protectCompanyUserLogin, deleteUnit);
+const { addUnit, getAllUnits, deleteUnit, getProjectNames, getUnitStatus, getSingleUnit, updateUnit, getUnitStatics } = require("../controller/unitController");
+router.route("/").post(protectCompanyUserLogin, addUnit).get(protectCompanyUserLogin, getAllUnits);
+router.route("/get-project-names").get(protectCompanyUserLogin, getProjectNames);
+router.route("/get-unit-status").get(protectCompanyUserLogin, getUnitStatus);
+router.route("/get-unit-statics").get(protectCompanyUserLogin, getUnitStatics);
+router.route("/:id").delete(protectCompanyUserLogin, deleteUnit).get(protectCompanyUserLogin, getSingleUnit).patch(protectCompanyUserLogin, updateUnit);
 module.exports = router;

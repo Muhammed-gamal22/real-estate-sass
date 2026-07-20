@@ -10,6 +10,7 @@ import { useQuery } from "@tanstack/react-query";
 import { getData } from "@/services/services";
 import { useModalStore } from "@/store/models/model-store";
 import CustomButton from "@/customs/Button";
+import { useState } from "react";
 // const projects = [
 //   { id: 1, name: "مشروع واحة النرجس", location: "الرياض، حي النرجس", units: 120, sold: 89, progress: 74, status: "قيد التنفيذ", startDate: "2024-01", endDate: "2025-06", manager: "م. خالد العمري", budget: "45,000,000" },
 //   { id: 2, name: "أبراج الروضة السكنية", location: "جدة، حي الروضة", units: 200, sold: 156, progress: 92, status: "قيد التنفيذ", startDate: "2023-06", endDate: "2025-03", manager: "م. سعد الحربي", budget: "120,000,000" },
@@ -19,11 +20,21 @@ import CustomButton from "@/customs/Button";
 // ];
 const Projects = () => {
   const { isOpenProjectModal, openProjectModal, closeProjectModal } = useModalStore();
+  const [projectId, setProjectId] = useState("")
   const { data: resData, isLoading } = useQuery({
     queryKey: ['projects'],
     queryFn: () => getData("/projects"),
   })
   const projects = resData?.projects || []
+
+
+  const { data: projectStaticsRes } = useQuery({
+    queryKey: ["project-statics"],
+    queryFn: () => getData("/projects/get-project-statics")
+  })
+
+  const projectStatics = projectStaticsRes?.projectStatics || []
+
 
 
   return (
@@ -32,7 +43,7 @@ const Projects = () => {
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-xl font-heading font-bold text-foreground">إدارة المشاريع</h2>
-            {/* <p className="text-sm text-muted-foreground mt-1">{projects.length} مشاريع</p> */}
+            <p className="text-sm text-muted-foreground mt-1">{projects.length} مشاريع</p>
           </div>
           <CustomButton onClick={() => openProjectModal()} className="gap-2">
             <Plus className="w-4 h-4" />
@@ -41,29 +52,23 @@ const Projects = () => {
         </div>
 
         {/* Stats */}
-        {/* <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="glass-card rounded-xl p-4 text-center">
-            <p className="text-3xl font-heading font-bold text-foreground">{projects.length}</p>
-            <p className="text-sm text-muted-foreground">إجمالي المشاريع</p>
-          </div>
-          <div className="glass-card rounded-xl p-4 text-center">
-            <p className="text-3xl font-heading font-bold text-info">{projects.filter(p => p.status === "قيد التنفيذ").length}</p>
-            <p className="text-sm text-muted-foreground">قيد التنفيذ</p>
-          </div>
-          <div className="glass-card rounded-xl p-4 text-center">
-            <p className="text-3xl font-heading font-bold text-success">{projects.filter(p => p.status === "مكتمل").length}</p>
-            <p className="text-sm text-muted-foreground">مكتملة</p>
-          </div>
-        </div> */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          {projectStatics.map((projectStatic) => (
+            <div className="glass-card gap-2 rounded-xl p-4 text-center">
+              <p className="text-xl font-heading font-bold text-foreground">{projectStatic.label}</p>
+              <p className={`text-md ${projectStatic.color}`} key={projectStatic.value}>{projectStatic.value}</p>
+            </div>
+          ))}
+        </div>
 
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           {projects.map((project) => (
-            <Project project={project} />
+            <Project setProjectId={setProjectId} project={project} />
           ))}
         </div>
       </div>
-      <AddNewProject />
+      <AddNewProject projectId={projectId} />
     </>
   );
 };

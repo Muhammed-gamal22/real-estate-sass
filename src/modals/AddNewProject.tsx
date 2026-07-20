@@ -10,10 +10,11 @@ import { DialogFooter } from '@/components/ui/dialog'
 import { Home } from 'lucide-react'
 import { useModalStore } from '@/store/models/model-store'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { getData, postData } from '@/services/services'
+import { getData, patchData, postData } from '@/services/services'
 import { ProjectType } from '@/types'
+import { useEffect } from 'react'
 
-const AddNewProject = () => {
+const AddNewProject = ({ projectId }: { projectId: string }) => {
   const queryClient = useQueryClient()
   const { isOpenProjectModal, closeProjectModal } = useModalStore();
   const { data: resData } = useQuery({
@@ -29,6 +30,23 @@ const AddNewProject = () => {
     }
   })
 
+  const { mutate: updateProject, isPending: isPendingUpdate } = useMutation({
+    mutationFn: (data: any) => patchData(`projects/${projectId}`, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["projects"] })
+      closeProjectModal()
+    }
+  })
+
+
+  const { data: dataRes } = useQuery({
+    queryKey: ["projects", projectId],
+    queryFn: () => getData(`projects/${projectId}`),
+    enabled: !!projectId
+  })
+
+  const project = dataRes?.project || {}
+
   const PROJECT_STATUS = resData?.status.map((item: string) => ({
     value: item,
     label: item
@@ -40,12 +58,10 @@ const AddNewProject = () => {
       "project_location": "",
       "project_delivery_date": "",
       "project_start_date": "",
-      "num_of_units": 0,
       "location_lat": 0,
       "location_lng": 0,
       "project_budget": 0,
       "project_status": "",
-      "num_of_sold_units": 0,
       "project_manager": ""
     },
   });
@@ -53,8 +69,27 @@ const AddNewProject = () => {
   //   dispatch(closeModal())
   // }
   const onSubmit = (data: ProjectType) => {
-    mutate(data)
+    if (projectId) {
+      updateProject(data)
+    } else {
+      mutate(data)
+    }
   }
+  useEffect(() => {
+    if (projectId && methods) {
+      methods.reset({
+        project_name: project.project_name,
+        project_location: project.project_location,
+        project_delivery_date: project.project_delivery_date,
+        project_start_date: project.project_start_date,
+        location_lat: project.location_lat,
+        location_lng: project.location_lng,
+        project_budget: project.project_budget,
+        project_status: project.project_status,
+        project_manager: project.project_manager,
+      })
+    }
+  }, [projectId, methods, project])
 
 
   return (

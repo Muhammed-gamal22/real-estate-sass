@@ -4,11 +4,12 @@ import { Button } from "@/components/ui/button";
 import { Plus, Search, Filter, Home, Bed, Bath, Maximize } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import CustomTable from "@/customs/CustomTable";
-import { useQuery } from "@tanstack/react-query";
-import { getData } from "@/services/services";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { deleteData, getData } from "@/services/services";
 import { useState } from "react";
 import { useModalStore } from "@/store/models/model-store";
 import AddNewUnit from "@/modals/AddNewUnit";
+import CustomButton from "@/customs/Button";
 
 const units = [
   { id: "U-001", name: "وحدة A-101", project: "واحة النرجس", floor: 1, type: "شقة", beds: 3, baths: 2, area: 165, price: "750,000", status: "متاح" },
@@ -27,12 +28,44 @@ const statusColor: Record<string, string> = {
   "مباع": "bg-destructive/10 text-destructive border-destructive/20",
 };
 
+const unitStatus = {
+  all: "الكل",
+  available: "متاح",
+  reserved: "محجوز",
+  sold: "مباع",
+}
+
 const Units = () => {
   const [pageIndex, setPageIndex] = useState(0)
   const { openUnitModal } = useModalStore()
+  const [status, setStatus] = useState<string>(unitStatus.all)
+  const queryClient = useQueryClient();
+  const [unitId, setUnitId] = useState<string>("")
+  const { mutateAsync: deleteUnit } = useMutation({
+    mutationFn: (id: string) => deleteData(`/units/${id}`),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["units", pageIndex, status] })
+    }
+  })
+  const { data: unitStaticsRes } = useQuery({
+    queryKey: ["unit-statics"],
+    queryFn: () => getData("/units/get-unit-statics")
+  })
+
+
+  const { data: projectStaticsRes } = useQuery({
+    queryKey: ["project-statics"],
+    queryFn: () => getData("/projects/get-project-statics")
+  })
+
+  console.log(projectStaticsRes)
+
+
+  const unitsStatics = unitStaticsRes?.unitStatics || []
   const { data: dataRes = { units: [], totalPages: 0 }, isLoading } = useQuery({
-    queryKey: ["units", pageIndex],
+    queryKey: ["units", pageIndex, status],
     queryFn: () => getData("/units", {
+      ...(status !== unitStatus.all && { unit_status: status }),
       page: pageIndex + 1,
       limit: 10,
     })
@@ -66,89 +99,89 @@ const Units = () => {
     {
       accessorKey: "unit_status",
       header: "الحالة",
+      cell: ({ row }) => {
+        const status = row.original.unit_status;
+        return (
+          <span className={`px-2.5 py-1 rounded-lg text-xs font-medium border ${statusColor[status]}`}>
+            {status}
+          </span>
+        );
+      },
+    },
+    {
+      accessorKey: "unit_actions",
+      header: "أجراء",
+      cell: ({ row }) => {
+        const status = row.original.unit_status;
+        return (
+          <div className="flex gap-2">
+            <button onClick={() => {
+              deleteUnit(row.original._id)
+            }} className="cursor-pointer w-[50px] rounded-lg border text-red-500 border-red-500 h-[30px] text-[10px]">حذف</button>
+            <button onClick={() => {
+              openUnitModal()
+              setUnitId(row.original._id)
+              // editUnit(row.original._id)
+            }} className="cursor-pointer w-[50px] rounded-lg border text-blue-500 border-blue-500 h-[30px] text-[10px]">تعديل</button>
+          </div>
+        );
+      },
     },
   ]
 
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h2 className="text-xl font-heading font-bold text-foreground">إدارة الوحدات</h2>
-          {/* <p className="text-sm text-muted-foreground mt-1">{units.length} وحدة</p> */}
-        </div>
-        <Button onClick={openUnitModal} className="gap-2"><Plus className="w-4 h-4" />إضافة وحدة</Button>
-      </div>
-
-      {/* Stats */}
-      <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-        {[
-          { label: "إجمالي الوحدات", value: units.length, color: "text-foreground" },
-          { label: "متاحة", value: units.filter(u => u.status === "متاح").length, color: "text-success" },
-          { label: "محجوزة", value: units.filter(u => u.status === "محجوز").length, color: "text-warning" },
-          { label: "مباعة", value: units.filter(u => u.status === "مباع").length, color: "text-destructive" },
-        ].map(s => (
-          <div key={s.label} className="glass-card rounded-xl p-4 text-center">
-            <p className={`text-2xl font-heading font-bold ${s.color}`}>{s.value}</p>
-            <p className="text-sm text-muted-foreground">{s.label}</p>
+    <>
+      <div className="space-y-6">
+        <div className="flex items-center justify-between">
+          <div>
+            <h2 className="text-xl font-heading font-bold text-foreground">إدارة الوحدات</h2>
+            <p className="text-sm text-muted-foreground mt-1">{units.length} وحدة</p>
           </div>
-        ))}
-      </div>
+          <Button onClick={() => {
+            setUnitId("")
+            openUnitModal()
+          }} className="gap-2"><Plus className="w-4 h-4" />إضافة وحدة</Button>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
+          {unitsStatics?.map((s: any) => (
+            <div key={s.title} className="glass-card rounded-xl p-4 text-center">
+              <p className={`text-2xl font-heading font-bold ${s.color}`}>{s.count}</p>
+              <p className="text-sm text-muted-foreground">{s.title}</p>
+            </div>
+          ))}
+        </div>
 
-      <Tabs defaultValue="all" dir="rtl">
-        <TabsList>
-          <TabsTrigger value="all">الكل</TabsTrigger>
-          <TabsTrigger value="available">متاح</TabsTrigger>
-          <TabsTrigger value="reserved">محجوز</TabsTrigger>
-          <TabsTrigger value="sold">مباع</TabsTrigger>
-        </TabsList>
-        {["all", "available", "reserved", "sold"].map(tab => (
-          <TabsContent key={tab} value={tab}>
-            <CustomTable
-              columns={columns}
-              data={units}
-              onPageChange={(page) => {
-                setPageIndex(page)
-              }}
-              pageSize={10}
-              totalPages={totalPages}
-              pageIndex={pageIndex}
-            />
-            {/* <div className="glass-card rounded-xl overflow-hidden">
-                  <table className="w-full text-sm">
-                    <thead>
-                      <tr className="border-b border-border bg-muted/30">
-                        <th className="text-right py-3 px-4 text-muted-foreground font-medium">رقم الوحدة</th>
-                        <th className="text-right py-3 px-4 text-muted-foreground font-medium">الاسم</th>
-                        <th className="text-right py-3 px-4 text-muted-foreground font-medium">المشروع</th>
-                        <th className="text-right py-3 px-4 text-muted-foreground font-medium">النوع</th>
-                        <th className="text-right py-3 px-4 text-muted-foreground font-medium">المساحة</th>
-                        <th className="text-right py-3 px-4 text-muted-foreground font-medium">السعر</th>
-                        <th className="text-right py-3 px-4 text-muted-foreground font-medium">الحالة</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {units
-                        .filter(u => tab === "all" || (tab === "available" && u.status === "متاح") || (tab === "reserved" && u.status === "محجوز") || (tab === "sold" && u.status === "مباع"))
-                        .map(unit => (
-                        <tr key={unit.id} className="border-b border-border/50 hover:bg-muted/50 transition-colors cursor-pointer">
-                          <td className="py-3 px-4 font-mono text-muted-foreground">{unit.id}</td>
-                          <td className="py-3 px-4 font-medium text-foreground">{unit.name}</td>
-                          <td className="py-3 px-4 text-muted-foreground">{unit.project}</td>
-                          <td className="py-3 px-4 text-muted-foreground">{unit.type}</td>
-                          <td className="py-3 px-4 text-muted-foreground">{unit.area} م²</td>
-                          <td className="py-3 px-4 font-heading font-semibold text-primary">{unit.price} ر.س</td>
-                          <td className="py-3 px-4"><span className={`px-2.5 py-0.5 rounded-full text-xs font-medium border ${statusColor[unit.status]}`}>{unit.status}</span></td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div> */}
-          </TabsContent>
-        ))}
-      </Tabs>
-      <AddNewUnit />
-    </div>
+        <Tabs defaultValue={unitStatus.all} dir="rtl">
+          <TabsList>
+            {Object.values(unitStatus).map(unitStatus => (
+              <TabsTrigger
+                key={unitStatus}
+                value={unitStatus}
+                onClick={() => setStatus(unitStatus)}
+              >{unitStatus}</TabsTrigger>
+            ))}
+          </TabsList>
+          {Object.values(unitStatus).map(tab => (
+            <TabsContent key={tab} value={tab}>
+              <CustomTable
+                columns={columns}
+                data={units}
+                onPageChange={(page) => {
+                  setPageIndex(page)
+                }}
+                pageSize={10}
+                totalPages={totalPages}
+                pageIndex={pageIndex}
+              />
+
+            </TabsContent>
+          ))}
+        </Tabs>
+
+      </div>
+      <AddNewUnit setUnitId={setUnitId} unitId={unitId} />
+    </>
   );
 };
 

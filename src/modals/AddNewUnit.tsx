@@ -10,11 +10,15 @@ import { DialogFooter } from '@/components/ui/dialog'
 import { Home } from 'lucide-react'
 import { useModalStore } from '@/store/models/model-store'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { getData, postData } from '@/services/services'
+import { getData, patchData, postData } from '@/services/services'
 import { ProjectType, UnitType } from '@/types'
+import { useEffect } from 'react'
 
 
-const AddNewUnit = () => {
+const AddNewUnit = ({ unitId, setUnitId }: {
+    unitId: string,
+    setUnitId: (unitId: string) => void
+}) => {
     const { isOpenUnitModal, closeUnitModal } = useModalStore();
     const methods = useForm({
         defaultValues: {
@@ -26,6 +30,16 @@ const AddNewUnit = () => {
             unit_price: "",
         },
     });
+
+    const { mutate: updateUnit } = useMutation({
+        mutationFn: (data: UnitType) => patchData(`units/${unitId}`, data),
+        onSuccess: () => {
+            queryClient.invalidateQueries({
+                queryKey: ["units"]
+            })
+            closeUnitModal();
+        }
+    })
     const { data: projectsNamesRes } = useQuery({
         queryKey: ["projectNames"],
         queryFn: () => getData("units/get-project-names"),
@@ -47,22 +61,60 @@ const AddNewUnit = () => {
         }
     })
     const unit_status = unitStatusRes?.unit_status || [];
-    const onSubmit = (data: UnitType) => {
-        addUnit(data);
+    const onSubmit = async (data: UnitType) => {
+        if (unitId) {
+            updateUnit(data);
+        } else {
+            addUnit(data);
+        }
     }
 
+    const { data: unitDataRes } = useQuery({
+        queryKey: ["units", unitId],
+        queryFn: () => getData(`units/${unitId}`),
+        enabled: !!unitId,
+        staleTime: 0,
+        gcTime: 0
+    });
+
+    const unitData = unitDataRes?.unit || {};
+    useEffect(() => {
+        if (unitId && unitData) {
+            methods.reset({
+                unit_name: unitData.unit_name,
+                project_name: unitData.project_name,
+                unit_status: unitData.unit_status,
+                unit_type: unitData.unit_type,
+                unit_space: unitData.unit_space,
+                unit_price: unitData.unit_price,
+            });
+        } else {
+            methods.reset({
+                unit_name: "",
+                project_name: "",
+                unit_status: "",
+                unit_type: "",
+                unit_space: "",
+                unit_price: "",
+            });
+        }
+    }, [unitData, methods]);
+
     return (
-        <ModalLayout open={isOpenUnitModal} onOpenChange={closeUnitModal} className="max-w-2xl w-full">
-            <FormProvider  {...methods}>
-                <form onSubmit={methods.handleSubmit(onSubmit)}>
+        <ModalLayout open={isOpenUnitModal} onOpenChange={() => {
+            setUnitId("");
+            closeUnitModal();
+        }} className="max-w-2xl w-full">
+            <FormProvider {...methods}>
+                <form key={unitId} onSubmit={methods.handleSubmit(onSubmit)}>
                     <div className='max-h-[600px] overflow-y-auto'>
                         <DialogTitle className='flex items-center gap-2'>
                             <div className='flex bg-primary p-2 rounded-md items-center gap-2'>
                                 <Home className='h-4 w-4 md:w-5 md:h-5 text-white ' />
                             </div>
                             <div className='flex flex-col gap-[1px]'>
-                                <h2 className='text-lg font-semibold'>إضافة وحدة جديدة</h2>
-                                <p className='text-sm text-muted-foreground'>أدخل تفاصيل الوحدة العقارية الجديدة بدقة</p>
+                                <h2 className='text-lg font-semibold'>{unitId ? "تعديل الوحدة" : "إضافة وحدة جديدة"}</h2>
+                                <p className='text-sm text-muted-foreground'>{unitId ? "تعديل تفاصيل الوحدة العقارية" : "أدخل تفاصيل الوحدة العقارية الجديدة بدقة"}</p>
                             </div>
                         </DialogTitle>
 
@@ -118,11 +170,14 @@ const AddNewUnit = () => {
                         <div className='flex justify-end w-full gap-3'>
                             <CustomButton
                                 className='bg-primary text-white px-4 py-2 rounded-lg'
-                                type="submit">إضافة الوحدة</CustomButton>
+                                type="submit">{unitId ? "تعديل الوحدة" : "إضافة الوحدة"}</CustomButton>
                             <CustomButton
                                 type='button'
                                 className='bg-secondary hover:text-white border-card-foreground text-card-foreground px-4 py-2 rounded-lg'
-                                onClick={closeUnitModal}>إلغاء</CustomButton>
+                                onClick={() => {
+                                    setUnitId("");
+                                    closeUnitModal();
+                                }}>إلغاء</CustomButton>
                         </div>
                     </DialogFooter>
                 </form>

@@ -22,45 +22,91 @@ exports.createProject = catchAsync(async (req, res, next) => {
         data: newP
     })
 })
-
 exports.getAllProjects = catchAsync(async (req, res, next) => {
+    const projects = await Project.aggregate([
+        {
+            $match: {
+                company_id: new mongoose.Types.ObjectId(req.companyUser.company_id)
+            },
+        },
+        {
+            $lookup: {
+                from: "units",
+                localField: "project_name",
+                foreignField: "project_name",
+                as: "units",
+            },
+        },
+        {
+            $project: {
+                project_name: 1,
+                project_status: 1,
+                project_location: 1,
+                project_start_date: 1,
+                project_delivery_date: 1,
+                project_manager: 1,
+                totalUnits: {
+                    $size: "$units",
+                },
 
-    // const units = await Unit.aggregate(
-    //     [
-    //         {
-    //             $match: {
-    //                 company_id: req.companyUser.company_id,
+                soldUnits: {
+                    $size: {
+                        $filter: {
+                            input: "$units",
+                            as: "unit",
+                            cond: {
+                                $eq: ["$$unit.unit_status", "مباع"],
+                            },
+                        },
+                    },
+                },
 
-    //             }
-    //         },
-    //         {
-    //             $group: {
-    //                 _id: "$project_name",
-    //                 totalUnits: { $sum: 1 },
-    //                 soldUnits: { $sum: { $cond: [{ $eq: ["$unit_status", "مباع"] }, 1, 0] } },
-    //             }
+                totalPrice: {
+                    $sum: "$units.unit_price",
+                },
+            },
+        },
+        {
+            $addFields: {
+                progress: {
+                    $cond: [
+                        { $eq: ["$totalUnits", 0] },
+                        0,
+                        {
+                            $round: [
+                                {
+                                    $multiply: [
+                                        { $divide: ["$soldUnits", "$totalUnits"] },
+                                        100,
+                                    ],
+                                },
+                                2,
+                            ],
+                        },
+                    ],
+                },
+            },
+        },
+    ]);
+    const units = await Unit.aggregate([
+        {
+            $lookup: {
+                from: "projects",
+                localField: "project_name",
+                foreignField: "project_name",
+                as: "project"
+            }
+        }
+    ]);
 
-    //         },
-    //         {
-    //             $project: {
-    //                 project_name: "$_id",
-    //                 totalUnits: 1,
-    //                 soldUnits: 1,
-    //                 progress: { $round: [{ $multiply: [{ $divide: ["$soldUnits", "$totalUnits"] }, 100] }, 2] }
-    //             }
-    //         }
-    //     ]
-    // )
-    const projects = await Project.find({
-        company_id: req.companyUser.company_id
-    })
+    console.log(JSON.stringify(units, null, 2));
+    console.log(await Unit.find({ company_id: req.companyUser.company_id }))
+    console.log(await Project.find({ company_id: req.companyUser.company_id }))
     res.status(200).json({
         status: "success",
         projects
     })
 })
-
-
 exports.getProjectStatus = catchAsync(async (req, res, next) => {
     const status = Project.schema.path("project_status").enumValues;
     res.status(200).json({
@@ -68,7 +114,6 @@ exports.getProjectStatus = catchAsync(async (req, res, next) => {
         status
     })
 })
-
 exports.getProject = catchAsync(async (req, res, next) => {
     const { id } = req.params;
     const project = await Project.findById(id);
@@ -77,10 +122,81 @@ exports.getProject = catchAsync(async (req, res, next) => {
         project
     })
 })
-
 exports.deleteProject = catchAsync(async (req, res, next) => {
     const { id } = req.params;
     const project = await Project.findByIdAndDelete(id);
+    res.status(200).json({
+        status: "success",
+        project
+    })
+})
+
+exports.getProjectStatics = catchAsync(async (req, res, next) => {
+    const projects = await Project.aggregate([
+        {
+            $match: {
+                company_id: new mongoose.Types.ObjectId(req.companyUser.company_id)
+            }
+        },
+        {
+            $group: {
+                _id: "$project_status",
+                allProjects: { $sum: 1 },
+                inprogressProjects: {
+                    $sum: {
+                        $cond: [
+                            { $eq: ["$project_status", "قيد التنفيذ"] },
+                            1,
+                            0
+                        ]
+                    }
+                },
+                completedProjects: {
+                    $sum: {
+                        $cond: [
+                            { $eq: ["$project_status", "مكتمل"] },
+                            1,
+                            0
+                        ]
+                    }
+                },
+
+            }
+        }
+    ])
+    const projectStatics = [
+        {
+            label: "إجمالي المشاريع",
+            value: projects[0].allProjects,
+            color: "text-foreground"
+        },
+        {
+            label: "قيد التنفيذ",
+            value: projects[0].inprogressProjects,
+            color: "text-info"
+        },
+        {
+            label: "مكتملة",
+            value: projects[0].completedProjects,
+            color: "text-success"
+        }
+    ]
+
+    res.status(200).json({
+        status: "success",
+        projectStatics
+    })
+})
+
+exports.updateProject = catchAsync(async (req, res, next) => {
+    const { id } = req.params;
+    const project = await Project.findByIdAndUpdate(id, req.body, {
+        new: true,
+        runValidators: true
+    });
+    if (!project) {
+        return next(new AppError("المشروع غير موجود", 404));
+    }
     res.status(200).json({
         status: "success",
         project
