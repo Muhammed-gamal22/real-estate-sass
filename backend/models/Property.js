@@ -7,12 +7,8 @@ const propertySchema = new mongoose.Schema({
     },
     property_photo: {
         type: String,
-        required: [true, "property photo url is required"]
+        required: [true, "property photo  is required"]
     },
-    property_cover: {
-        type: [String],
-        required: true,
-    }
 })
 const Property = mongoose.model("Property", propertySchema)
 module.exports = Property
