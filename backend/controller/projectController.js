@@ -199,3 +199,14 @@ exports.updateProject = catchAsync(async (req, res, next) => {
         project
     })
 })
+exports.uploadProjectPhoto = catchAsync(async (req, res, next) => {
+    const { id } = req.params;
+    const file = await uploadFiles(req.files);
+    if (!file) {
+        return next(new AppError("الملف غير موجود", 404));
+    }
+    res.status(200).json({
+        status: "success",
+        project
+    })
+})
