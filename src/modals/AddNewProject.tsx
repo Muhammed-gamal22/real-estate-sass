@@ -145,18 +145,20 @@ const AddNewProject = ({ projectId }: { projectId: string }) => {
                     />
                   </div>
                   <div className='col-span-1'>
-                    <CustomInput className='w-full' type="date" name="project_delivery_date" placeholder="تاريخ التسليم" rules={{
-                      required: "هذا الحقل مطلوب",
-                      validate: (value) => {
-                        const startDate = methods.getValues("project_start_date");
+                    <CustomInput className='w-full'
+                      type="date" name="project_delivery_date"
+                      placeholder="تاريخ التسليم" rules={{
+                        required: "هذا الحقل مطلوب",
+                        validate: (value) => {
+                          const startDate = methods.watch("project_start_date");
 
-                        return (
-                          new Date(value) > new Date(startDate) ||
-                          "تاريخ التسليم يجب أن يكون بعد تاريخ بداية المشروع"
-                        );
-                      },
+                          return (
+                            new Date(value) > new Date(startDate) ||
+                            "تاريخ التسليم يجب أن يكون بعد تاريخ بداية المشروع"
+                          );
+                        },
 
-                    }} />
+                      }} />
                   </div>
                 </div>
                 <div>

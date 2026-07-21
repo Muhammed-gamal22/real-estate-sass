@@ -1,6 +1,8 @@
+import CustomDropdown from "@/customs/CustomDropdown";
 import { deleteData } from "@/services/services";
 import { useModalStore } from "@/store/models/model-store";
 import { ProjectType } from "@/types";
+import { DropdownMenuItem } from "@radix-ui/react-dropdown-menu";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Building2, Calendar, DotSquare, MapPin, MenuIcon, MoreHorizontal, MoreVertical, SettingsIcon, Users } from "lucide-react";
 import { useState } from "react";
@@ -43,13 +45,32 @@ const Project = ({ project, setProjectId }: { project: ProjectType, setProjectId
                         <span>{project.project_location}</span>
                     </div>
                 </div>
-                <div className="flex gap-2">
+                <div className="flex justify-center items-center gap-2">
                     <span className={`px-2.5 py-1 rounded-lg text-xs font-medium border ${statusColor[project.project_status]}`}>
                         {project.project_status}
                     </span>
                     <div className="relative">
-                        <MoreHorizontal onClick={() => { setShowDropDown(!showDropDown) }} className="py-1" />
-                        {showDropDown && (
+
+                        <CustomDropdown render={<MoreHorizontal className="h-4 w-4 cursor-pointer" />} content={
+                            <>
+                                <DropdownMenuItem>
+                                    <button onClick={() => {
+                                        setProjectId(project._id)
+                                        openProjectModal()
+                                    }} className="w-full text-right px-4 py-2 text-sm hover:bg-muted rounded-lg">
+                                        تعديل
+                                    </button>
+                                </DropdownMenuItem>
+                                <DropdownMenuItem>
+                                    <button onClick={() => {
+                                        deleteProject()
+                                    }} className="w-full text-right px-4 py-2 text-sm hover:bg-muted rounded-lg">
+                                        حذف
+                                    </button>
+                                </DropdownMenuItem>
+                            </>
+                        } />
+                        {/* {showDropDown && (
                             <div className="absolute z-[9999999999] top-full px-2 py-1 -right-6 bg-card border rounded-lg shadow-lg">
                                 <div className="py-1">
                                     <button onClick={() => {
@@ -63,7 +84,7 @@ const Project = ({ project, setProjectId }: { project: ProjectType, setProjectId
                                     </button>
                                 </div>
                             </div>
-                        )}
+                        )} */}
                     </div>
                 </div>
             </div>

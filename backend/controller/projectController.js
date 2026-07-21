@@ -190,10 +190,7 @@ exports.getProjectStatics = catchAsync(async (req, res, next) => {
 
 exports.updateProject = catchAsync(async (req, res, next) => {
     const { id } = req.params;
-    const project = await Project.findByIdAndUpdate(id, req.body, {
-        new: true,
-        runValidators: true
-    });
+    const project = await Project.findByIdAndUpdate(id, req.body);
     if (!project) {
         return next(new AppError("المشروع غير موجود", 404));
     }
