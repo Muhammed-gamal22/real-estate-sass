@@ -14,6 +14,14 @@ exports.createProperty = catchAsync(async (req, res) => {
 })
 
 
+
+exports.getAllProperties = catchAsync(async (req, res) => {
+    const properties = await Property.find({ company_id: req.companyUser.company_id })
+    res.status(200).json({
+        status: "success",
+        properties
+    })
+})
 exports.resizeAllImages = async (req, res, next) => {
     if (!req.files?.property_photos) return next();
 
