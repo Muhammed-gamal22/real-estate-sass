@@ -5,8 +5,8 @@ const propertySchema = new mongoose.Schema({
         ref: "CompanyUser",
         required: [true, "company id is required"]
     },
-    property_photo: {
-        type: String,
+    property_photos: {
+        type: [String],
         required: [true, "property photo  is required"]
     },
 })

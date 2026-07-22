@@ -1,12 +1,25 @@
 const multer = require("multer");
-const { CloudinaryStorage } = require("multer-storage-cloudinary");
-const cloudinary = require("../utils/cloudinary")
-const storage = new CloudinaryStorage({
-    cloudinary,
-    params: {
-        folder: "Real_state_dashboard/property_photo",
-        allowed_formats: ["jpg", "jpeg", "png", "webp"],
+const AppError = require("../utils/appError");
+const storage = multer.memoryStorage();
+
+const fileFilter = (req, file, cb) => {
+    if (file.mimetype.startsWith("image")) {
+        cb(null, true);
+    } else {
+        cb(new AppError("Please upload images only", 400), false);
     }
-})
-const upload = multer({ storage })
-module.exports = upload
+};
+
+const upload = multer({
+    storage,
+    fileFilter,
+});
+
+const uploadMulter = upload.fields([
+    { name: "property_photos", maxCount: 5 },
+])
+
+module.exports = {
+    uploadMulter,
+    upload
+};
