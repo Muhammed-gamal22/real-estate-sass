@@ -199,10 +199,3 @@ exports.updateProject = catchAsync(async (req, res, next) => {
         project
     })
 })
-exports.uploadProjectPhoto = catchAsync(async (req, res, next) => {
-    const { id } = req.params;
-    res.status(200).json({
-        status: "success",
-        project
-    })
-})

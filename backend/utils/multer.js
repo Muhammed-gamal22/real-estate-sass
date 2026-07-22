@@ -1,12 +1,12 @@
 const multer = require("multer");
-const {CloudinaryStorage} = require("multer-storage-cloudinary");
+const { CloudinaryStorage } = require("multer-storage-cloudinary");
 const cloudinary = require("../utils/cloudinary")
-const storage =new CloudinaryStorage({
+const storage = new CloudinaryStorage({
     cloudinary,
-    params:{
-        folder:"real-estate",
+    params: {
+        folder: "Real_state_dashboard/property_photo",
         allowed_formats: ["jpg", "jpeg", "png", "webp"],
     }
 })
-const upload = multer({storage})
+const upload = multer({ storage })
 module.exports = upload

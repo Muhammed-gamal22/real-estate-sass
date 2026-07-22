@@ -4,7 +4,7 @@ const sharp = require("sharp");
 exports.createProperty = catchAsync(async (req, res) => {
     const property = await Property.create({
         company_id: req.companyUser.company_id,
-        // property_photo:req.file.path,
+        property_photo: req.file.path,
         ...req.body
     })
     res.status(201).json({
@@ -22,7 +22,7 @@ exports.createProperty = catchAsync(async (req, res) => {
 //         jpeg({ quality: 90 }).
 //         toFile(`../public/uploads/property_photo/${req.file.filename}`)
 //     next();
-// } 
+// }
 // exports.resizeAllImages = async (req, res, next) => {
 //     if (!req.files.property_photo || !req.files.property_cover) return next()
 //     let currentPropertyPhoto = req.files.property_photo.filename

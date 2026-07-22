@@ -1,8 +1,6 @@
 const express = require("express")
 const { protectCompanyUserLogin } = require("../controller/authController.js")
-const { createProperty, resizeAllImages } = require("../controller/propertyController.js")
-const multer = require("multer")
-const AppError = require("../utils/appError.js")
+const { createProperty } = require("../controller/propertyController.js")
 const upload = require("../utils/multer.js")
 
 // const multerStorage = multer.diskStorage({
