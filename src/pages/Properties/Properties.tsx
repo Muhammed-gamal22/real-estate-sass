@@ -8,6 +8,8 @@ import { useDispatch, useSelector } from "react-redux";
 import AddPropertyModal from "@/modals/AddPropertyModal";
 import Property from "@/components/Property";
 import { PropertyType } from "@/types";
+import { useQuery } from "@tanstack/react-query";
+import { getData } from "@/services/services";
 const properties: PropertyType[] = [
   { id: 1, "property-name": "فيلا فاخرة في حي النرجس", location: "الرياض، حي النرجس", price: 3500000, beds: 5, baths: 4, area: 450, "property-type": "فيلا", status: "متاح", image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=400&h=250&fit=crop" },
   { id: 2, "property-name": "شقة مودرن في حي الروضة", location: "جدة، حي الروضة", price: 850000, beds: 3, baths: 2, area: 180, "property-type": "شقة", status: "محجوز", image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=400&h=250&fit=crop" },
@@ -25,10 +27,16 @@ const statusColor: Record<string, string> = {
 
 const Properties = () => {
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+  const { data: propResponse } = useQuery({
+    queryKey: ["properties"],
+    queryFn: () => getData("/properties")
+  })
+  const properties = propResponse?.properties || [];
+  console.log(properties);
+
 
   return (
     <div className="space-y-6">
-      {/* Page Header */}
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-xl font-heading font-bold text-foreground">إدارة العقارات</h2>
@@ -39,8 +47,6 @@ const Properties = () => {
           إضافة عقار
         </Button> */}
       </div>
-
-      {/* Filters Bar */}
       <div className="glass-card rounded-xl p-4 flex flex-wrap items-center gap-3">
         <div className="flex items-center gap-2 bg-background border border-border rounded-lg px-3 py-2 flex-1 min-w-[200px]">
           <Search className="w-4 h-4 text-muted-foreground" />
@@ -59,8 +65,6 @@ const Properties = () => {
           </button>
         </div>
       </div>
-
-      {/* Properties Grid */}
       {viewMode === "grid" ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {properties.map((prop: PropertyType) => (

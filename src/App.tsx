@@ -36,8 +36,8 @@ const App = () => {
             <Route path="companies/:id" element={isAuthenticated ? <PagesLayoutWrapper /> : <LoginRedirect />}>
               <Route index element={<Index />} />
               <Route path="properties" element={<Properties />} />
-              <Route path="property/:id" element={<Property />} />
-              <Route path="property/:id/edit/*" element={<EditProperty />} />
+              <Route path="properties/:id" element={<Property />} />
+              <Route path="properties/:id/edit/*" element={<EditProperty />} />
               <Route path="projects" element={<Projects />} />
               <Route path="units" element={<Units />} />
               <Route path="leads" element={<Leads />} />

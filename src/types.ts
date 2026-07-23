@@ -1,14 +1,18 @@
 export type PropertyType = {
-    id: number,
-    "property-name": string,
-    "location": string,
-    "property-type": string,
-    beds: number,
-    baths: number,
-    area: number,
-    price: number,
-    status: string,
-    image: string
+    _id: string,
+    company_id: string,
+    property_name: string,
+    property_type: string,
+    property_status: string,
+    property_location: string,
+    property_location_lat: number,
+    property_location_lng: number,
+    property_description: string,
+    property_beds: number,
+    property_baths: number,
+    property_space: number,
+    property_price: number,
+    property_photos: string[]
 }
 
 export type ChildrenType = {

@@ -23,6 +23,14 @@ const propertySchema = new mongoose.Schema({
         type: String,
         required: [true, "property location is required"]
     },
+    property_location_lat: {
+        type: Number,
+        required: [true, "property location lat is required"]
+    },
+    property_location_lng: {
+        type: Number,
+        required: [true, "property location lng is required"]
+    },
     property_description: {
         type: String,
         required: [true, "property description is required"]
@@ -46,7 +54,9 @@ const propertySchema = new mongoose.Schema({
     property_photos: {
         type: [String],
         required: [true, "property photo is required"]
-    }
+    },
+
+
 }, { timestamps: true });
 const Property = mongoose.model("Property", propertySchema);
 module.exports = Property;

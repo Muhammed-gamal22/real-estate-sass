@@ -22,6 +22,14 @@ exports.getAllProperties = catchAsync(async (req, res) => {
         properties
     })
 })
+exports.deleteProperty = catchAsync(async (req, res) => {
+    const property = await Property.findByIdAndDelete(req.params.id)
+    res.status(200).json({
+        status: "success",
+        data: property
+    })
+})
+
 exports.resizeAllImages = async (req, res, next) => {
     if (!req.files?.property_photos) return next();
 
