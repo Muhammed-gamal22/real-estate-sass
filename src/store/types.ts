@@ -7,8 +7,11 @@ export interface TokenStoreProps {
 export interface ModalStoreProps {
     isOpenProjectModal: boolean;
     isOpenUnitModal: boolean;
+    isOpenPropertyModal: boolean;
     openProjectModal: () => void;
     closeProjectModal: () => void;
     openUnitModal: () => void;
     closeUnitModal: () => void;
+    openPropertyModal: () => void;
+    closePropertyModal: () => void;
 }

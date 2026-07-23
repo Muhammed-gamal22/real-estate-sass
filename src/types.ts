@@ -12,7 +12,7 @@ export type PropertyType = {
     property_baths: number,
     property_space: number,
     property_price: number,
-    property_photos: string[]
+    property_photos: File[]
 }
 
 export type ChildrenType = {

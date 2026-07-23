@@ -14,7 +14,13 @@ exports.createProperty = catchAsync(async (req, res) => {
 })
 
 
-
+exports.getPropertyStatus = catchAsync(async (req, res) => {
+    const propertyStatus = await Property.schema.path("property_status").enumValues
+    res.status(200).json({
+        status: "success",
+        propertyStatus
+    })
+})
 exports.getAllProperties = catchAsync(async (req, res) => {
     const properties = await Property.find({ company_id: req.companyUser.company_id })
     res.status(200).json({

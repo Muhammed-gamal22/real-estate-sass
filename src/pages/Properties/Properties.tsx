@@ -10,15 +10,8 @@ import Property from "@/components/Property";
 import { PropertyType } from "@/types";
 import { useQuery } from "@tanstack/react-query";
 import { getData } from "@/services/services";
-const properties: PropertyType[] = [
-  { id: 1, "property-name": "فيلا فاخرة في حي النرجس", location: "الرياض، حي النرجس", price: 3500000, beds: 5, baths: 4, area: 450, "property-type": "فيلا", status: "متاح", image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=400&h=250&fit=crop" },
-  { id: 2, "property-name": "شقة مودرن في حي الروضة", location: "جدة، حي الروضة", price: 850000, beds: 3, baths: 2, area: 180, "property-type": "شقة", status: "محجوز", image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=400&h=250&fit=crop" },
-  { id: 3, "property-name": "أرض تجارية على الشاطئ", location: "الدمام، حي الشاطئ", price: 5200000, beds: 0, baths: 0, area: 1200, "property-type": "أرض", status: "متاح", image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=400&h=250&fit=crop" },
-  { id: 4, "property-name": "شقة استوديو في العليا", location: "الرياض، حي العليا", price: 420000, beds: 1, baths: 1, area: 65, "property-type": "شقة", status: "مباع", image: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=400&h=250&fit=crop" },
-  { id: 5, "property-name": "فيلا دوبلكس في الشفا", location: "الرياض، حي الشفا", price: 2800000, beds: 6, baths: 5, area: 520, "property-type": "فيلا", status: "متاح", image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=400&h=250&fit=crop" },
-  { id: 6, "property-name": "مكتب تجاري في الملقا", location: "الرياض، حي الملقا", price: 1200000, beds: 0, baths: 2, area: 200, "property-type": "مكتب", status: "متاح", image: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=400&h=250&fit=crop" },
-];
-
+import { useNavigate } from "react-router-dom";
+import { useModalStore } from "@/store/models/model-store";
 const statusColor: Record<string, string> = {
   "متاح": "bg-success/10 text-success border-success/20",
   "محجوز": "bg-warning/10 text-warning border-warning/20",
@@ -27,12 +20,12 @@ const statusColor: Record<string, string> = {
 
 const Properties = () => {
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+  const { openPropertyModal } = useModalStore()
   const { data: propResponse } = useQuery({
     queryKey: ["properties"],
     queryFn: () => getData("/properties")
   })
   const properties = propResponse?.properties || [];
-  console.log(properties);
 
 
   return (
@@ -42,10 +35,12 @@ const Properties = () => {
           <h2 className="text-xl font-heading font-bold text-foreground">إدارة العقارات</h2>
           <p className="text-sm text-muted-foreground mt-1">إجمالي {properties.length} عقار</p>
         </div>
-        {/* <Button onClick={() => { dispatch(openModal()) }} className="gap-2">
+        <Button onClick={() => {
+          openPropertyModal()
+        }} className="gap-2">
           <Plus className="w-4 h-4" />
           إضافة عقار
-        </Button> */}
+        </Button>
       </div>
       <div className="glass-card rounded-xl p-4 flex flex-wrap items-center gap-3">
         <div className="flex items-center gap-2 bg-background border border-border rounded-lg px-3 py-2 flex-1 min-w-[200px]">
@@ -68,7 +63,7 @@ const Properties = () => {
       {viewMode === "grid" ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {properties.map((prop: PropertyType) => (
-            <Property key={prop.id} {...prop} />
+            <Property key={prop._id} {...prop} />
           ))}
         </div>
       ) : (
