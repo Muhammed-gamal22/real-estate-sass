@@ -3,7 +3,8 @@ const { protectCompanyUserLogin } = require("../controller/authController.js")
 const { createProperty, resizeAllImages, getAllProperties, deleteProperty, getPropertyStatus, getPropertyById } = require("../controller/propertyController.js")
 const { uploadMulter } = require("../utils/multer.js")
 const router = express.Router()
+router.route("/property_status").get(protectCompanyUserLogin, getPropertyStatus)
 router.route("/").get(protectCompanyUserLogin, getAllProperties).post(protectCompanyUserLogin, uploadMulter, resizeAllImages, createProperty)
 router.route("/:id").get(protectCompanyUserLogin, getPropertyById).delete(protectCompanyUserLogin, deleteProperty)
-router.route("/property_status").get(protectCompanyUserLogin, getPropertyStatus)
+
 module.exports = router

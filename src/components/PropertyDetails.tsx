@@ -2,7 +2,7 @@ import CustomButton from "@/customs/Button";
 import { Trash2, Pencil, MapPin, AreaChart } from "lucide-react";
 import PropertyGallery from "./PropertyGallery";
 import CardLayout from "@/Layouts/CardLayout";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { getData } from "@/services/services";
 import { useQuery } from "@tanstack/react-query";
 import { PropertyType } from "@/types";
@@ -12,8 +12,8 @@ const PropertyDetails = () => {
         queryKey: ["property", id],
         queryFn: () => getData(`/properties/${id}`)
     })
-    const property = propertyResponse?.property;
-    console.log(property)
+    const property = propertyResponse?.property || {} as PropertyType;
+    const navigate = useNavigate()
     return (
         <div className="flex gap-20">
             <div className="w-[60%] flex flex-col gap-8">
@@ -22,17 +22,19 @@ const PropertyDetails = () => {
                         <Trash2 />
                         <span >حذف</span>
                     </CustomButton>
-                    <CustomButton className="bg-white text-sidebar-accent hover:text-white">
+                    <CustomButton onClick={() => {
+                        navigate(`/companies/${id}/properties/${property?._id}/edit`)
+                    }} className="bg-white text-sidebar-accent hover:text-white">
                         <Pencil />
                         <span>تعديل العقار</span>
                     </CustomButton>
                 </div>
-                <PropertyGallery />
+                <PropertyGallery images={property?.property_photos || []} />
                 <div>
                     <CardLayout>
                         <div className="flex  flex-col gap-4">
-                            <h2 className="text-xl font-bold">{ }</h2>
-                            <p className="text-sm">{property?.description}</p>
+                            <h2 className="text-xl font-bold">{property?.property_name}</h2>
+                            <p className="text-sm">{property?.property_description}</p>
                         </div>
                     </CardLayout>
                 </div>
@@ -42,17 +44,17 @@ const PropertyDetails = () => {
                 <div className="flex gap-4">
                     <div className="p-2 bg-primary text-primary-foreground  w-[60px] h-[40px] rounded-2xl flex items-center justify-center">متاح</div>
                     <div className="flex flex-col gap-2">
-                        <h2 className="text-xl font-bold">فيلا فاخرة في حي النرجس</h2>
+                        <h2 className="text-xl font-bold">{property?.property_name}</h2>
                         <div className="flex items-center gap-2">
                             <MapPin />
-                            <p className="text-[12px]">الرياض,المملكة العربية السعودية</p>
+                            <p className="text-[12px]">{property?.property_location}</p>
                         </div>
                     </div>
                 </div>
                 <CardLayout>
                     <div className="flex p-4  flex-col gap-1">
                         <span className="text-sm font-bold">سعر البيع</span>
-                        <p className="text-3xl font-bold text-primary">2,500,000 ريال سعودي</p>
+                        <p className="text-3xl font-bold text-primary">{Number(property?.property_price).toLocaleString('en-US', { style: 'currency', currency: 'SAR' })}</p>
                     </div>
                 </CardLayout>
                 <div className="flex  gap-4">
@@ -60,13 +62,13 @@ const PropertyDetails = () => {
                     <CardLayout className="flex-1">
                         <div className="flex p-4  flex-col gap-1">
                             <span className="text-[20px] font-bold">غرف نوم</span>
-                            <p className="text-[30px] font-bold text-primary">5</p>
+                            <p className="text-[30px] font-bold text-primary">{property?.property_beds}</p>
                         </div>
                     </CardLayout>
                     <CardLayout className="flex-1">
                         <div className="flex p-4  flex-col gap-1">
                             <span className="text-[20px] font-bold"> حمام</span>
-                            <p className="text-[30px] font-bold text-primary">2</p>
+                            <p className="text-[30px] font-bold text-primary">{property?.property_baths}</p>
                         </div>
                     </CardLayout>
                 </div>
@@ -74,7 +76,7 @@ const PropertyDetails = () => {
                     <CardLayout>
                         <div className="flex p-4  flex-col gap-1">
                             <span className="text-[20px] font-bold">مساحة العقار</span>
-                            <p className="text-[20px] font-bold text-primary">400 م2</p>
+                            <p className="text-[20px] font-bold text-primary">{property?.property_space} م2</p>
                         </div>
                     </CardLayout>
                     {/* <ReactMap/> */}
