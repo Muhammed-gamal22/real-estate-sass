@@ -37,12 +37,38 @@ exports.deleteProperty = catchAsync(async (req, res) => {
 })
 exports.getPropertyById = catchAsync(async (req, res) => {
     const { id } = req.params
-    const property = await Property.findById(id)
+    const property = await Property.findOne({
+        company_id: req.companyUser.company_id,
+        _id: id
+    })
     res.status(200).json({
         status: "success",
         property
     })
 })
+
+
+
+exports.deletePropertyImage = catchAsync(async (req, res, next) => {
+    const { property_id, image_url } = req.body;
+    await cloudinary.uploader.destroy(image_url);
+    const property = await Property.findOneAndUpdate(
+        { company_id: req.companyUser.company_id, _id: property_id },
+        {
+            $pull: {
+                images: {
+                    image_id,
+                },
+            },
+        },
+        { new: true }
+    );
+
+    res.status(200).json({
+        status: "success",
+        data: property,
+    });
+});
 exports.resizeAllImages = async (req, res, next) => {
     if (!req.files?.property_photos) return next();
 
@@ -61,7 +87,10 @@ exports.resizeAllImages = async (req, res, next) => {
                 "Real_state_dashboard/property_photo"
             );
 
-            req.body.property_photos.push(result.secure_url);
+            req.body.property_photos.push({
+                public_id: result.public_id,
+                url: result.secure_url
+            });
         })
     );
 

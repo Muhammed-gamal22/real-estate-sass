@@ -112,9 +112,9 @@ const EditProperty = () => {
               <input type="file" id="image" className="hidden" />
             </div>
             <div className="grid mt-4 w-3/4 grid-cols-4 gap-6">
-              {property.property_photos?.map((photo: string, index: number) => (
+              {property.property_photos?.map((photo: { url: string, public_id: string }, index: number) => (
                 <div className="relative w-full h-[250px] rounded-lg object-cover" key={index}>
-                  <img className="w-full h-[250px] rounded-lg object-cover" src={photo} alt="" />
+                  <img className="w-full h-[250px] rounded-lg object-cover" src={photo?.url} alt="" />
                   <button className="absolute -top-2 -right-2 bg-red-500 p-2 rounded-full hover:bg-red-600 transition-all">
                     <X className="w-4 h-4 text-white" />
                   </button>

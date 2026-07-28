@@ -7,10 +7,10 @@ import { getData } from "@/services/services";
 import { useQuery } from "@tanstack/react-query";
 import { PropertyType } from "@/types";
 const PropertyDetails = () => {
-    const { id } = useParams()
+    const { id, propertyId } = useParams()
     const { data: propertyResponse, isLoading } = useQuery({
-        queryKey: ["property", id],
-        queryFn: () => getData(`/properties/${id}`)
+        queryKey: ["property", propertyId],
+        queryFn: () => getData(`/properties/${propertyId}`)
     })
     const property = propertyResponse?.property || {} as PropertyType;
     const navigate = useNavigate()
@@ -29,7 +29,7 @@ const PropertyDetails = () => {
                         <span>تعديل العقار</span>
                     </CustomButton>
                 </div>
-                <PropertyGallery images={property?.property_photos || []} />
+                <PropertyGallery images={property?.property_photos?.map((photo: { url: string; public_id: string; }) => photo.url) || []} />
                 <div>
                     <CardLayout>
                         <div className="flex  flex-col gap-4">

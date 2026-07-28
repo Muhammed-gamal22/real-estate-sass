@@ -16,7 +16,7 @@ const Property = (prop: PropertyType) => {
   return (
     <div key={prop._id} className="glass-card rounded-xl overflow-hidden group cursor-pointer hover:shadow-md transition-shadow">
       <div className="relative h-48 overflow-hidden">
-        <img src={prop.property_photos[0].toString()} alt={prop.property_name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+        <img src={prop.property_photos[0]?.url?.toString() || ""} alt={prop.property_name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
         <div className="absolute top-3 left-3 flex gap-2">
           <span className={`px-2.5 py-1 rounded-lg text-xs font-medium border ${statusColor[prop.property_status]}`}>{prop.property_status}</span>
           <span className="px-2.5 py-1 rounded-lg text-xs font-medium bg-card/80 backdrop-blur-sm text-foreground">{prop.property_type}</span>

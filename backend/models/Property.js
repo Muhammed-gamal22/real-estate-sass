@@ -51,10 +51,18 @@ const propertySchema = new mongoose.Schema({
         type: Number,
         required: [true, "property price is required"]
     },
-    property_photos: {
-        type: [String],
-        required: [true, "property photo is required"]
-    },
+    property_photos: [
+        {
+            public_id: {
+                type: String,
+                required: true,
+            },
+            url: {
+                type: String,
+                required: true,
+            },
+        },
+    ]
 
 
 }, { timestamps: true });

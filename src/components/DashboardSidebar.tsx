@@ -1,5 +1,5 @@
-import { 
-  LayoutDashboard, Building2, Users, FolderKanban, 
+import {
+  LayoutDashboard, Building2, Users, FolderKanban,
   BarChart3, Settings, LogOut, Home, UserCog,
   ChevronLeft
 } from "lucide-react";
@@ -8,26 +8,25 @@ import { useNavigate, useLocation, useParams } from "react-router-dom";
 
 
 const DashboardSidebar = () => {
-  const {id} = useParams()
+  const { id } = useParams()
   const [collapsed, setCollapsed] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
   const menuItems = [
     { icon: LayoutDashboard, label: "لوحة التحكم", path: `/companies/${id}` },
     { icon: Building2, label: "العقارات", path: `/companies/${id}/properties` },
-    { icon: FolderKanban, label: "المشاريع", path:`/companies/${id}/projects`},
+    { icon: FolderKanban, label: "المشاريع", path: `/companies/${id}/projects` },
     { icon: Home, label: "الوحدات", path: `/companies/${id}/units` },
     { icon: Users, label: "العملاء المحتملين", path: `/companies/${id}/leads` },
     { icon: UserCog, label: "المستخدمين", path: `/companies/${id}/users` },
     { icon: BarChart3, label: "التقارير", path: `/companies/${id}/reports` },
     { icon: Settings, label: "الإعدادات", path: `/companies/${id}/settings` },
   ];
-  
+
   return (
     <aside
-      className={`fixed top-0 right-0 h-screen bg-sidebar text-sidebar-foreground flex flex-col transition-all duration-300 z-50 ${
-        collapsed ? "w-20" : "w-64"
-      }`}
+      className={`fixed top-0 right-0 h-screen bg-sidebar text-sidebar-foreground flex flex-col transition-all duration-300 z-50 ${collapsed ? "w-20" : "w-64"
+        }`}
     >
       {/* Logo */}
       <div className="flex items-center gap-3 px-5 py-6 border-b border-sidebar-border">
@@ -50,12 +49,11 @@ const DashboardSidebar = () => {
           return (
             <button
               key={item.label}
-              onClick={() => navigate(item.path,{replace:true})}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                isActive
+              onClick={() => navigate(item.path, { replace: true })}
+              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${isActive
                   ? "bg-sidebar-primary text-sidebar-primary-foreground"
                   : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
-              }`}
+                }`}
             >
               <item.icon className="w-5 h-5 shrink-0" />
               {!collapsed && <span>{item.label}</span>}
