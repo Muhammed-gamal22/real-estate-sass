@@ -2,12 +2,27 @@ const Property = require("../models/Property")
 const catchAsync = require("../utils/catchAsync")
 const sharp = require("sharp");
 const uploadToCloudinary = require("../utils/uploadToCloudinary.js");
+const cloudinary = require("../utils/cloudinary.js")
+
 exports.createProperty = catchAsync(async (req, res) => {
     const property = await Property.create({
         company_id: req.companyUser.company_id,
         ...req.body
     })
     res.status(201).json({
+        status: "success",
+        data: property
+    })
+})
+
+exports.updateProperty = catchAsync(async (req, res) => {
+    const { id } = req.params
+    const property = await Property.findOneAndUpdate(
+        { company_id: req.companyUser.company_id, _id: id },
+        req.body,
+        { new: true }
+    )
+    res.status(200).json({
         status: "success",
         data: property
     })
@@ -22,10 +37,37 @@ exports.getPropertyStatus = catchAsync(async (req, res) => {
     })
 })
 exports.getAllProperties = catchAsync(async (req, res) => {
-    const properties = await Property.find({ company_id: req.companyUser.company_id })
+    const queryObj = { ...req.query, company_id: req.companyUser.company_id };
+    let totalPages = 0;
+    const excludFields = ["page", "limit"]
+    excludFields.forEach(field => delete queryObj[field])
+    const page = Number(req.query.page) * 1 || 1;
+    const limit = Number(req.query.limit) * 1 || 6;
+    const skip = (page - 1) * limit;
+    if (queryObj.property_name) {
+        queryObj.property_name = {
+            $regex: queryObj.property_name,
+            $options: "i",
+        };
+    }
+    const properties = await Property.find(queryObj).sort({ createdAt: -1 }).skip(skip).limit(limit);
+    if (req.query.page) {
+        const allProperties = await Property.countDocuments(queryObj)
+        totalPages = Math.ceil(allProperties / limit)
+        if (skip >= allProperties) {
+            return res.status(200).json({
+                status: "success",
+                properties: [],
+                page,
+                pages: totalPages,
+            });
+        }
+    }
     res.status(200).json({
         status: "success",
-        properties
+        properties,
+        page,
+        pages: totalPages,
     })
 })
 exports.deleteProperty = catchAsync(async (req, res) => {
@@ -50,20 +92,19 @@ exports.getPropertyById = catchAsync(async (req, res) => {
 
 
 exports.deletePropertyImage = catchAsync(async (req, res, next) => {
-    const { property_id, image_url } = req.body;
-    await cloudinary.uploader.destroy(image_url);
+    const { property_id, public_id } = req.body;
+    await cloudinary.uploader.destroy(public_id);
     const property = await Property.findOneAndUpdate(
         { company_id: req.companyUser.company_id, _id: property_id },
         {
             $pull: {
-                images: {
-                    image_id,
+                property_photos: {
+                    public_id: public_id,
                 },
             },
         },
         { new: true }
     );
-
     res.status(200).json({
         status: "success",
         data: property,

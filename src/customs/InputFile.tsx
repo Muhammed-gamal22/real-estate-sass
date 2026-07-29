@@ -12,9 +12,10 @@ type FormValues = {
 };
 
 export function InputFile(props: React.InputHTMLAttributes<HTMLInputElement> & { rules: object }) {
-  const { formState: { errors }, control } = useFormContext<FormValues>();
+  const { formState: { errors }, control, watch } = useFormContext<FormValues>();
   const [previews, setPreviews] = useState<string[]>([]);
   const [files, setFiles] = useState<FileList | null>(null);
+  const property_photos = watch("property_photos")
   return (
     <div>
       <Controller
@@ -50,7 +51,7 @@ export function InputFile(props: React.InputHTMLAttributes<HTMLInputElement> & {
             </label>
 
 
-            <div className="grid grid-cols-3 gap-3">
+            {property_photos?.length > 0 && <div className="grid grid-cols-3 gap-3">
               {previews.map((src, index) => {
                 console.log(src)
                 return (
@@ -73,7 +74,7 @@ export function InputFile(props: React.InputHTMLAttributes<HTMLInputElement> & {
                   </div>
                 )
               })}
-            </div>
+            </div>}
           </div>
         )}
       />

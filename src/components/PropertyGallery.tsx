@@ -26,7 +26,7 @@ export default function PropertyGallery({ images }: { images: string[] }) {
         ))}
       </Swiper>
 
-      <Swiper
+      {images.length > 1 && <Swiper
         onSwiper={setThumbsSwiper}
         slidesPerView={3}
         spaceBetween={10}
@@ -37,7 +37,7 @@ export default function PropertyGallery({ images }: { images: string[] }) {
             <img src={img} className="w-full h-full object-cover" />
           </SwiperSlide>
         ))}
-      </Swiper>
+      </Swiper>}
     </div>
   );
 }

@@ -1,11 +1,11 @@
 const express = require("express")
 const { protectCompanyUserLogin } = require("../controller/authController.js")
-const { createProperty, resizeAllImages, getAllProperties, deleteProperty, getPropertyStatus, getPropertyById, deletePropertyImage } = require("../controller/propertyController.js")
+const { createProperty, resizeAllImages, getAllProperties, deleteProperty, getPropertyStatus, getPropertyById, deletePropertyImage, updateProperty } = require("../controller/propertyController.js")
 const { uploadMulter } = require("../utils/multer.js")
 const router = express.Router()
 router.route("/property_status").get(protectCompanyUserLogin, getPropertyStatus)
 router.route("/images").patch(protectCompanyUserLogin, deletePropertyImage)
 router.route("/").get(protectCompanyUserLogin, getAllProperties).post(protectCompanyUserLogin, uploadMulter, resizeAllImages, createProperty)
-router.route("/:id").get(protectCompanyUserLogin, getPropertyById).delete(protectCompanyUserLogin, deleteProperty)
+router.route("/:id").get(protectCompanyUserLogin, getPropertyById).delete(protectCompanyUserLogin, deleteProperty).patch(protectCompanyUserLogin, uploadMulter, resizeAllImages, updateProperty)
 
 module.exports = router

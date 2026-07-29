@@ -3,8 +3,8 @@ import { Trash2, Pencil, MapPin, AreaChart } from "lucide-react";
 import PropertyGallery from "./PropertyGallery";
 import CardLayout from "@/Layouts/CardLayout";
 import { useNavigate, useParams } from "react-router-dom";
-import { getData } from "@/services/services";
-import { useQuery } from "@tanstack/react-query";
+import { deleteData, getData } from "@/services/services";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { PropertyType } from "@/types";
 const PropertyDetails = () => {
     const { id, propertyId } = useParams()
@@ -14,11 +14,19 @@ const PropertyDetails = () => {
     })
     const property = propertyResponse?.property || {} as PropertyType;
     const navigate = useNavigate()
+    const { mutateAsync: deleteProperty, isPending } = useMutation({
+        mutationFn: () => deleteData(`/properties/${propertyId}`),
+        onSuccess: () => {
+            navigate(`/companies/${id}/properties`)
+        }
+    })
     return (
         <div className="flex gap-20">
             <div className="w-[60%] flex flex-col gap-8">
                 <div className="flex gap-4">
-                    <CustomButton className="bg-white flex hover:bg-red-500 hover:text-white text-red-500">
+                    <CustomButton onClick={() => {
+                        deleteProperty()
+                    }} disabled={isPending} className="bg-white flex hover:bg-red-500 hover:text-white text-red-500">
                         <Trash2 />
                         <span >حذف</span>
                     </CustomButton>

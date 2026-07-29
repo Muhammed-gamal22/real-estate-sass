@@ -3,6 +3,8 @@ import { MapPin, Bed, Bath, Maximize, MoreVertical } from 'lucide-react'
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from './ui/button';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { deleteData } from '@/services/services';
 
 
 const Property = (prop: PropertyType) => {
@@ -13,13 +15,21 @@ const Property = (prop: PropertyType) => {
   };
   const [showMenu, setShowMenu] = useState(false);
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const { mutate: deleteMutate, isPending: deletePending } = useMutation({
+    mutationFn: (id: string) =>
+      deleteData(`/properties/${id}`),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["properties"] })
+    }
+  })
   return (
-    <div key={prop._id} className="glass-card rounded-xl overflow-hidden group cursor-pointer hover:shadow-md transition-shadow">
+    <div key={prop?._id} className="glass-card rounded-xl overflow-hidden group cursor-pointer hover:shadow-md transition-shadow">
       <div className="relative h-48 overflow-hidden">
-        <img src={prop.property_photos[0]?.url?.toString() || ""} alt={prop.property_name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+        <img src={prop?.property_photos?.[0]?.url?.toString() || ""} alt={prop?.property_name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
         <div className="absolute top-3 left-3 flex gap-2">
-          <span className={`px-2.5 py-1 rounded-lg text-xs font-medium border ${statusColor[prop.property_status]}`}>{prop.property_status}</span>
-          <span className="px-2.5 py-1 rounded-lg text-xs font-medium bg-card/80 backdrop-blur-sm text-foreground">{prop.property_type}</span>
+          <span className={`px-2.5 py-1 rounded-lg text-xs font-medium border ${statusColor[prop?.property_status]}`}>{prop?.property_status}</span>
+          <span className="px-2.5 py-1 rounded-lg text-xs font-medium bg-card/80 backdrop-blur-sm text-foreground">{prop?.property_type}</span>
         </div>
         <button onClick={() => {
           setShowMenu(!showMenu)
@@ -30,16 +40,17 @@ const Property = (prop: PropertyType) => {
               <div className="absolute   top-8 right-6 w-full h-full z-[9999999]">
                 <div className="bg-white p-2 inline-block text-right w-[200px] rounded-lg">
                   <button onClick={() => {
-                    navigate(`${prop._id}`)
+                    navigate(`${prop?._id}`)
                     setShowMenu(false)
                   }} className="w-full hover:bg-primary hover:text-white rounded-md p-2 text-right">عرض</button>
                   <button onClick={() => {
-                    navigate(`${prop._id}/edit`)
+                    navigate(`${prop?._id}/edit`)
                     setShowMenu(false)
                   }} className="w-full hover:bg-primary hover:text-white rounded-md p-2 text-right">تعديل</button>
                   <button onClick={() => {
+                    deleteMutate(prop?._id)
                     setShowMenu(false)
-                  }} className="w-full hover:bg-destructive hover:text-white rounded-md p-2 text-right">حذف</button>
+                  }} disabled={deletePending} className="w-full hover:bg-destructive hover:text-white rounded-md p-2 text-right">حذف</button>
                 </div>
               </div>
             )
