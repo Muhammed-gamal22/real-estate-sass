@@ -10,4 +10,10 @@ export const useModalStore = create<ModalStoreProps>((set) => ({
     closeUnitModal: () => set({ isOpenUnitModal: false }),
     openPropertyModal: () => set({ isOpenPropertyModal: true }),
     closePropertyModal: () => set({ isOpenPropertyModal: false }),
+    isOpenNewClient: false,
+    openNewClient: () => set({ isOpenNewClient: true }),
+    closeNewClient: () => set({ isOpenNewClient: false }),
+    isOpenUserModal: false,
+    openUserModal: () => set({ isOpenUserModal: true }),
+    closeUserModal: () => set({ isOpenUserModal: false }),
 }))

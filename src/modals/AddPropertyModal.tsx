@@ -57,9 +57,8 @@ const AddPropertyModal = () => {
     formData.append("property_baths", data.property_baths.toString());
     formData.append("property_space", data.property_space.toString());
     formData.append("property_price", data.property_price.toString());
-
     for (const file of data.property_photos) {
-      formData.append("property_photos", file);
+      formData.append("property_photos", file as any);
     }
     await createProperty(formData);
   };

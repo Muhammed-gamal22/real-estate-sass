@@ -53,3 +53,30 @@ export interface UnitType {
     unit_space: string,
     unit_price: string,
 }
+
+export interface ClientType {
+    _id?: string;
+    company_id?: string;
+    client_name: string;
+    client_phone: string;
+    client_email?: string;
+    client_address?: string;
+    property_interest?: string;
+    source?: string;
+    stage?: string;
+    notes?: string;
+    createdAt?: string;
+}
+
+export interface UserType {
+    _id?: string;
+    company_id?: string;
+    user_name: string;
+    user_email: string;
+    user_password?: string;
+    phone?: string;
+    user_role: string;
+    user_status?: string;
+    last_login?: string;
+    createdAt?: string;
+}

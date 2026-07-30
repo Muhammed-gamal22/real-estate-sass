@@ -14,4 +14,10 @@ export interface ModalStoreProps {
     closeUnitModal: () => void;
     openPropertyModal: () => void;
     closePropertyModal: () => void;
+    isOpenNewClient: boolean;
+    openNewClient: () => void;
+    closeNewClient: () => void;
+    isOpenUserModal: boolean;
+    openUserModal: () => void;
+    closeUserModal: () => void;
 }

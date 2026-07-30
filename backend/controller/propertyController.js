@@ -38,7 +38,6 @@ exports.getPropertyStatus = catchAsync(async (req, res) => {
 })
 exports.getAllProperties = catchAsync(async (req, res) => {
     const queryObj = { ...req.query, company_id: req.companyUser.company_id };
-    let totalPages = 0;
     const excludFields = ["page", "limit"]
     excludFields.forEach(field => delete queryObj[field])
     const page = Number(req.query.page) * 1 || 1;
@@ -51,21 +50,26 @@ exports.getAllProperties = catchAsync(async (req, res) => {
         };
     }
     const properties = await Property.find(queryObj).sort({ createdAt: -1 }).skip(skip).limit(limit);
-    if (req.query.page) {
-        const allProperties = await Property.countDocuments(queryObj)
-        totalPages = Math.ceil(allProperties / limit)
-        if (skip >= allProperties) {
-            return res.status(200).json({
-                status: "success",
-                properties: [],
-                page,
-                pages: totalPages,
-            });
-        }
+    const allProperties = await Property.countDocuments(queryObj)
+    const allCompanyProperties = await Property.countDocuments({
+        company_id: req.companyUser.company_id,
+    })
+    const totalPages = Math.ceil(allProperties / limit)
+    if (skip >= allProperties) {
+        return res.status(200).json({
+            status: "success",
+            properties: [],
+            allProperties,
+            allCompanyProperties,
+            page,
+            pages: totalPages,
+        });
     }
+
     res.status(200).json({
         status: "success",
         properties,
+        allCompanyProperties,
         page,
         pages: totalPages,
     })
