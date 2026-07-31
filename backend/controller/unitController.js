@@ -11,6 +11,12 @@ exports.addUnit = catchAsync(async (req, res, next) => {
 
   const unit_number = `U-${String(count_documents).padStart(3, "0")}`;
 
+  if (req.body.unit_status === "مباع") {
+    req.body.sold_at = req.body.sold_at || new Date();
+  } else {
+    req.body.sold_at = undefined;
+  }
+
   const newUnit = await Unit.create({
     unit_number,
     company_id: req.companyUser.company_id,
@@ -22,7 +28,6 @@ exports.addUnit = catchAsync(async (req, res, next) => {
     data: newUnit,
   });
 });
-
 exports.getProjectNames = catchAsync(async (req, res, next) => {
   const projects = await Project.find({
     company_id: req.companyUser.company_id,
@@ -109,10 +114,39 @@ exports.getSingleUnit = catchAsync(async (req, res, next) => {
 
 exports.updateUnit = catchAsync(async (req, res, next) => {
   const { id } = req.params;
+
+  const oldUnit = await Unit.findOne({
+    _id: id,
+    company_id: req.companyUser.company_id,
+  });
+
+  if (!oldUnit) {
+    return next(new AppError("Unit not found", 404));
+  }
+
+  // أول مرة تتحول إلى مباع
+  if (
+    oldUnit.unit_status !== "مباع" &&
+    req.body.unit_status === "مباع"
+  ) {
+    req.body.sold_at = req.body.sold_at || new Date();
+  }
+
+  // رجعت من مباع إلى أي حالة أخرى
+  if (req.body.unit_status && req.body.unit_status !== "مباع") {
+    req.body.sold_at = undefined;
+  }
+
   const unit = await Unit.findOneAndUpdate(
-    { _id: id, company_id: req.companyUser.company_id },
+    {
+      _id: id,
+      company_id: req.companyUser.company_id,
+    },
     req.body,
-    { new: true, runValidators: true }
+    {
+      new: true,
+      runValidators: true,
+    }
   );
 
   res.status(200).json({

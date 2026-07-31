@@ -51,8 +51,6 @@ exports.getAllClients = catchAsync(async (req, res, next) => {
 
   const totalClients = await Client.countDocuments({ company_id: companyObjectId });
   const filteredCount = await Client.countDocuments(queryObj);
-
-  // Aggregation Pipeline for client stage statistics
   const stageStats = await Client.aggregate([
     { $match: { company_id: companyObjectId } },
     { $group: { _id: "$stage", count: { $sum: 1 } } },

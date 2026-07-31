@@ -4,6 +4,9 @@ const unitSchema = new mongoose.Schema({
         type: String,
         required: [true, "company id is required"]
     },
+    sold_at: {
+        type: Date,
+    },
     unit_number: {
         type: String,
         required: [true, "unit number is required"]

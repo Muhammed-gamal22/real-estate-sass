@@ -65,6 +65,7 @@ const Units = () => {
   const units = dataRes?.units || [];
   const totalPages = dataRes?.totalPages || 1;
   const totalUnitsCount = dataRes?.totalUnits ?? units.length;
+  console.log(units);
 
   const handleSearchChange = (value: string) => {
     setSearch(value);
@@ -108,9 +109,8 @@ const Units = () => {
         const statusVal = row.original.unit_status;
         return (
           <span
-            className={`px-2.5 py-1 rounded-lg text-xs font-medium border ${
-              statusColor[statusVal] || "bg-muted text-muted-foreground"
-            }`}
+            className={`px-2.5 py-1 rounded-lg text-xs font-medium border ${statusColor[statusVal] || "bg-muted text-muted-foreground"
+              }`}
           >
             {statusVal}
           </span>

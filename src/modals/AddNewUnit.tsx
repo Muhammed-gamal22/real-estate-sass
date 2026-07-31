@@ -89,7 +89,7 @@ const AddNewUnit = ({
     enabled: !!unitId && isOpenUnitModal,
   });
 
-  const unitData = unitDataRes?.unit || {};
+  const unitData = unitDataRes?.unit
 
   useEffect(() => {
     setErrorMessage(null);
@@ -165,7 +165,7 @@ const AddNewUnit = ({
 
                 {isLoadingUnitData ? (
                   <div className="py-12 flex flex-col items-center justify-center gap-2 text-muted-foreground">
-                    <Loader2 className="w-6 h-6 animate-spin text-primary" />
+                    <Loader2 className="w-6 h-6 dfsanimate-spin text-primary" />
                     <p className="text-sm">جاري تحميل بيانات الوحدة...</p>
                   </div>
                 ) : (
@@ -238,8 +238,8 @@ const AddNewUnit = ({
                 {isSubmitting
                   ? "جاري الحفظ..."
                   : unitId
-                  ? "تعديل الوحدة"
-                  : "إضافة الوحدة"}
+                    ? "تعديل الوحدة"
+                    : "إضافة الوحدة"}
               </CustomButton>
               <CustomButton
                 type="button"
