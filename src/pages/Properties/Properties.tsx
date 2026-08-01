@@ -3,7 +3,6 @@ import DashboardHeader from "@/components/DashboardHeader";
 import { Button } from "@/components/ui/button";
 import { Search, Plus, Filter, Grid3X3, List, House, Loader, Scroll, Loader2, Loader2Icon } from "lucide-react";
 import { useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
 // import { openModal } from "@/store/models/model-store";
 import AddPropertyModal from "@/modals/AddPropertyModal";
 import Property from "@/components/Property";
@@ -13,6 +12,7 @@ import { getData } from "@/services/services";
 import { useNavigate } from "react-router-dom";
 import { useModalStore } from "@/store/models/model-store";
 import EmptyBox from "@/customs/EmptyBox";
+import CustomButton from "@/customs/Button";
 const statusColor: Record<string, string> = {
   "متاح": "bg-success/10 text-success border-success/20",
   "محجوز": "bg-warning/10 text-warning border-warning/20",
@@ -23,44 +23,25 @@ const Properties = () => {
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const { openPropertyModal } = useModalStore()
   const [searchValue, setSearchValue] = useState("")
-  const { data: propResponse, fetchNextPage, hasNextPage, isFetchingNextPage, isPending } = useInfiniteQuery<{
-    properties: PropertyType[],
-    page: number,
-    allCompanyProperties: number,
-    pages: number
-  }, Error>({
-    queryKey: ["properties", searchValue],
-    initialPageParam: 1,
-    getNextPageParam: (lastPage) => {
-      if (lastPage?.page && lastPage?.pages && lastPage?.page < lastPage?.pages) {
-        return lastPage.page + 1
-      }
-      return undefined
-    },
-    queryFn: ({ pageParam }) => getData("/properties", {
+  const [pageIndex, setPageIndex] = useState(0);
+  const pageSize = 6;
+  const { data: propResponse, isPending, isError } = useQuery({
+    queryKey: ["properties", searchValue, pageIndex, pageSize],
+    queryFn: () => getData("/properties", {
       ...(searchValue && { property_name: searchValue }),
-      page: pageParam
+      page: pageIndex + 1,
+      limit: pageSize,
+      // page: pageParam
     })
   })
-  const properties = propResponse?.pages?.flatMap(page => page?.properties) || [];
-  const allProperties = propResponse?.pages?.[0]?.allCompanyProperties;
-  const onScroll = (e: React.UIEvent<HTMLDivElement>) => {
-    const { scrollTop, scrollHeight, clientHeight } = e.currentTarget;
-    const isBottom = scrollHeight - scrollTop <= clientHeight + 50;
-    if (isBottom && hasNextPage && !isFetchingNextPage) {
-      fetchNextPage();
-    }
-  };
-
-
-
-
+  const properties = propResponse?.properties || [];
+  const totalPages = propResponse?.pages || 0
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-xl font-heading font-bold text-foreground">إدارة العقارات</h2>
-          <p className="text-sm text-muted-foreground mt-1">إجمالي {allProperties} عقار</p>
+          {/* <p className="text-sm text-muted-foreground mt-1">إجمالي {allProperties} عقار</p> */}
         </div>
         <Button onClick={() => {
           openPropertyModal()
@@ -75,28 +56,49 @@ const Properties = () => {
           <input onChange={(e) => setSearchValue(e.target.value)} type="text" placeholder="بحث عن عقار..." className="bg-transparent text-sm outline-none w-full placeholder:text-muted-foreground" />
         </div>
       </div>
-      {properties.length > 0 ? <div
-        onScroll={onScroll}
-        className="h-[calc(100vh-400px)] overflow-y-auto"
-      >
-        <div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
-        >
-          {properties?.map((prop) => (
-            <Property key={prop?._id} {...prop} />
-          ))}
-        </div>
-
-        {isFetchingNextPage && (
-          <div className="col-span-full flex justify-center py-4">
-            <Loader2Icon className="animate-spin" />
+      {properties.length > 0 ?
+        <div>
+          <div
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+          >
+            {properties?.map((prop) => (
+              <Property key={prop?._id} {...prop} />
+            ))}
           </div>
-        )}
-      </div> : properties.length === 0 && !isPending ? <EmptyBox
-        icon={<House className="w-10 h-10 text-muted-foreground/50" />}
-        title="لا توجد عقارات" /> : isPending ? <div className="flex items-center justify-center h-full">
-          <Loader2 className="animate-spin" />
-        </div> : null}
+          <div className="flex p-2 gap-3 items-center">
+            <CustomButton
+              className="!bg-muted text-black disabled:!cursor-not-allowed"
+              disabled={pageIndex === 0}
+              onClick={() =>
+                setPageIndex(pageIndex - 1)
+              } >
+              Prev
+            </CustomButton>
+            <span>
+              Page {pageIndex + 1} / {totalPages}
+            </span>
+
+            <CustomButton
+              disabled={pageIndex + 1 >= totalPages}
+              onClick={() =>
+                setPageIndex(pageIndex + 1)
+              }
+            >
+              Next
+            </CustomButton>
+          </div>
+        </div>
+        : properties.length === 0 && !isPending ? <EmptyBox
+          icon={<House className="w-10 h-10 text-muted-foreground/50" />}
+          title="لا توجد عقارات" /> : isPending ? <div className="flex items-center justify-center h-full">
+            <Loader2 className="animate-spin" />
+          </div> : null}
+      {isPending && !isError && (
+        <div className="glass-card rounded-xl p-12 flex flex-col items-center justify-center gap-3 text-muted-foreground">
+          <Loader2 className="w-8 h-8 animate-spin text-primary" />
+          <p className="text-sm">جاري تحميل العقارات...</p>
+        </div>
+      )}
       <AddPropertyModal />
     </div>
   );

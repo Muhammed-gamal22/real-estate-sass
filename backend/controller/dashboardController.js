@@ -51,7 +51,6 @@ exports.getMonthlySalesAndCLients = catchAsync(async (req, res) => {
             $sort: { "_id": 1 },
         },
     ]);
-    console.log(clients);
     const sales = await Unit.aggregate([
         {
             $match: {
@@ -85,8 +84,6 @@ exports.getMonthlySalesAndCLients = catchAsync(async (req, res) => {
         "نوفمبر",
         "ديسمبر",
     ];
-    console.log(clients)
-
     const result = months.map((month, index) => ({
         month,
         sales: sales.find((s) => s._id === index + 1)?.count || 0,
