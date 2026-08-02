@@ -13,6 +13,7 @@ import { useNavigate } from "react-router-dom";
 import { useModalStore } from "@/store/models/model-store";
 import EmptyBox from "@/customs/EmptyBox";
 import CustomButton from "@/customs/Button";
+import CustomLoader from "@/customs/CustomLoader";
 const statusColor: Record<string, string> = {
   "متاح": "bg-success/10 text-success border-success/20",
   "محجوز": "bg-warning/10 text-warning border-warning/20",
@@ -36,12 +37,13 @@ const Properties = () => {
   })
   const properties = propResponse?.properties || [];
   const totalPages = propResponse?.pages || 0
+  const allProperties = propResponse?.allCompanyProperties || 0;
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-xl font-heading font-bold text-foreground">إدارة العقارات</h2>
-          {/* <p className="text-sm text-muted-foreground mt-1">إجمالي {allProperties} عقار</p> */}
+          <p className="text-sm text-muted-foreground mt-1">إجمالي {allProperties} عقار</p>
         </div>
         <Button onClick={() => {
           openPropertyModal()
@@ -90,14 +92,9 @@ const Properties = () => {
         </div>
         : properties.length === 0 && !isPending ? <EmptyBox
           icon={<House className="w-10 h-10 text-muted-foreground/50" />}
-          title="لا توجد عقارات" /> : isPending ? <div className="flex items-center justify-center h-full">
-            <Loader2 className="animate-spin" />
-          </div> : null}
+          title="لا توجد عقارات" /> : null}
       {isPending && !isError && (
-        <div className="glass-card rounded-xl p-12 flex flex-col items-center justify-center gap-3 text-muted-foreground">
-          <Loader2 className="w-8 h-8 animate-spin text-primary" />
-          <p className="text-sm">جاري تحميل العقارات...</p>
-        </div>
+        <CustomLoader text="جاري تحميل العقارات..." />
       )}
       <AddPropertyModal />
     </div>

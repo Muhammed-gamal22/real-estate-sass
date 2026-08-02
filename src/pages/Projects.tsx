@@ -11,6 +11,8 @@ import { getData } from "@/services/services";
 import { useModalStore } from "@/store/models/model-store";
 import CustomButton from "@/customs/Button";
 import { useState } from "react";
+import CustomLoader from "@/customs/CustomLoader";
+import EmptyBox from "@/customs/EmptyBox";
 // const projects = [
 //   { id: 1, name: "مشروع واحة النرجس", location: "الرياض، حي النرجس", units: 120, sold: 89, progress: 74, status: "قيد التنفيذ", startDate: "2024-01", endDate: "2025-06", manager: "م. خالد العمري", budget: "45,000,000" },
 //   { id: 2, name: "أبراج الروضة السكنية", location: "جدة، حي الروضة", units: 200, sold: 156, progress: 92, status: "قيد التنفيذ", startDate: "2023-06", endDate: "2025-03", manager: "م. سعد الحربي", budget: "120,000,000" },
@@ -19,20 +21,23 @@ import { useState } from "react";
 //   { id: 5, name: "مشروع بوابة مكة", location: "مكة المكرمة، الشوقية", units: 80, sold: 5, progress: 15, status: "تخطيط", startDate: "2025-01", endDate: "2027-06", manager: "م. ناصر القحطاني", budget: "60,000,000" },
 // ];
 const Projects = () => {
-  const { isOpenProjectModal, openProjectModal, closeProjectModal } = useModalStore();
+  const { openProjectModal } = useModalStore();
   const [projectId, setProjectId] = useState("")
-  const { data: resData, isLoading } = useQuery({
-    queryKey: ['projects'],
-    queryFn: () => getData("/projects"),
+  const [pageIndex, setPageIndex] = useState(0);
+  const pageSize = 2;
+  const { data: resData, isLoading, isError } = useQuery({
+    queryKey: ['projects', pageIndex, pageSize],
+    queryFn: () => getData("/projects", {
+      page: pageIndex + 1,
+      limit: pageSize,
+    }),
   })
   const projects = resData?.projects || []
-
-
+  const totalPages = resData?.pages || 0;
   const { data: projectStaticsRes } = useQuery({
     queryKey: ["project-statics"],
     queryFn: () => getData("/projects/get-project-statics")
   })
-
   const projectStatics = projectStaticsRes?.projectStatics || []
 
 
@@ -51,7 +56,6 @@ const Projects = () => {
           </CustomButton>
         </div>
 
-        {/* Stats */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {projectStatics.map((projectStatic) => (
             <div className="glass-card gap-2 rounded-xl p-4 text-center">
@@ -66,6 +70,38 @@ const Projects = () => {
           {projects.map((project) => (
             <Project setProjectId={setProjectId} project={project} />
           ))}
+          {isLoading && !isError && (
+            <div className="col-span-2">
+              <CustomLoader text="جاري تحميل المشاريع..." />
+            </div>
+          )}
+          {
+            projects.length === 0 && !isLoading && !isError && (
+              <EmptyBox icon={<Building2 className="w-10 h-10 text-muted-foreground/50" />} title="لا توجد مشاريع" />
+            )
+          }
+        </div>
+        <div className="flex p-2 gap-3 items-center">
+          <CustomButton
+            className="!bg-muted text-black disabled:!cursor-not-allowed"
+            disabled={pageIndex === 0}
+            onClick={() =>
+              setPageIndex(pageIndex - 1)
+            } >
+            Prev
+          </CustomButton>
+          <span>
+            Page {pageIndex + 1} / {totalPages}
+          </span>
+
+          <CustomButton
+            disabled={pageIndex + 1 >= totalPages}
+            onClick={() =>
+              setPageIndex(pageIndex + 1)
+            }
+          >
+            Next
+          </CustomButton>
         </div>
       </div>
       <AddNewProject projectId={projectId} />

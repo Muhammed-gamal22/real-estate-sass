@@ -134,7 +134,6 @@ const UsersPage = () => {
         </CustomButton>
       </div>
 
-      {/* Search Input Bar */}
       <div className="glass-card rounded-xl p-4 flex items-center gap-3">
         <div className="flex items-center gap-2 bg-background border border-border rounded-lg px-3 py-2 flex-1">
           <Search className="w-4 h-4 text-muted-foreground" />
@@ -148,7 +147,7 @@ const UsersPage = () => {
         </div>
       </div>
 
-      {/* Error State */}
+
       {isError && (
         <div className="glass-card rounded-xl p-6 text-center space-y-3 border border-destructive/20 bg-destructive/5">
           <div className="flex justify-center text-destructive">
@@ -205,9 +204,8 @@ const UsersPage = () => {
                     <div className="flex items-start justify-between mb-4">
                       <div className="flex items-center gap-3">
                         <div
-                          className={`w-12 h-12 rounded-xl ${
-                            roleColors[user.user_role] || "stat-gradient-blue"
-                          } flex items-center justify-center text-primary-foreground font-heading font-bold text-lg`}
+                          className={`w-12 h-12 rounded-xl ${roleColors[user.user_role] || "stat-gradient-blue"
+                            } flex items-center justify-center text-primary-foreground font-heading font-bold text-lg`}
                         >
                           {initialAvatar}
                         </div>
@@ -249,11 +247,10 @@ const UsersPage = () => {
 
                   <div className="flex items-center justify-between pt-3 border-t border-border">
                     <span
-                      className={`px-2.5 py-0.5 rounded-full text-xs font-medium border ${
-                        user.user_status === "نشط"
-                          ? "bg-success/10 text-success border-success/20"
-                          : "bg-muted text-muted-foreground border-border"
-                      }`}
+                      className={`px-2.5 py-0.5 rounded-full text-xs font-medium border ${user.user_status === "نشط"
+                        ? "bg-success/10 text-success border-success/20"
+                        : "bg-muted text-muted-foreground border-border"
+                        }`}
                     >
                       {user.user_status || "نشط"}
                     </span>
@@ -265,43 +262,9 @@ const UsersPage = () => {
               );
             })}
           </div>
-
-          {/* Pagination Controls */}
-          <div className="flex flex-wrap items-center justify-between gap-4 p-4 glass-card rounded-xl">
-            <div className="text-xs text-muted-foreground">
-              عرض {filteredUsers.length} من أصل {totalCount} مستخدم
-            </div>
-
-            <div className="flex items-center gap-2">
-              <Button
-                variant="outline"
-                size="sm"
-                disabled={pageIndex === 0}
-                onClick={() => setPageIndex((prev) => Math.max(prev - 1, 0))}
-                className="gap-1 text-xs"
-              >
-                <ChevronRight className="w-4 h-4" /> السابق
-              </Button>
-
-              <span className="text-xs px-3 py-1 font-medium bg-background border border-border rounded-md">
-                صفحة {pageIndex + 1} من {totalPages}
-              </span>
-
-              <Button
-                variant="outline"
-                size="sm"
-                disabled={pageIndex + 1 >= totalPages}
-                onClick={() => setPageIndex((prev) => prev + 1)}
-                className="gap-1 text-xs"
-              >
-                التالي <ChevronLeft className="w-4 h-4" />
-              </Button>
-            </div>
-          </div>
         </>
       )}
 
-      {/* Add / Edit User Modal */}
       <AddNewUser userId={selectedUserId} />
     </div>
   );

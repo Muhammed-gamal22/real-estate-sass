@@ -21,7 +21,16 @@ exports.getAllProjects = catchAsync(async (req, res, next) => {
   const companyObjectId = mongoose.Types.ObjectId.isValid(rawCompanyId)
     ? new mongoose.Types.ObjectId(rawCompanyId)
     : rawCompanyId;
-
+  const queryObj = { ...req.query, company_id: companyObjectId };
+  const excludFields = ["page", "limit"]
+  excludFields.forEach(field => delete queryObj[field])
+  const page = Number(req.query.page) * 1 || 1;
+  const limit = Number(req.query.limit) * 1 || 6;
+  const skip = (page - 1) * limit;
+  const allProjects = await Project.countDocuments({
+    company_id: companyObjectId,
+  });
+  const totalPages = Math.ceil(allProjects / limit)
   const projects = await Project.aggregate([
     {
       $match: {
@@ -84,11 +93,24 @@ exports.getAllProjects = catchAsync(async (req, res, next) => {
         },
       },
     },
-  ]);
+  ]).sort({ createdAt: -1 }).skip(skip).limit(limit);
+  if (skip >= allProjects) {
+    return res.status(200).json({
+      status: "success",
+      projects: [],
+      allProjects,
+      page,
+      pages: totalPages,
+    });
+  }
+
 
   res.status(200).json({
     status: "success",
     projects,
+    allProjects,
+    page,
+    pages: totalPages,
   });
 });
 
