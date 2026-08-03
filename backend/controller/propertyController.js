@@ -5,8 +5,9 @@ const uploadToCloudinary = require("../utils/uploadToCloudinary.js");
 const cloudinary = require("../utils/cloudinary.js")
 
 exports.createProperty = catchAsync(async (req, res) => {
+    console.log("Create:", req.companyUser.company_id);
     const property = await Property.create({
-        company_id: req.companyUser.company_id,
+        company_id: req.companyUser?.company_id,
         ...req.body
     })
     res.status(201).json({
@@ -16,9 +17,11 @@ exports.createProperty = catchAsync(async (req, res) => {
 })
 
 exports.updateProperty = catchAsync(async (req, res) => {
+
     const { id } = req.params
+
     const property = await Property.findOneAndUpdate(
-        { company_id: req.companyUser.company_id, _id: id },
+        { company_id: req.companyUser?.company_id, _id: id },
         req.body,
         { new: true }
     )
@@ -37,7 +40,7 @@ exports.getPropertyStatus = catchAsync(async (req, res) => {
     })
 })
 exports.getAllProperties = catchAsync(async (req, res) => {
-    const queryObj = { ...req.query, company_id: req.companyUser.company_id };
+    const queryObj = { ...req.query, company_id: req.companyUser?.company_id };
     const excludFields = ["page", "limit"]
     excludFields.forEach(field => delete queryObj[field])
     const page = Number(req.query.page) * 1 || 1;
@@ -50,9 +53,11 @@ exports.getAllProperties = catchAsync(async (req, res) => {
         };
     }
     const properties = await Property.find(queryObj).sort({ createdAt: -1 }).skip(skip).limit(limit);
+
+    console.log("properties", properties);
     const allProperties = await Property.countDocuments(queryObj)
     const allCompanyProperties = await Property.countDocuments({
-        company_id: req.companyUser.company_id,
+        company_id: req.companyUser?.company_id,
     })
     const totalPages = Math.ceil(allProperties / limit)
     if (skip >= allProperties) {

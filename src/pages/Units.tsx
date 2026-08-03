@@ -170,8 +170,6 @@ const Units = () => {
             <Plus className="w-4 h-4" /> إضافة وحدة
           </Button>
         </div>
-
-        {/* Statistics Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
           {unitsStatics?.map((s: any) => (
             <div
@@ -186,7 +184,6 @@ const Units = () => {
           ))}
         </div>
 
-        {/* Search Bar */}
         <div className="glass-card rounded-xl p-4 flex items-center gap-3">
           <div className="flex items-center gap-2 bg-background border border-border rounded-lg px-3 py-2 flex-1">
             <Search className="w-4 h-4 text-muted-foreground" />
@@ -200,7 +197,6 @@ const Units = () => {
           </div>
         </div>
 
-        {/* Tabs Filter */}
         <Tabs defaultValue={unitStatus.all} dir="rtl">
           <TabsList>
             {Object.values(unitStatus).map((tabVal) => (
@@ -215,7 +211,6 @@ const Units = () => {
           </TabsList>
         </Tabs>
 
-        {/* Error State */}
         {isError && (
           <div className="glass-card rounded-xl p-6 text-center space-y-3 border border-destructive/20 bg-destructive/5">
             <div className="flex justify-center text-destructive">
@@ -237,7 +232,6 @@ const Units = () => {
           </div>
         )}
 
-        {/* Loading State */}
         {isLoading && !isError && (
           <div className="glass-card rounded-xl p-12 flex flex-col items-center justify-center gap-3 text-muted-foreground">
             <Loader2 className="w-8 h-8 animate-spin text-primary" />
@@ -245,7 +239,6 @@ const Units = () => {
           </div>
         )}
 
-        {/* Empty State */}
         {!isLoading && !isError && units.length === 0 && (
           <div className="py-4">
             <EmptyBox
@@ -255,7 +248,6 @@ const Units = () => {
           </div>
         )}
 
-        {/* Table Data */}
         {!isLoading && !isError && units.length > 0 && (
           <div className="glass-card rounded-xl overflow-hidden p-2">
             <CustomTable

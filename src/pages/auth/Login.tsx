@@ -32,16 +32,17 @@ export default function Login() {
   const params = useParams();
   useEffect(() => {
     const token = searchParams.get("token");
+    console.log(token, "token")
     if (token) {
-      localStorage.setItem("token", token);
+      sessionStorage.setItem("token", token);
       setToken(token);
     }
-  }, [params.id]);
+  }, [searchParams]);
 
   const { mutate, isPending } = useMutation({
     mutationFn: async (data: LoginForm) => postData("/auth/login", data),
     onSuccess: (response) => {
-      localStorage.setItem("token", response.token);
+      sessionStorage.setItem("token", response.token);
       if (response.token) {
         setToken(response.token);
         // navigate("/hq");

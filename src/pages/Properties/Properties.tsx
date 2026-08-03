@@ -28,6 +28,8 @@ const Properties = () => {
   const pageSize = 6;
   const { data: propResponse, isPending, isError } = useQuery({
     queryKey: ["properties", searchValue, pageIndex, pageSize],
+    gcTime: 0,
+    staleTime: 0,
     queryFn: () => getData("/properties", {
       ...(searchValue && { property_name: searchValue }),
       page: pageIndex + 1,

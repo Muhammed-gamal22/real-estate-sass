@@ -4,7 +4,7 @@ export const api = axios.create({
   baseURL: apiUrl,
 });
 api.interceptors.request.use((config) => {
-  const token = localStorage.getItem("token");
+  const token = sessionStorage.getItem("token");
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
@@ -15,7 +15,7 @@ export const getData = async (url: string, queryObj?: Object) => {
     const response = await api.get(url, queryObj ? { params: queryObj } : undefined)
     return response.data
   } catch (error) {
-    console.log(error)
+    throw error;
   }
 }
 
@@ -34,7 +34,7 @@ export const putData = async (url: string, data: Object) => {
     const response = await api.put(url, data)
     return response.data
   } catch (error) {
-    console.log(error)
+    throw error;
   }
 }
 export const patchData = async (url: string, data: Object) => {
@@ -42,7 +42,7 @@ export const patchData = async (url: string, data: Object) => {
     const response = await api.patch(url, data)
     return response.data
   } catch (error) {
-    console.log(error)
+    throw error;
   }
 }
 export const deleteData = async (url: string) => {
@@ -50,6 +50,6 @@ export const deleteData = async (url: string) => {
     const response = await api.delete(url)
     return response.data
   } catch (error) {
-    console.log(error)
+    throw error;
   }
 }
