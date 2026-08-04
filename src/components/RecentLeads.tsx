@@ -19,11 +19,10 @@ const stageColors: Record<string, string> = {
 
 const RecentLeads = () => {
   const { data: dataResponse } = useQuery({
-    queryKey: ["latest_properties"],
-    queryFn: () => getData("/dashboard/latest_properties")
+    queryKey: ["latest_clients"],
+    queryFn: () => getData("/dashboard/latest_clients")
   })
-  const latestProperties = dataResponse?.latestProperties || [];
-
+  const latestClients = dataResponse?.latestClients || [];
   return (
     <div className="glass-card rounded-xl p-5 animate-fade-in" style={{ animationDelay: "600ms" }}>
       <div className="flex items-center justify-between mb-4">
@@ -42,17 +41,17 @@ const RecentLeads = () => {
             </tr>
           </thead>
           <tbody>
-            {latestProperties?.map((lead) => (
-              <tr key={lead.phone} className="border-b border-border/50 hover:bg-muted/50 transition-colors">
-                <td className="py-3 px-2 font-medium text-foreground">{lead.name}</td>
-                <td className="py-3 px-2 text-muted-foreground direction-ltr" dir="ltr">{lead.phone}</td>
-                <td className="py-3 px-2 text-muted-foreground">{lead.property}</td>
+            {latestClients?.map((client) => (
+              <tr key={client.client_phone} className="border-b border-border/50 hover:bg-muted/50 transition-colors">
+                <td className="py-3 px-2 font-medium text-foreground">{client.client_name}</td>
+                <td className="py-3 px-2 text-muted-foreground">{client.client_phone}</td>
+                <td className="py-3 px-2 text-muted-foreground">{client.property_interest}</td>
                 <td className="py-3 px-2">
-                  <span className={`inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium border ${stageColors[lead.stage]}`}>
-                    {lead.stage}
+                  <span className={`inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium border ${stageColors[client.stage]}`}>
+                    {client.stage}
                   </span>
                 </td>
-                <td className="py-3 px-2 text-muted-foreground text-xs">{lead.date}</td>
+                <td className="py-3 px-2 text-muted-foreground text-xs">{new Date(client.createdAt).toLocaleDateString()}</td>
               </tr>
             ))}
           </tbody>

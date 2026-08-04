@@ -21,7 +21,6 @@ const statusColor: Record<string, string> = {
 };
 
 const Properties = () => {
-  const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const { openPropertyModal } = useModalStore()
   const [searchValue, setSearchValue] = useState("")
   const [pageIndex, setPageIndex] = useState(0);

@@ -177,7 +177,7 @@ exports.getLatestClients = catchAsync(
                 req.companyUser.company_id,
             );
 
-        const clients =
+        const latestClients =
             await Client.aggregate([
                 {
                     $match: {
@@ -196,7 +196,39 @@ exports.getLatestClients = catchAsync(
 
         return res.status(200).json({
             status: "success",
-            clients,
+            latestClients,
         });
     },
 );
+
+exports.getLatestProperties = catchAsync(
+    async (req, res) => {
+        const companyId =
+            new mongoose.Types.ObjectId(
+                req.companyUser.company_id,
+            );
+
+        const latestProperties =
+            await Property.aggregate([
+                {
+                    $match: {
+                        company_id: companyId,
+                    },
+                },
+                {
+                    $sort: {
+                        createdAt: -1,
+                    },
+                },
+                {
+                    $limit: 5,
+                },
+            ]);
+
+        return res.status(200).json({
+            status: "success",
+            latestProperties,
+        });
+    },
+);
+
