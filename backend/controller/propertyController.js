@@ -5,7 +5,6 @@ const uploadToCloudinary = require("../utils/uploadToCloudinary.js");
 const cloudinary = require("../utils/cloudinary.js")
 
 exports.createProperty = catchAsync(async (req, res) => {
-    console.log("Create:", req.companyUser.company_id);
     const property = await Property.create({
         company_id: req.companyUser?.company_id,
         ...req.body
@@ -53,8 +52,6 @@ exports.getAllProperties = catchAsync(async (req, res) => {
         };
     }
     const properties = await Property.find(queryObj).sort({ createdAt: -1 }).skip(skip).limit(limit);
-
-    console.log("properties", properties);
     const allProperties = await Property.countDocuments(queryObj)
     const allCompanyProperties = await Property.countDocuments({
         company_id: req.companyUser?.company_id,
@@ -95,6 +92,14 @@ exports.getPropertyById = catchAsync(async (req, res) => {
     res.status(200).json({
         status: "success",
         property
+    })
+})
+
+exports.getPropertyTypes = catchAsync(async (req, res) => {
+    const propertyTypes = ["شقق", "فلل", "أراضي", "مكاتب", "أخرى"];
+    res.status(200).json({
+        status: "success",
+        propertyTypes
     })
 })
 

@@ -94,3 +94,109 @@ exports.getMonthlySalesAndCLients = catchAsync(async (req, res) => {
         result,
     });
 })
+exports.getPropertyTypesStatics = catchAsync(
+    async (req, res) => {
+        const companyId =
+            new mongoose.Types.ObjectId(
+                req.companyUser.company_id,
+            );
+
+        const totalProperties =
+            await Property.countDocuments({
+                company_id: companyId,
+            });
+
+        const propertyTypesStatics =
+            await Property.aggregate([
+                {
+                    $match: {
+                        company_id: companyId,
+                    },
+                },
+                {
+                    $group: {
+                        _id: "$property_type",
+                        count: {
+                            $sum: 1,
+                        },
+                    },
+                },
+                {
+                    $project: {
+                        _id: 0,
+                        title: "$_id",
+                        count: 1,
+                        percentage: {
+                            $cond: [
+                                {
+                                    $gt: [
+                                        totalProperties,
+                                        0,
+                                    ],
+                                },
+                                {
+                                    $round: [
+                                        {
+                                            $multiply: [
+                                                {
+                                                    $divide: [
+                                                        "$count",
+                                                        totalProperties,
+                                                    ],
+                                                },
+                                                100,
+                                            ],
+                                        },
+                                        2,
+                                    ],
+                                },
+                                0,
+                            ],
+                        },
+                    },
+                },
+                {
+                    $sort: {
+                        title: 1,
+                    },
+                },
+            ]);
+
+        return res.status(200).json({
+            status: "success",
+            totalProperties,
+            propertyTypesStatics,
+        });
+    },
+);
+
+exports.getLatestClients = catchAsync(
+    async (req, res) => {
+        const companyId =
+            new mongoose.Types.ObjectId(
+                req.companyUser.company_id,
+            );
+
+        const clients =
+            await Client.aggregate([
+                {
+                    $match: {
+                        company_id: companyId,
+                    },
+                },
+                {
+                    $sort: {
+                        createdAt: -1,
+                    },
+                },
+                {
+                    $limit: 5,
+                },
+            ]);
+
+        return res.status(200).json({
+            status: "success",
+            clients,
+        });
+    },
+);

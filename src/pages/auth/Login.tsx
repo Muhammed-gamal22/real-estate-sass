@@ -32,7 +32,6 @@ export default function Login() {
   const params = useParams();
   useEffect(() => {
     const token = searchParams.get("token");
-    console.log(token, "token")
     if (token) {
       sessionStorage.setItem("token", token);
       setToken(token);

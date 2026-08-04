@@ -8,22 +8,36 @@ import SelectBox from '@/customs/SelectBox'
 import { InputFile } from '@/customs/InputFile'
 import { DialogFooter } from '@/components/ui/dialog'
 import { useModalStore } from '@/store/models/model-store'
-import { useMutation } from '@tanstack/react-query'
-import { postData } from '@/services/services'
+import { useMutation, useQuery } from '@tanstack/react-query'
+import { getData, postData } from '@/services/services'
 import { PropertyType } from '@/types'
-
+import { Label } from '@radix-ui/react-label'
+import { useQueryClient } from '@tanstack/react-query'
+import { toast } from 'sonner'
+import { Loader2 } from 'lucide-react'
 const AddPropertyModal = () => {
   const { isOpenPropertyModal, closePropertyModal } = useModalStore()
-  const { mutate: createProperty } = useMutation({
+  const queryClient = useQueryClient()
+
+  const { mutate: createProperty, isPending } = useMutation({
     mutationFn: (data: FormData) => postData("/properties", data),
     onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ["properties"],
+      });
       closePropertyModal()
-      // toast.success("تم إضافة العقار بنجاح")
+      toast.success("تم إضافة العقار بنجاح")
     },
     onError: (error) => {
-      // toast.error(error)
+      toast.error(error.message)
     }
   })
+
+  const { data: resData } = useQuery({
+    queryKey: ["property_types"],
+    queryFn: () => getData("/properties/property_types"),
+  })
+  const { propertyTypes = [] } = resData || {}
   const methods = useForm({
     defaultValues: {
       "property_name": "",
@@ -37,13 +51,18 @@ const AddPropertyModal = () => {
       "property_space": 0,
       "property_price": 0,
       "property_photos": [],
+      "property_other_type": "",
     },
   });
   const onSubmit = async (data: PropertyType) => {
     const formData = new FormData();
     formData.append("property_name", data.property_name);
     formData.append("property_location", data.property_location);
-    formData.append("property_type", data.property_type);
+    const property_type =
+      data.property_type === "أخرى"
+        ? data.property_other_type
+        : data.property_type;
+    formData.append("property_type", property_type);
     formData.append(
       "property_location_lat",
       data.property_location_lat.toString()
@@ -81,6 +100,7 @@ const AddPropertyModal = () => {
 
 
 
+
   return (
     <ModalLayout open={isOpenPropertyModal} onOpenChange={closePropertyModal} className="max-w-2xl w-full">
       <FormProvider  {...methods}>
@@ -91,7 +111,16 @@ const AddPropertyModal = () => {
               <div dir='rtl' className="space-y-6  mt-4">
                 <CustomInput name="property_name" placeholder="إسم العقار" rules={{ required: "هذا الحقل مطلوب" }} />
                 <CustomInput name="property_location" placeholder="إسم الحى" rules={{ required: "هذا الحقل مطلوب" }} />
-                <CustomInput name="property_type" placeholder="نوع العقار" rules={{ required: "هذا الحقل مطلوب" }} />
+                <div className='flex flex-col gap-2'>
+                  <Label>نوع العقار</Label>
+                  <SelectBox
+                    options={propertyTypes?.map((type: any) => ({ value: type, label: type }))}
+                    name='property_type'
+                    placeholder="نوع العقار"
+                    rules={{ required: "هذا الحقل مطلوب" }} />
+
+                </div>
+                {methods.watch("property_type") === "أخرى" && <CustomInput name="property_other_type" placeholder={"ادخل النوع  (أخرى)"} rules={{ required: "هذا الحقل مطلوب" }} />}
                 <CustomInput name="property_description" placeholder="وصف العقار" rules={{ required: "هذا الحقل مطلوب" }} />
                 <SelectBox options={OPTIONS} name="property_status" placeholder="حالة العقار" rules={{ required: "هذا الحقل مطلوب" }} />
                 <div className='grid gap-3 grid-cols-3'>
@@ -139,10 +168,17 @@ const AddPropertyModal = () => {
             <div className='flex justify-start gap-3'>
               <CustomButton
                 className='bg-primary text-white px-4 py-2 rounded-lg'
-                type="submit">إضافة</CustomButton>
-              {/* <CustomButton
+                type="submit" disabled={isPending}>
+                {isPending ?
+                  <div className='flex justify-center gap-3 items-center'>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <p>جاري الإضافة ... </p>
+                  </div>
+                  : "إضافة"}</CustomButton>
+              <CustomButton
+                type='button'
                 className='bg-secondary hover:text-white border-card-foreground text-card-foreground px-4 py-2 rounded-lg'
-                onClick={onOpenChange}>إلغاء</CustomButton> */}
+                onClick={closePropertyModal}>إلغاء</CustomButton>
             </div>
           </DialogFooter>
 

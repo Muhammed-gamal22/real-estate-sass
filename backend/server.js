@@ -7,5 +7,4 @@ dns.setServers(["8.8.8.8", "1.1.1.1"]);
 dotenv.config({ path: './config.env' });
 const port = process.env.PORT || 3002;
 connectDB();
-console.log(process.env.DATABASE);
 app.listen(port, () => console.log(`Server running on port ${port}`));

@@ -15,7 +15,6 @@ async function createAdmin() {
 
 
   if (exists) {
-    console.log("Admin already exists");
     process.exit();
   }
 
@@ -26,7 +25,6 @@ async function createAdmin() {
     role: "super-admin",
   });
 
-  console.log("Admin created successfully");
   process.exit();
 }
 

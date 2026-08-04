@@ -45,11 +45,6 @@ exports.protectCompanyUserLogin = catchAsync(async (req, res, next) => {
   }
   const decoded = jwt.verify(token, process.env.USER_COMPANY_JWT_SECRET);
   const companyUser = await CompanyUser.findById(decoded.id);
-  console.log("DB User:", {
-    id: companyUser._id,
-    company_id: companyUser.company_id,
-    email: companyUser.user_email,
-  });
   if (!companyUser) {
     return next(new AppError("The user belonging to this token does no longer exist.", 401));
   }

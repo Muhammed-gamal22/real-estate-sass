@@ -53,7 +53,6 @@ export function InputFile(props: React.InputHTMLAttributes<HTMLInputElement> & {
 
             {property_photos?.length > 0 && <div className="grid grid-cols-3 gap-3">
               {previews.map((src, index) => {
-                console.log(src)
                 return (
                   <div key={index} className="relative">
                     <img

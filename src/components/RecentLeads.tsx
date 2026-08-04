@@ -1,4 +1,6 @@
 import { Badge } from "@/components/ui/badge";
+import { getData } from "@/services/services";
+import { useQuery } from "@tanstack/react-query";
 
 const leads = [
   { name: "أحمد محمد", phone: "0501234567", property: "فيلا الرياض - حي النرجس", stage: "جديد", date: "منذ ساعتين" },
@@ -16,6 +18,12 @@ const stageColors: Record<string, string> = {
 };
 
 const RecentLeads = () => {
+  const { data: dataResponse } = useQuery({
+    queryKey: ["latest_properties"],
+    queryFn: () => getData("/dashboard/latest_properties")
+  })
+  const latestProperties = dataResponse?.latestProperties || [];
+
   return (
     <div className="glass-card rounded-xl p-5 animate-fade-in" style={{ animationDelay: "600ms" }}>
       <div className="flex items-center justify-between mb-4">
@@ -34,7 +42,7 @@ const RecentLeads = () => {
             </tr>
           </thead>
           <tbody>
-            {leads.map((lead) => (
+            {latestProperties?.map((lead) => (
               <tr key={lead.phone} className="border-b border-border/50 hover:bg-muted/50 transition-colors">
                 <td className="py-3 px-2 font-medium text-foreground">{lead.name}</td>
                 <td className="py-3 px-2 text-muted-foreground direction-ltr" dir="ltr">{lead.phone}</td>

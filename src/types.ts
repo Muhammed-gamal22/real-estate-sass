@@ -10,6 +10,7 @@ export type PropertyType = {
     property_description: string,
     property_beds: number,
     property_baths: number,
+    property_other_type: string,
     property_space: number,
     property_price: number,
     property_photos: [{

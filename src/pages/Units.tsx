@@ -65,7 +65,6 @@ const Units = () => {
   const units = dataRes?.units || [];
   const totalPages = dataRes?.totalPages || 1;
   const totalUnitsCount = dataRes?.totalUnits ?? units.length;
-  console.log(units);
 
   const handleSearchChange = (value: string) => {
     setSearch(value);

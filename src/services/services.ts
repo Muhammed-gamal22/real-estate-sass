@@ -23,7 +23,6 @@ export const getData = async (url: string, queryObj?: Object) => {
 export const postData = async (url: string, data: Object) => {
   try {
     const response = await api.post(url, data)
-    console.log(response.data)
     return response.data
   } catch (error) {
     throw error;
