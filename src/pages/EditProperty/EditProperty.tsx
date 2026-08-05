@@ -175,7 +175,7 @@ const EditProperty = () => {
                   </button>
                 </div>
               ))}
-              <InputFile name="property_photos" multiple placeholder="رفع الصور" rules={{}} />
+              <InputFile name="property_photos" multiple placeholder="إضافة المزيد من الصور" rules={{}} />
             </div>
           </CardLayout>
           <CardLayout className='p-8 mt-3' >

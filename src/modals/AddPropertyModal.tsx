@@ -82,24 +82,15 @@ const AddPropertyModal = () => {
     await createProperty(formData);
   };
 
+  const { data: propertyRes } = useQuery({
+    queryKey: ["property_status"],
+    queryFn: () => getData("/properties/property_status"),
+  })
 
-  const OPTIONS = [
-    {
-      value: "1",
-      label: "متاح"
-    },
-    {
-      value: "2",
-      label: "محجوز"
-    },
-    {
-      value: "3",
-      label: "مباع"
-    }
-  ]
-
-
-
+  const propertyStatusOptions = propertyRes?.propertyStatus?.map((type: string) => ({
+    value: type,
+    label: type,
+  }))
 
   return (
     <ModalLayout open={isOpenPropertyModal} onOpenChange={closePropertyModal} className="max-w-2xl w-full">
@@ -122,7 +113,7 @@ const AddPropertyModal = () => {
                 </div>
                 {methods.watch("property_type") === "أخرى" && <CustomInput name="property_other_type" placeholder={"ادخل النوع  (أخرى)"} rules={{ required: "هذا الحقل مطلوب" }} />}
                 <CustomInput name="property_description" placeholder="وصف العقار" rules={{ required: "هذا الحقل مطلوب" }} />
-                <SelectBox options={OPTIONS} name="property_status" placeholder="حالة العقار" rules={{ required: "هذا الحقل مطلوب" }} />
+                <SelectBox options={propertyStatusOptions || []} name="property_status" placeholder="حالة العقار" rules={{ required: "هذا الحقل مطلوب" }} />
                 <div className='grid gap-3 grid-cols-3'>
                   <CustomInput name="property_beds" type="number" placeholder="عدد الغرف" rules={{ required: false }} />
                   <CustomInput name="property_baths" type="number" placeholder="عدد الحمامات" rules={{ required: false }} />

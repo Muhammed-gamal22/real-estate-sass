@@ -18,15 +18,31 @@ exports.createProperty = catchAsync(async (req, res) => {
 exports.updateProperty = catchAsync(async (req, res) => {
 
     const { id } = req.params
+    const property = await Property.findOne({
+        company_id: req.companyUser.company_id,
+        _id: id,
+    });
+    if (req.body.property_photos) {
+        req.body.property_photos = [
+            ...property.property_photos,
+            ...req.body.property_photos
+        ];
+    }
 
-    const property = await Property.findOneAndUpdate(
-        { company_id: req.companyUser?.company_id, _id: id },
+    const updatedProperty = await Property.findOneAndUpdate(
+        {
+            company_id: req.companyUser.company_id,
+            _id: id,
+        },
         req.body,
-        { new: true }
-    )
+        {
+            new: true,
+            runValidators: true,
+        }
+    );
     res.status(200).json({
         status: "success",
-        data: property
+        data: updatedProperty
     })
 })
 

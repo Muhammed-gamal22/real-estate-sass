@@ -127,3 +127,19 @@ exports.deleteUser = catchAsync(async (req, res, next) => {
     data: null,
   });
 });
+
+exports.getUserRoles = catchAsync(async (req, res, next) => {
+  const userRoles = await CompanyUser.schema.path("user_role").enumValues;
+  res.status(200).json({
+    status: "success",
+    userRoles,
+  });
+});
+
+exports.getUserStatus = catchAsync(async (req, res, next) => {
+  const userStatus = await CompanyUser.schema.path("user_status").enumValues;
+  res.status(200).json({
+    status: "success",
+    userStatus,
+  });
+});

@@ -34,7 +34,8 @@ const CompanyUserSchema = new mongoose.Schema(
     user_role: {
       type: String,
       required: [true, "الدور الوظيفي مطلوب"],
-      default: "وكيل مبيعات",
+      enum: ["مدير النظام", "مدير مبيعات", "وكيل مبيعات", "محاسب"],
+      default: "مدير النظام",
     },
     user_status: {
       type: String,

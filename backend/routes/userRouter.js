@@ -7,6 +7,8 @@ const {
   getUserById,
   updateUser,
   deleteUser,
+  getUserRoles,
+  getUserStatus,
 } = require("../controller/userController.js");
 
 router
@@ -14,10 +16,20 @@ router
   .post(protectCompanyUserLogin, createUser)
   .get(protectCompanyUserLogin, getAllUsers);
 
+
+router
+  .route("/roles")
+  .get(protectCompanyUserLogin, getUserRoles);
+
+router
+  .route("/status")
+  .get(protectCompanyUserLogin, getUserStatus);
+
 router
   .route("/:id")
   .get(protectCompanyUserLogin, getUserById)
   .patch(protectCompanyUserLogin, updateUser)
   .delete(protectCompanyUserLogin, deleteUser);
+
 
 module.exports = router;

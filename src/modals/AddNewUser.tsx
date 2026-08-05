@@ -35,7 +35,21 @@ const AddNewUser = ({ userId }: { userId?: string }) => {
     enabled: !!userId && isOpenUserModal,
   });
 
+  const { data: roleRes, isLoading: isLoadingRoles } = useQuery({
+    queryKey: ["roles"],
+    queryFn: () => getData("users/roles"),
+    enabled: isOpenUserModal,
+  });
+
+  const { data: statusRes, isLoading: isLoadingStatus } = useQuery({
+    queryKey: ["status"],
+    queryFn: () => getData("users/status"),
+    enabled: isOpenUserModal,
+  });
+
   const userData = userRes?.user || userRes?.data;
+  const roles = roleRes?.userRoles || [];
+  const statuses = statusRes?.userStatus || [];
 
   const { mutate: createUser, isPending: isPendingCreate } = useMutation({
     mutationFn: (data: UserType) => postData("users", data),
@@ -194,12 +208,12 @@ const AddNewUser = ({ userId }: { userId?: string }) => {
                           userId
                             ? {}
                             : {
-                                required: "هذا الحقل مطلوب",
-                                minLength: {
-                                  value: 6,
-                                  message: "كلمة المرور 6 أحرف على الأقل",
-                                },
-                              }
+                              required: "هذا الحقل مطلوب",
+                              minLength: {
+                                value: 6,
+                                message: "كلمة المرور 6 أحرف على الأقل",
+                              },
+                            }
                         }
                       />
                     </div>
@@ -209,7 +223,7 @@ const AddNewUser = ({ userId }: { userId?: string }) => {
                         <label className="text-sm font-medium">الدور الوظيفي *</label>
                         <SelectBox
                           name="user_role"
-                          options={ROLE_OPTIONS}
+                          options={roles?.map((role: string) => ({ value: role, label: role }))}
                           placeholder="اختر الدور"
                           rules={{ required: "هذا الحقل مطلوب" }}
                         />
@@ -219,7 +233,7 @@ const AddNewUser = ({ userId }: { userId?: string }) => {
                         <label className="text-sm font-medium">حالة الحساب *</label>
                         <SelectBox
                           name="user_status"
-                          options={STATUS_OPTIONS}
+                          options={statuses?.map((status: string) => ({ value: status, label: status }))}
                           placeholder="اختر الحالة"
                           rules={{ required: "هذا الحقل مطلوب" }}
                         />
@@ -242,8 +256,8 @@ const AddNewUser = ({ userId }: { userId?: string }) => {
                 {isSubmitting
                   ? "جاري الحفظ..."
                   : userId
-                  ? "حفظ التعديلات"
-                  : "إضافة المستخدم"}
+                    ? "حفظ التعديلات"
+                    : "إضافة المستخدم"}
               </CustomButton>
               <CustomButton
                 type="button"
