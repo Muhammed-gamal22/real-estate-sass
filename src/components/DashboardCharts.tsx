@@ -66,9 +66,9 @@ const DashboardCharts = () => {
               data={propertyTypesStatics}
               cx="50%"
               cy="50%"
-
               innerRadius={55}
               outerRadius={80}
+
               dataKey="percentage"
               stroke="none"
             >

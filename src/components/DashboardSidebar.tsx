@@ -19,7 +19,7 @@ const DashboardSidebar = () => {
     { icon: Home, label: "الوحدات", path: `/companies/${id}/units` },
     { icon: Users, label: "العملاء المحتملين", path: `/companies/${id}/leads` },
     { icon: UserCog, label: "المستخدمين", path: `/companies/${id}/users` },
-    { icon: BarChart3, label: "التقارير", path: `/companies/${id}/reports` },
+    // { icon: BarChart3, label: "التقارير", path: `/companies/${id}/reports` },
     { icon: Settings, label: "الإعدادات", path: `/companies/${id}/settings` },
   ];
 
@@ -51,8 +51,8 @@ const DashboardSidebar = () => {
               key={item.label}
               onClick={() => navigate(item.path, { replace: true })}
               className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${isActive
-                  ? "bg-sidebar-primary text-sidebar-primary-foreground"
-                  : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+                ? "bg-sidebar-primary text-sidebar-primary-foreground"
+                : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
                 }`}
             >
               <item.icon className="w-5 h-5 shrink-0" />

@@ -10,6 +10,7 @@ api.interceptors.request.use((config) => {
   }
   return config;
 });
+
 export const getData = async (url: string, queryObj?: Object) => {
   try {
     const response = await api.get(url, queryObj ? { params: queryObj } : undefined)
@@ -18,8 +19,6 @@ export const getData = async (url: string, queryObj?: Object) => {
     throw error;
   }
 }
-
-
 export const postData = async (url: string, data: Object) => {
   try {
     const response = await api.post(url, data)

@@ -81,3 +81,16 @@ export interface UserType {
     last_login?: string;
     createdAt?: string;
 }
+export interface ProfileType {
+    _id?: string;
+    name?: string;
+    email?: string;
+    phone?: string;
+    address?: string;
+    commercial_register?: string;
+    status?: string;
+    renewal_date?: string;
+    akar_number?: string;
+    client_number?: string;
+    created_at?: string;
+}
