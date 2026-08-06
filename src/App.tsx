@@ -20,6 +20,7 @@ import Login from "./pages/auth/Login";
 import { useTokenStore } from "./store/services/token-store";
 import DashboardRedirect from "./pages/auth/DashboardRedirect";
 import LoginRedirect from "./pages/auth/LoginRedirect";
+import { Suspense } from "react"
 const queryClient = new QueryClient();
 
 const App = () => {

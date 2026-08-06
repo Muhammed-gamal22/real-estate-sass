@@ -27,7 +27,7 @@ const RecentLeads = () => {
     isLoading ? <div className="glass-card rounded-xl p-5 animate-fade-in" style={{ animationDelay: "600ms" }}>
       <CustomLoader text="جارى تحميل العملاء المحتملين" />
     </div> : latestClients.length === 0 && !isLoading && !isError ? <div className='lg:col-span-2' >
-      <EmptyBox title="لا يوجد عملاء" icon={<PackageOpen />} />
+      <EmptyBox title="لا يوجد عملاء" icon={<PackageOpen className="w-10 h-10 text-muted-foreground/50" />} />
     </div> : (!isError && latestClients && latestClients.length > 0) && <div className="glass-card rounded-xl p-5 animate-fade-in" style={{ animationDelay: "600ms" }}>
       <div className="flex items-center justify-between mb-4">
         <h3 className="font-heading font-semibold text-lg text-foreground">أحدث العملاء المحتملين</h3>

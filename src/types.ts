@@ -94,3 +94,8 @@ export interface ProfileType {
     client_number?: string;
     created_at?: string;
 }
+export interface ChangePasswordFormValues {
+    current_password: string,
+    new_password: string,
+    confirm_new_password: string
+}

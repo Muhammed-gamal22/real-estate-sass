@@ -101,7 +101,7 @@ const AddPropertyModal = () => {
             <DialogDescription dir="rtl">
               <div dir='rtl' className="space-y-6  mt-4">
                 <CustomInput name="property_name" placeholder="إسم العقار" rules={{ required: "هذا الحقل مطلوب" }} />
-                <CustomInput name="property_location" placeholder="إسم الحى" rules={{ required: "هذا الحقل مطلوب" }} />
+                <CustomInput name="property_location" placeholder="الموقع" rules={{ required: "هذا الحقل مطلوب" }} />
                 <div className='flex flex-col gap-2'>
                   <Label>نوع العقار</Label>
                   <SelectBox
@@ -140,10 +140,6 @@ const AddPropertyModal = () => {
                       for (const file of files) {
                         if (!file.type.startsWith("image/")) {
                           return "يجب أن تكون الملفات صور فقط";
-                        }
-
-                        if (file.size > 2 * 1024 * 1024) {
-                          return "حجم الصورة يجب أن يكون أقل من 2MB";
                         }
                       }
 

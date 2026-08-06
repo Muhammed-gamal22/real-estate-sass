@@ -70,18 +70,18 @@ const Projects = () => {
           {projects.map((project) => (
             <Project setProjectId={setProjectId} project={project} />
           ))}
-          {isLoading && !isError && (
-            <div className="col-span-2">
-              <CustomLoader text="جاري تحميل المشاريع..." />
-            </div>
-          )}
-          {
-            projects.length === 0 && !isLoading && !isError && (
-              <EmptyBox icon={<Building2 className="w-10 h-10 text-muted-foreground/50" />} title="لا توجد مشاريع" />
-            )
-          }
         </div>
-        <div className="flex p-2 gap-3 items-center">
+        {isLoading && !isError && (
+          <div className="col-span-2">
+            <CustomLoader text="جاري تحميل المشاريع..." />
+          </div>
+        )}
+        {
+          projects.length === 0 && !isLoading && !isError && (
+            <EmptyBox icon={<Building2 className="w-10 h-10 text-muted-foreground/50" />} title="لا توجد مشاريع" />
+          )
+        }
+        {projects.length > 0 && <div className="flex p-2 gap-3 items-center">
           <CustomButton
             className="!bg-muted text-black disabled:!cursor-not-allowed"
             disabled={pageIndex === 0}
@@ -102,7 +102,7 @@ const Projects = () => {
           >
             Next
           </CustomButton>
-        </div>
+        </div>}
       </div>
       <AddNewProject projectId={projectId} />
     </>
