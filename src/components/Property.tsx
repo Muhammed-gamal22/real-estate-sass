@@ -7,7 +7,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { deleteData } from '@/services/services';
 
 
-const Property = (prop: PropertyType) => {
+const Property = (prop: PropertyType, isLatestProperties?: boolean) => {
   const statusColor: Record<string, string> = {
     "متاح": "bg-success/10 text-success border-success/20",
     "محجوز": "bg-warning/10 text-warning border-warning/20",
@@ -31,7 +31,7 @@ const Property = (prop: PropertyType) => {
           <span className={`px-2.5 py-1 rounded-lg text-xs font-medium border ${statusColor[prop?.property_status]}`}>{prop?.property_status}</span>
           <span className="px-2.5 py-1 rounded-lg text-xs font-medium bg-card/80 backdrop-blur-sm text-foreground">{prop?.property_type}</span>
         </div>
-        <button onClick={() => {
+        {!isLatestProperties && <button onClick={() => {
           setShowMenu(!showMenu)
         }} className="absolute top-3 right-3 w-8 h-8 rounded-lg bg-card/80 backdrop-blur-sm flex items-center justify-center text-muted-foreground hover:text-foreground">
           <MoreVertical className="w-4 h-4" />
@@ -55,7 +55,7 @@ const Property = (prop: PropertyType) => {
               </div>
             )
           }
-        </button>
+        </button>}
 
 
       </div>

@@ -9,6 +9,7 @@ export type PropertyType = {
     property_location_lng: number,
     property_description: string,
     property_beds: number,
+    isLatestProperties?: boolean,
     property_baths: number,
     property_other_type: string,
     property_space: number,
