@@ -7,12 +7,13 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { deleteData } from '@/services/services';
 
 
-const Property = (prop: PropertyType, isLatestProperties?: boolean) => {
+const Property = ({ prop, isLatest }: { prop: PropertyType, isLatest?: boolean }) => {
   const statusColor: Record<string, string> = {
     "متاح": "bg-success/10 text-success border-success/20",
     "محجوز": "bg-warning/10 text-warning border-warning/20",
     "مباع": "bg-destructive/10 text-destructive border-destructive/20",
   };
+
   const [showMenu, setShowMenu] = useState(false);
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -31,7 +32,7 @@ const Property = (prop: PropertyType, isLatestProperties?: boolean) => {
           <span className={`px-2.5 py-1 rounded-lg text-xs font-medium border ${statusColor[prop?.property_status]}`}>{prop?.property_status}</span>
           <span className="px-2.5 py-1 rounded-lg text-xs font-medium bg-card/80 backdrop-blur-sm text-foreground">{prop?.property_type}</span>
         </div>
-        {!isLatestProperties && <button onClick={() => {
+        <button onClick={() => {
           setShowMenu(!showMenu)
         }} className="absolute top-3 right-3 w-8 h-8 rounded-lg bg-card/80 backdrop-blur-sm flex items-center justify-center text-muted-foreground hover:text-foreground">
           <MoreVertical className="w-4 h-4" />
@@ -40,11 +41,11 @@ const Property = (prop: PropertyType, isLatestProperties?: boolean) => {
               <div className="absolute   top-8 right-6 w-full h-full z-[9999999]">
                 <div className="bg-white p-2 inline-block text-right w-[200px] rounded-lg">
                   <button onClick={() => {
-                    navigate(`${prop?._id}`)
+                    navigate(`${isLatest ? "properties/" : ""}${prop?._id}`)
                     setShowMenu(false)
                   }} className="w-full hover:bg-primary hover:text-white rounded-md p-2 text-right">عرض</button>
                   <button onClick={() => {
-                    navigate(`${prop?._id}/edit`)
+                    navigate(`${isLatest ? "properties/" : ""}${prop?._id}/edit`)
                     setShowMenu(false)
                   }} className="w-full hover:bg-primary hover:text-white rounded-md p-2 text-right">تعديل</button>
                   <button onClick={() => {
@@ -55,7 +56,7 @@ const Property = (prop: PropertyType, isLatestProperties?: boolean) => {
               </div>
             )
           }
-        </button>}
+        </button>
 
 
       </div>

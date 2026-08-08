@@ -9,7 +9,9 @@
     "scripts": {
         "test": "echo \"Error: no test specified\" && exit 1",
         "start": "nodemon server.js",
-        "seed": "node seed/createAdmin.js"
+        "seed": "node seed/createAdmin.js",
+        "seed:projectType": "node seed/createProjectType.js",
+        "seed:unitType": "node seed/createUnitType.js"
     },
     "dependencies": {
         "bcryptjs": "^3.0.3",

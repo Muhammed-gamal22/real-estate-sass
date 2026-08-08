@@ -1,8 +1,9 @@
 const mongoose = require("mongoose");
-const Project = require("../models/Project");
+const Project = require("../models/Project/Project");
 const AppError = require("../utils/appError");
-const Unit = require("../models/Unit");
+const Unit = require("../models/Unit/Unit");
 const catchAsync = require("../utils/catchAsync");
+const ProjectType = require("../models/Project/ProjectType");
 
 exports.createProject = catchAsync(async (req, res, next) => {
   const newProject = await Project.create({
@@ -37,6 +38,7 @@ exports.getAllProjects = catchAsync(async (req, res, next) => {
         company_id: companyObjectId,
       },
     },
+
     {
       $lookup: {
         from: "units",
@@ -45,17 +47,43 @@ exports.getAllProjects = catchAsync(async (req, res, next) => {
         as: "units",
       },
     },
+
+    {
+      $lookup: {
+        from: "projecttypes",
+        localField: "project_type",
+        foreignField: "_id",
+        as: "project_type",
+      },
+    },
+    {
+      $unwind: {
+        path: "$project_type",
+        preserveNullAndEmptyArrays: true,
+      },
+    },
+
+    {
+      $sort: {
+        createdAt: -1,
+      },
+    },
+
     {
       $project: {
         project_name: 1,
         project_status: 1,
+        project_type: 1,
         project_location: 1,
         project_start_date: 1,
         project_delivery_date: 1,
         project_manager: 1,
+        createdAt: 1,
+
         totalUnits: {
           $size: "$units",
         },
+
         soldUnits: {
           $size: {
             $filter: {
@@ -67,11 +95,13 @@ exports.getAllProjects = catchAsync(async (req, res, next) => {
             },
           },
         },
+
         totalPrice: {
           $sum: "$units.unit_price",
         },
       },
     },
+
     {
       $addFields: {
         progress: {
@@ -93,7 +123,15 @@ exports.getAllProjects = catchAsync(async (req, res, next) => {
         },
       },
     },
-  ]).sort({ createdAt: -1 }).skip(skip).limit(limit);
+
+    {
+      $skip: skip,
+    },
+
+    {
+      $limit: limit,
+    },
+  ]);
   if (skip >= allProjects) {
     return res.status(200).json({
       status: "success",
@@ -211,5 +249,12 @@ exports.updateProject = catchAsync(async (req, res, next) => {
   res.status(200).json({
     status: "success",
     project,
+  });
+});
+exports.getProjectTypes = catchAsync(async (req, res, next) => {
+  const projectTypes = await ProjectType.find();
+  res.status(200).json({
+    status: "success",
+    projectTypes,
   });
 });

@@ -43,7 +43,7 @@ const EditProperty = () => {
   })) || []
   const { data: resData } = useQuery({
     queryKey: ["property", propertyId],
-    queryFn: () => getData(`/properties/${propertyId}`)
+    queryFn: () => getData(`/properties/${propertyId}`),
   })
   const { mutateAsync: deletePropertyImage } = useMutation({
     mutationFn: (body: { property_id: string, public_id: string }) => patchData(`/properties/images`, body),
@@ -70,22 +70,22 @@ const EditProperty = () => {
 
 
   useEffect(() => {
-    if (property?._id) {
-      methods.reset({
-        property_name: property.property_name,
-        property_location: property.property_location,
-        property_type: property.property_type,
-        property_status: property.property_status,
-        property_location_lat: property.property_location_lat,
-        property_location_lng: property.property_location_lng,
-        property_description: property.property_description,
-        property_beds: property.property_beds,
-        property_baths: property.property_baths,
-        property_space: property.property_space,
-        property_price: property.property_price,
-        property_photos: undefined,
-      });
-    }
+    if (!property?._id) return;
+
+    methods.reset({
+      property_name: property.property_name ?? "",
+      property_location: property.property_location ?? "",
+      property_type: property.property_type ?? "",
+      property_status: property.property_status ?? "",
+      property_location_lat: property.property_location_lat ?? 0,
+      property_location_lng: property.property_location_lng ?? 0,
+      property_description: property.property_description ?? "",
+      property_beds: property.property_beds ?? 0,
+      property_baths: property.property_baths ?? 0,
+      property_space: property.property_space ?? 0,
+      property_price: property.property_price ?? 0,
+      property_photos: undefined,
+    });
   }, [property, methods]);
 
 

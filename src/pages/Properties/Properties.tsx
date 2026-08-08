@@ -65,7 +65,7 @@ const Properties = () => {
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
           >
             {properties?.map((prop) => (
-              <Property key={prop?._id} {...prop} />
+              <Property key={prop?._id} prop={prop} />
             ))}
           </div>
           <div className="flex p-2 gap-3 items-center">

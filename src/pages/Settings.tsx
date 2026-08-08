@@ -14,10 +14,11 @@ import CustomInput from "@/customs/Input";
 import { FormProvider, useForm } from "react-hook-form";
 import SettingsCardLayout from "@/Layouts/SettingsCardLayout";
 import GeneralContent from "@/components/SettingsTabs/GeneralContent";
+import SecurityContent from "@/components/SettingsTabs/SecurityContent";
 const TABS = [
   { label: "معلومات الشركة", icon: Building2 },
   // { label: "الإشعارات", icon: Bell },
-  // { label: "الأمان", icon: Shield },
+  { label: "الأمان", icon: Shield },
   // { label: "المظهر", icon: Palette },
 ]
 const Settings = () => {
@@ -36,17 +37,20 @@ const Settings = () => {
       </div>
 
       <Tabs defaultValue="معلومات الشركة" dir="rtl">
-        {/* <TabsList className="flex-wrap">
+        <TabsList className="flex-wrap">
           {TABS.map((tab) => (
             <TabsTrigger key={tab.label} value={tab.label} className="gap-2">
               <tab.icon className="w-4 h-4" />
               {tab.label}
             </TabsTrigger>
           ))}
-        </TabsList> */}
+        </TabsList>
 
         <TabsContent value="معلومات الشركة">
           <GeneralContent />
+        </TabsContent>
+        <TabsContent value="الأمان">
+          <SecurityContent />
         </TabsContent>
         {/* 
         <TabsContent value="الإشعارات">

@@ -11,7 +11,7 @@ const propertySchema = new mongoose.Schema({
     },
     property_type: {
         type: String,
-        required: [true, "property type is required"]
+        required: [true, "property type is required"],
     },
     property_status: {
         type: String,

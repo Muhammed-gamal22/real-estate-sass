@@ -35,6 +35,7 @@ const Project = ({ project, setProjectId }: { project: ProjectType, setProjectId
             })
         }
     })
+    console.log(project)
     return (
         <div key={project._id} className="glass-card rounded-xl p-5 hover:shadow-md transition-shadow cursor-pointer">
             <div className="flex items-start justify-between mb-3">
@@ -48,6 +49,10 @@ const Project = ({ project, setProjectId }: { project: ProjectType, setProjectId
                 <div className="flex justify-center items-center gap-2">
                     <span className={`px-2.5 py-1 rounded-lg text-xs font-medium border ${statusColor[project.project_status]}`}>
                         {project.project_status}
+                    </span>
+
+                    <span className={`px-2.5 py-1 rounded-lg text-xs font-medium border `}>
+                        {project?.project_type?.label}
                     </span>
                     <div className="relative">
 

@@ -54,15 +54,15 @@ const AddPropertyModal = () => {
       "property_other_type": "",
     },
   });
-  const onSubmit = async (data: PropertyType) => {
+  const onSubmit = async (data: any) => {
     const formData = new FormData();
     formData.append("property_name", data.property_name);
     formData.append("property_location", data.property_location);
-    const property_type =
-      data.property_type === "أخرى"
-        ? data.property_other_type
-        : data.property_type;
-    formData.append("property_type", property_type);
+    if (data.property_type === "أخرى") {
+      formData.append("property_type", data.property_other_type);
+    } else {
+      formData.append("property_type", data.property_type);
+    }
     formData.append(
       "property_location_lat",
       data.property_location_lat.toString()
@@ -101,16 +101,17 @@ const AddPropertyModal = () => {
             <DialogDescription dir="rtl">
               <div dir='rtl' className="space-y-6  mt-4">
                 <CustomInput name="property_name" placeholder="إسم العقار" rules={{ required: "هذا الحقل مطلوب" }} />
-                <CustomInput name="property_location" placeholder="إسم الحى" rules={{ required: "هذا الحقل مطلوب" }} />
+                <CustomInput name="property_location" placeholder="الموقع" rules={{ required: "هذا الحقل مطلوب" }} />
                 <div className='flex flex-col gap-2'>
                   <Label>نوع العقار</Label>
                   <SelectBox
-                    options={propertyTypes?.map((type: any) => ({ value: type, label: type }))}
+                    options={propertyTypes?.map((item: string) => ({ value: item, label: item }))}
                     name='property_type'
                     placeholder="نوع العقار"
                     rules={{ required: "هذا الحقل مطلوب" }} />
 
                 </div>
+
                 {methods.watch("property_type") === "أخرى" && <CustomInput name="property_other_type" placeholder={"ادخل النوع  (أخرى)"} rules={{ required: "هذا الحقل مطلوب" }} />}
                 <CustomInput name="property_description" placeholder="وصف العقار" rules={{ required: "هذا الحقل مطلوب" }} />
                 <SelectBox options={propertyStatusOptions || []} name="property_status" placeholder="حالة العقار" rules={{ required: "هذا الحقل مطلوب" }} />
@@ -140,10 +141,6 @@ const AddPropertyModal = () => {
                       for (const file of files) {
                         if (!file.type.startsWith("image/")) {
                           return "يجب أن تكون الملفات صور فقط";
-                        }
-
-                        if (file.size > 2 * 1024 * 1024) {
-                          return "حجم الصورة يجب أن يكون أقل من 2MB";
                         }
                       }
 

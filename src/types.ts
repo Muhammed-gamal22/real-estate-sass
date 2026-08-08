@@ -9,8 +9,8 @@ export type PropertyType = {
     property_location_lng: number,
     property_description: string,
     property_beds: number,
-    isLatestProperties?: boolean,
     property_baths: number,
+    isLatest?: boolean,
     property_other_type: string,
     property_space: number,
     property_price: number,
@@ -43,6 +43,10 @@ export interface ProjectType {
     soldUnits: number,
     progress: number,
     totalPrice: number,
+    project_type: {
+        _id: string,
+        label: string
+    },
     project: ProjectType
 }
 export interface UnitType {
@@ -94,4 +98,9 @@ export interface ProfileType {
     akar_number?: string;
     client_number?: string;
     created_at?: string;
+}
+export interface ChangePasswordFormValues {
+    current_password: string,
+    new_password: string,
+    confirm_new_password: string
 }

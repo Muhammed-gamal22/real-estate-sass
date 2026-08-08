@@ -10,6 +10,8 @@ import { toast } from "sonner"
 const GeneralContent = () => {
     const { data: resData } = useQuery({
         queryKey: ["profile"],
+        staleTime: Infinity,
+        gcTime: Infinity,
         queryFn: () => getData(`/profile`),
     })
 

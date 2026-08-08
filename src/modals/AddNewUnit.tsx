@@ -22,7 +22,6 @@ const AddNewUnit = ({
   const { isOpenUnitModal, closeUnitModal } = useModalStore();
   const queryClient = useQueryClient();
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-
   const methods = useForm<UnitType>({
     mode: "onChange",
     defaultValues: {
@@ -34,7 +33,17 @@ const AddNewUnit = ({
       unit_price: "",
     },
   });
-
+  const { data: unitTypesDataRes } = useQuery({
+    queryKey: ["units-types", methods.watch("project_name")],
+    queryFn: () => getData("units/get-unit-types", {
+      project_name: methods.watch("project_name")
+    }),
+  });
+  // console.log(unitTypesDataRes)
+  const unitTypes = unitTypesDataRes?.unitTypes?.map((unitType: any) => ({
+    label: unitType.label,
+    value: unitType._id,
+  })) || []
   const { data: projectsNamesRes } = useQuery({
     queryKey: ["projectNames"],
     queryFn: () => getData("units/get-project-names"),
@@ -125,6 +134,9 @@ const AddNewUnit = ({
 
   const isSubmitting = isPendingAdd || isPendingUpdate;
 
+
+
+
   return (
     <ModalLayout
       open={isOpenUnitModal}
@@ -203,11 +215,15 @@ const AddNewUnit = ({
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                      <CustomInput
-                        name="unit_type"
-                        placeholder="نوع الوحدة *"
-                        rules={{ required: "هذا الحقل مطلوب" }}
-                      />
+                      {methods.watch("project_name") && <div className="flex flex-col gap-1">
+                        <label className="text-sm font-medium">نوع الوحدة *</label>
+                        <SelectBox
+                          name="unit_type"
+                          options={unitTypes}
+                          placeholder="نوع الوحدة"
+                          rules={{ required: "هذا الحقل مطلوب" }}
+                        />
+                      </div>}
                       <CustomInput
                         type="number"
                         name="unit_space"

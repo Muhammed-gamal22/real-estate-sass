@@ -1,3 +1,4 @@
+import CustomLoader from "@/customs/CustomLoader";
 import { getData } from "@/services/services";
 import { useQuery } from "@tanstack/react-query";
 import { Building2, Users, Home, FolderKanban, TrendingUp, TrendingDown } from "lucide-react";
@@ -44,35 +45,38 @@ const StatsGrid = () => {
   })
   const { CARD_STATISTICS = [] } = res || {};
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-      {CARD_STATISTICS.map((card_statics) => <div key={card_statics._id}>
-        <div
-          key={card_statics?.title}
-          className="glass-card rounded-xl p-5 animate-fade-in"
-        >
-          <div className="flex items-start justify-between">
-            <div>
-              <p className="text-sm text-muted-foreground mb-1">{card_statics?.title}</p>
-              <p className="text-3xl font-heading font-bold text-foreground">{card_statics?.count}</p>
-            </div>
+    <>
+      {isLoading ? <CustomLoader text="جاري تحميل الاحصائيات" /> :
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {CARD_STATISTICS.map((card_statics) => <div key={card_statics._id}>
+            <div
+              key={card_statics?.title}
+              className="glass-card rounded-xl p-5 animate-fade-in"
+            >
+              <div className="flex items-start justify-between">
+                <div>
+                  <p className="text-sm text-muted-foreground mb-1">{card_statics?.title}</p>
+                  <p className="text-3xl font-heading font-bold text-foreground">{card_statics?.count}</p>
+                </div>
 
-            <div className={`w-12 h-12 rounded-xl 
+                <div className={`w-12 h-12 rounded-xl 
               ${card_statics.title === "إجمالي العقارات" && "bg-gradient-to-br from-blue-500 to-blue-700"}
               ${card_statics.title === "العملاء المحتملين" && "bg-gradient-to-br from-amber-500 to-amber-700"}
               ${card_statics.title === "الوحدات المباعة" && "bg-gradient-to-br from-green-500 to-green-700"}
               ${card_statics.title === "المشاريع النشطة" && "bg-gradient-to-br from-purple-500 to-purple-700"}
               flex items-center justify-center`}>
-              {card_statics.title === "إجمالي العقارات" && <Building2 className="w-6 h-6 text-primary-foreground" />}
-              {card_statics.title === "العملاء المحتملين" && <Users className="w-6 h-6 text-primary-foreground" />}
-              {card_statics.title === "الوحدات المباعة" && <Home className="w-6 h-6 text-primary-foreground" />}
-              {card_statics.title === "المشاريع النشطة" && <FolderKanban className="w-6 h-6 text-primary-foreground" />}
+                  {card_statics.title === "إجمالي العقارات" && <Building2 className="w-6 h-6 text-primary-foreground" />}
+                  {card_statics.title === "العملاء المحتملين" && <Users className="w-6 h-6 text-primary-foreground" />}
+                  {card_statics.title === "الوحدات المباعة" && <Home className="w-6 h-6 text-primary-foreground" />}
+                  {card_statics.title === "المشاريع النشطة" && <FolderKanban className="w-6 h-6 text-primary-foreground" />}
+                </div>
+              </div>
+
             </div>
-          </div>
 
+          </div>)}
         </div>
-
-      </div>)}
-    </div>
+      }</>
   );
 };
 

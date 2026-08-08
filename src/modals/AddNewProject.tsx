@@ -13,6 +13,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { getData, patchData, postData } from '@/services/services'
 import { ProjectType } from '@/types'
 import { useEffect } from 'react'
+import { Label } from '@radix-ui/react-label'
 
 const AddNewProject = ({ projectId }: { projectId: string }) => {
   const queryClient = useQueryClient()
@@ -21,8 +22,16 @@ const AddNewProject = ({ projectId }: { projectId: string }) => {
     queryKey: ["project-status"],
     queryFn: () => getData("projects/status"),
   })
+  const { data: projectTypesData } = useQuery({
+    queryKey: ["project-types"],
+    queryFn: () => getData("projects/project-types"),
+  })
+  const PROJECT_TYPES = projectTypesData?.projectTypes?.map((item: { _id: string, label: string }) => ({
+    value: item._id,
+    label: item.label
+  }))
 
-  const { mutate, isPending } = useMutation({
+  const { mutate } = useMutation({
     mutationFn: (data: any) => postData("projects", data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["projects"] })
@@ -51,11 +60,13 @@ const AddNewProject = ({ projectId }: { projectId: string }) => {
     value: item,
     label: item
   }))
+  console.log(PROJECT_TYPES)
   const methods = useForm({
     mode: "onChange",
     defaultValues: {
       "project_name": "",
       "project_location": "",
+      "project_type": "",
       "project_delivery_date": "",
       "project_start_date": "",
       "location_lat": 0,
@@ -110,6 +121,10 @@ const AddNewProject = ({ projectId }: { projectId: string }) => {
             <DialogDescription dir="rtl">
               <div dir='rtl' className="space-y-6  mt-4">
                 <CustomInput name="project_name" placeholder="إسم المشروع" rules={{ required: "هذا الحقل مطلوب" }} />
+                <div className='flex w-full  flex-col gap-2'>
+                  <Label>نوع المشروع</Label>
+                  <SelectBox name="project_type" placeholder="نوع المشروع" options={PROJECT_TYPES} rules={{ required: "هذا الحقل مطلوب" }} />
+                </div>
                 <div className='flex w-full  items-center gap-3'>
                   <div className='flex w-full flex-col gap-2'>
                     <label>حالة المشروع</label>

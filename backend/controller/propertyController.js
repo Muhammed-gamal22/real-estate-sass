@@ -1,8 +1,8 @@
-const Property = require("../models/Property")
+const Property = require("../models/Property/Property")
 const catchAsync = require("../utils/catchAsync")
 const sharp = require("sharp");
 const uploadToCloudinary = require("../utils/uploadToCloudinary.js");
-const cloudinary = require("../utils/cloudinary.js")
+const cloudinary = require("../utils/cloudinary.js");
 
 exports.createProperty = catchAsync(async (req, res) => {
     const property = await Property.create({
@@ -67,7 +67,7 @@ exports.getAllProperties = catchAsync(async (req, res) => {
             $options: "i",
         };
     }
-    const properties = await Property.find(queryObj).sort({ createdAt: -1 }).skip(skip).limit(limit);
+    const properties = await Property.find(queryObj).sort({ createdAt: -1 }).skip(skip).limit(limit)
     const allProperties = await Property.countDocuments(queryObj)
     const allCompanyProperties = await Property.countDocuments({
         company_id: req.companyUser?.company_id,
@@ -111,8 +111,19 @@ exports.getPropertyById = catchAsync(async (req, res) => {
     })
 })
 
+
+exports.createPropertyType = catchAsync(async (req, res) => {
+    const propertyType = await PropertyType.create({
+        name: req.body.name,
+        company_id: req.companyUser?.company_id
+    })
+    res.status(201).json({
+        status: "success",
+        data: propertyType
+    })
+})
 exports.getPropertyTypes = catchAsync(async (req, res) => {
-    const propertyTypes = ["شقق", "فلل", "أراضي", "مكاتب", "أخرى"];
+    const propertyTypes = ["سكنى", "تجاري", "إداري", "صناعي", "أراضي", "فندقي", "أخرى"]
     res.status(200).json({
         status: "success",
         propertyTypes

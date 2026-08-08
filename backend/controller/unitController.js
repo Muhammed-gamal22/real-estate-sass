@@ -1,7 +1,9 @@
 const mongoose = require("mongoose");
-const Project = require("../models/Project");
-const Unit = require("../models/Unit");
+const Project = require("../models/Project/Project");
+const Unit = require("../models/Unit/Unit");
 const catchAsync = require("../utils/catchAsync");
+const UnitType = require("../models/Unit/UnitType");
+const AppError = require("../utils/appError");
 
 exports.addUnit = catchAsync(async (req, res, next) => {
   const count_documents =
@@ -64,7 +66,7 @@ exports.getAllUnits = catchAsync(async (req, res, next) => {
     .sort({ createdAt: -1, _id: -1 })
     .skip(skip)
     .limit(limit)
-    .select("-__v");
+    .select("-__v").populate("unit_type");
 
   const allUnits = await Unit.countDocuments(queryObj);
   const totalPages = Math.ceil(allUnits / limit) || 1;
@@ -114,25 +116,19 @@ exports.getSingleUnit = catchAsync(async (req, res, next) => {
 
 exports.updateUnit = catchAsync(async (req, res, next) => {
   const { id } = req.params;
-
   const oldUnit = await Unit.findOne({
     _id: id,
     company_id: req.companyUser.company_id,
   });
-
   if (!oldUnit) {
     return next(new AppError("Unit not found", 404));
   }
-
-  // أول مرة تتحول إلى مباع
   if (
     oldUnit.unit_status !== "مباع" &&
     req.body.unit_status === "مباع"
   ) {
     req.body.sold_at = req.body.sold_at || new Date();
   }
-
-  // رجعت من مباع إلى أي حالة أخرى
   if (req.body.unit_status && req.body.unit_status !== "مباع") {
     req.body.sold_at = undefined;
   }
@@ -198,5 +194,25 @@ exports.getUnitStatics = catchAsync(async (req, res, next) => {
   res.status(200).json({
     status: "success",
     unitStatics,
+  });
+});
+exports.getUnitTypes = catchAsync(async (req, res, next) => {
+
+  const project = await Project.findOne({
+    project_name: req.query.project_name,
+    company_id: req.companyUser.company_id,
+  }).select("project_type")
+
+  if (!project) {
+    return next(new AppError("Project not found", 404));
+  }
+
+  const unitTypes = await UnitType.find({
+    project_type: project.project_type,
+  })
+
+  res.status(200).json({
+    status: "success",
+    unitTypes,
   });
 });

@@ -1,6 +1,9 @@
 import { Badge } from "@/components/ui/badge";
+import CustomLoader from "@/customs/CustomLoader";
+import EmptyBox from "@/customs/EmptyBox";
 import { getData } from "@/services/services";
 import { useQuery } from "@tanstack/react-query";
+import { PackageOpen } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 const stageColors: Record<string, string> = {
@@ -12,7 +15,7 @@ const stageColors: Record<string, string> = {
 
 const RecentLeads = () => {
   const navigate = useNavigate()
-  const { data: dataResponse } = useQuery({
+  const { data: dataResponse, isLoading, isError } = useQuery({
     queryKey: ["latest_clients"],
     queryFn: () => getData("/dashboard/latest_clients")
   })
@@ -21,7 +24,11 @@ const RecentLeads = () => {
     navigate("leads")
   }
   return (
-    <div className="glass-card rounded-xl p-5 animate-fade-in" style={{ animationDelay: "600ms" }}>
+    isLoading ? <div className="glass-card rounded-xl p-5 animate-fade-in" style={{ animationDelay: "600ms" }}>
+      <CustomLoader text="جارى تحميل العملاء المحتملين" />
+    </div> : latestClients.length === 0 && !isLoading && !isError ? <div className='lg:col-span-2' >
+      <EmptyBox title="لا يوجد عملاء" icon={<PackageOpen className="w-10 h-10 text-muted-foreground/50" />} />
+    </div> : (!isError && latestClients && latestClients.length > 0) && <div className="glass-card rounded-xl p-5 animate-fade-in" style={{ animationDelay: "600ms" }}>
       <div className="flex items-center justify-between mb-4">
         <h3 className="font-heading font-semibold text-lg text-foreground">أحدث العملاء المحتملين</h3>
         <button onClick={handleViewAllClients} className="text-sm text-primary font-medium hover:underline">عرض الكل</button>

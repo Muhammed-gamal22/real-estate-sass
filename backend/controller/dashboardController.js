@@ -1,8 +1,8 @@
-const Property = require("../models/Property");
+const Property = require("../models/Property/Property");
 const catchAsync = require("../utils/catchAsync");
 const Client = require("../models/Client");
-const Unit = require("../models/Unit");
-const Project = require("../models/Project");
+const Unit = require("../models/Unit/Unit");
+const Project = require("../models/Project/Project");
 const mongoose = require("mongoose");
 exports.getDashboardCardStatistics = catchAsync(async (req, res) => {
     const propertiesCount = await Property.countDocuments({ company_id: req.companyUser.company_id })
@@ -94,81 +94,71 @@ exports.getMonthlySalesAndCLients = catchAsync(async (req, res) => {
         result,
     });
 })
-exports.getPropertyTypesStatics = catchAsync(
-    async (req, res) => {
-        const companyId =
-            new mongoose.Types.ObjectId(
-                req.companyUser.company_id,
-            );
+exports.getPropertyTypesStatics = catchAsync(async (req, res) => {
+    const companyId = new mongoose.Types.ObjectId(
+        req.companyUser.company_id
+    );
 
-        const totalProperties =
-            await Property.countDocuments({
+    const totalProperties = await Property.countDocuments({
+        company_id: companyId,
+    });
+
+    const propertyTypesStatics = await Property.aggregate([
+        {
+            $match: {
                 company_id: companyId,
-            });
-
-        const propertyTypesStatics =
-            await Property.aggregate([
-                {
-                    $match: {
-                        company_id: companyId,
-                    },
+            },
+        },
+        {
+            $group: {
+                _id: "$property_type",
+                count: { $sum: 1 },
+            },
+        },
+        {
+            $project: {
+                _id: 0,
+                title: {
+                    $ifNull: ["$_id", "غير معروف"],
                 },
-                {
-                    $group: {
-                        _id: "$property_type",
-                        count: {
-                            $sum: 1,
-                        },
-                    },
-                },
-                {
-                    $project: {
-                        _id: 0,
-                        title: "$_id",
-                        count: 1,
-                        percentage: {
-                            $cond: [
+                count: 1,
+                percentage: {
+                    $cond: [
+                        { $gt: [totalProperties, 0] },
+                        {
+                            $round: [
                                 {
-                                    $gt: [
-                                        totalProperties,
-                                        0,
-                                    ],
-                                },
-                                {
-                                    $round: [
+                                    $multiply: [
                                         {
-                                            $multiply: [
-                                                {
-                                                    $divide: [
-                                                        "$count",
-                                                        totalProperties,
-                                                    ],
-                                                },
-                                                100,
+                                            $divide: [
+                                                "$count",
+                                                totalProperties,
                                             ],
                                         },
-                                        2,
+                                        100,
                                     ],
                                 },
-                                0,
+                                2,
                             ],
                         },
-                    },
+                        0,
+                    ],
                 },
-                {
-                    $sort: {
-                        title: 1,
-                    },
-                },
-            ]);
+            },
+        },
+        {
+            $sort: {
+                title: 1,
+            },
+        },
+    ]);
 
-        return res.status(200).json({
-            status: "success",
-            totalProperties,
-            propertyTypesStatics,
-        });
-    },
-);
+    return res.status(200).json({
+        status: "success",
+        totalProperties,
+        propertyTypesStatics,
+    });
+});
 
 exports.getLatestClients = catchAsync(
     async (req, res) => {

@@ -7,6 +7,11 @@ const projectSchema = new mongoose.Schema(
       ref: "CompanyUser",
       required: [true, "معرف الشركة مطلوب"],
     },
+    project_type: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "ProjectType",
+      required: [true, "نوع المشروع مطلوب"],
+    },
     project_name: {
       type: String,
       required: [true, "اسم المشروع مطلوب"],

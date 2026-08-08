@@ -8,6 +8,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { deleteData, getData } from "@/services/services";
 import { useModalStore } from "@/store/models/model-store";
 import AddNewUnit from "@/modals/AddNewUnit";
+import { Cell } from "recharts";
 
 const statusColor: Record<string, string> = {
   متاح: "bg-success/10 text-success border-success/20",
@@ -75,6 +76,7 @@ const Units = () => {
     setStatus(val);
     setPageIndex(0);
   };
+  console.log(units)
 
   const columns = [
     {
@@ -90,7 +92,7 @@ const Units = () => {
       header: "المشروع",
     },
     {
-      accessorKey: "unit_type",
+      accessorKey: "unit_type.label",
       header: "النوع",
     },
     {
