@@ -12,7 +12,7 @@ import useSettingsStore from '@/store/models/settings-store';
 
 const HomeLayout = () => {
     const form = useForm<WebsiteSettingsType>();
-    const {  setHeroFile } = useSettingsStore()
+    const { setHeroFile } = useSettingsStore()
     const {
         data: resData,
     } = useQuery({
@@ -62,11 +62,11 @@ const HomeLayout = () => {
                 </div>
 
                 <ImageUploadBox
-                    label="صورة خلفية Hero"
+                    label="صورة خلفية Home"
                     currentUrl={
                         settings?.hero
                             ?.background_image
-                            ?.url
+                            ?.url || "/hero-villa.jpg"
                     }
                     onUpload={(file) =>
                         setHeroFile(file)

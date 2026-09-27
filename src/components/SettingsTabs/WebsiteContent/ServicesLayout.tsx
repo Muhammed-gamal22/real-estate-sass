@@ -3,10 +3,11 @@ import SettingsCardLayout from '@/Layouts/SettingsCardLayout'
 import React from 'react'
 import { Controller, useFieldArray, UseFormReturn } from 'react-hook-form';
 import { WebsiteSettingsType } from '@/types';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@radix-ui/react-select';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import ServiceFeatures from '../ServiceFeatures';
 import { realEstateIcons } from '@/constants';
 import { Plus, Trash2 } from 'lucide-react';
+import { Label } from '@/components/ui/label';
 
 
 const ServicesLayout = ({ form }: { form: UseFormReturn<WebsiteSettingsType, any, any> }) => {
@@ -25,9 +26,6 @@ const ServicesLayout = ({ form }: { form: UseFormReturn<WebsiteSettingsType, any
             cardTitle="خدمات الموقع (Services)"
         >
             <div className="space-y-6">
-
-                {/* Services Section Info */}
-
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <CustomInput
                         name="services.title"
@@ -45,9 +43,6 @@ const ServicesLayout = ({ form }: { form: UseFormReturn<WebsiteSettingsType, any
                         }}
                     />
                 </div>
-
-                {/* Services */}
-
                 {serviceFields.map(
                     (
                         service,
@@ -57,13 +52,10 @@ const ServicesLayout = ({ form }: { form: UseFormReturn<WebsiteSettingsType, any
                             key={service.id}
                             className="rounded-xl border p-4 space-y-5"
                         >
-                            {/* Service Header */}
-
                             <div className="flex items-center justify-between">
                                 <h3 className="font-semibold">
                                     الخدمة{" "}
-                                    {serviceIndex +
-                                        1}
+                                    {serviceIndex + 1}
                                 </h3>
 
                                 <button
@@ -78,13 +70,7 @@ const ServicesLayout = ({ form }: { form: UseFormReturn<WebsiteSettingsType, any
                                     <Trash2 className="w-4 h-4" />
                                 </button>
                             </div>
-
-                            {/* Service Info */}
-
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-
-                                {/* Service Title */}
-
                                 <CustomInput
                                     name={`services.items.${serviceIndex}.title`}
                                     placeholder="اسم الخدمة"
@@ -93,9 +79,6 @@ const ServicesLayout = ({ form }: { form: UseFormReturn<WebsiteSettingsType, any
                                             true,
                                     }}
                                 />
-
-                                {/* Service Icon */}
-
                                 <Controller
                                     name={`services.items.${serviceIndex}.icon`}
                                     control={
@@ -104,51 +87,52 @@ const ServicesLayout = ({ form }: { form: UseFormReturn<WebsiteSettingsType, any
                                     render={({
                                         field,
                                     }) => (
-                                        <Select
-                                            value={
-                                                field.value ||
-                                                ""
-                                            }
-                                            onValueChange={
-                                                field.onChange
-                                            }
-                                        >
-                                            <SelectTrigger>
-                                                <SelectValue placeholder="اختر أيقونة الخدمة" />
-                                            </SelectTrigger>
+                                        <div className='flex flex-col gap-2'>
+                                            <Label>اختر أيقونة الخدمة</Label>
+                                            <Select
+                                                value={
+                                                    field.value ||
+                                                    ""
+                                                }
+                                                onValueChange={
+                                                    field.onChange
+                                                }
+                                            >
+                                                <SelectTrigger>
+                                                    <SelectValue placeholder="اختر أيقونة الخدمة" />
+                                                </SelectTrigger>
 
-                                            <SelectContent>
-                                                {realEstateIcons.map(
-                                                    ({
-                                                        name,
-                                                        icon: Icon,
-                                                    }) => (
-                                                        <SelectItem
-                                                            key={
-                                                                name
-                                                            }
-                                                            value={
-                                                                name
-                                                            }
-                                                        >
-                                                            <div className="flex items-center gap-2">
-                                                                <Icon className="w-4 h-4" />
+                                                <SelectContent>
+                                                    {realEstateIcons.map(
+                                                        ({
+                                                            name,
+                                                            icon: Icon,
+                                                        }) => (
+                                                            <SelectItem
+                                                                key={
+                                                                    name
+                                                                }
+                                                                value={
+                                                                    name
+                                                                }
+                                                            >
+                                                                <div className="flex items-center gap-2">
+                                                                    <Icon className="w-4 h-4" />
 
-                                                                <span>
-                                                                    {
-                                                                        name
-                                                                    }
-                                                                </span>
-                                                            </div>
-                                                        </SelectItem>
-                                                    )
-                                                )}
-                                            </SelectContent>
-                                        </Select>
+                                                                    <span>
+                                                                        {
+                                                                            name
+                                                                        }
+                                                                    </span>
+                                                                </div>
+                                                            </SelectItem>
+                                                        )
+                                                    )}
+                                                </SelectContent>
+                                            </Select>
+                                        </div>
                                     )}
                                 />
-
-                                {/* Service Description */}
 
                                 <div className="md:col-span-2">
                                     <CustomInput
@@ -161,13 +145,7 @@ const ServicesLayout = ({ form }: { form: UseFormReturn<WebsiteSettingsType, any
                                     />
                                 </div>
                             </div>
-
-                            {/* Features */}
-
                             <ServiceFeatures
-                                realEstateIcons={
-                                    realEstateIcons
-                                }
                                 serviceIndex={
                                     serviceIndex
                                 }
@@ -175,9 +153,6 @@ const ServicesLayout = ({ form }: { form: UseFormReturn<WebsiteSettingsType, any
                         </div>
                     )
                 )}
-
-                {/* Add Service */}
-
                 <button
                     type="button"
                     onClick={() =>

@@ -32,6 +32,8 @@ import {
     TrendingUp,
     ChartNoAxesCombined,
 } from "lucide-react";
+import { features } from "process";
+import { WebsiteSettingsType } from "./types";
 
 
 
@@ -62,3 +64,37 @@ export const realEstateIcons = [
     { name: "TrendingUp", icon: TrendingUp },
     { name: "ChartNoAxesCombined", icon: ChartNoAxesCombined },
 ];
+
+export const items = [
+    {
+        title: "بيع العقارات",
+        description: "تسويق وبيع الفلل والشقق والأراضى مع تقييم سعرى دقيق وجولات معاينة منظّمة.",
+        icon: "Home",
+        features: [
+            { title: "تقييم مجانى للعقار" },
+            { title: "تصوير احترافى وعرض مميز" },
+            { title: "إتمام الإفراغ والتوثيق" }
+        ]
+    },
+    {
+        title: "الإيجار",
+        description: "إيجار سكنى وتجارى بعقود موثّقة، مع مطابقة سريعة بين المالك والمستأجر.",
+        icon: "KeyRound",
+        features: [
+            { title: "عقود إيجار موثّقة" },
+            { title: "تحصيل الإيجار ومتابعته" },
+            { title: "معاينات مرنة" }
+        ]
+    }, {
+        title: "إدارة الأملاك",
+        description: "ندير عقارك بالكامل: الصيانة، التحصيل، المستأجرين والتقارير الشهرية.",
+        icon: "Building2",
+        features: [
+            { title: "صيانة دورية وطارئة" },
+            { title: "تقرير شهرى للمالك" },
+            { title: "متابعة المستأجرين" }
+        ]
+    }
+
+]
+

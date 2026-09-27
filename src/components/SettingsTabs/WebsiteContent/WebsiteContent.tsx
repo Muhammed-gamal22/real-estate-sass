@@ -2,8 +2,6 @@
 import {
     useForm,
     FormProvider,
-    Controller,
-    useFieldArray,
 } from "react-hook-form";
 
 import {
@@ -25,6 +23,7 @@ import ServicesLayout from "./ServicesLayout";
 import AboutLayout from "./AboutLayout";
 import StoryLayout from "./StoryLayout";
 import SocialLayout from "./SocialLayout";
+import { items } from "@/constants";
 // const PRESET_COLORS = [
 //     {
 //         label: "أزرق",
@@ -124,6 +123,7 @@ const WebsiteContent = () => {
 
     const settings: WebsiteSettingsType =
         resData?.websiteSettings || {};
+    console.log(settings.hero)
     const form = useForm<WebsiteSettingsType>({
         defaultValues: {
             colors: {
@@ -133,13 +133,13 @@ const WebsiteContent = () => {
             },
 
             hero: {
-                title: "",
-                subtitle: "",
+                title: "ابحث عن منزل أحلامك بين أفخم العقارات",
+                subtitle: "فلل، شقق، بنتهاوس ومشاريع تطويرية  — مع مستشار عقارى يرافقك خطوة بخطوة.",
             },
 
             about: {
-                title: "",
-                description: "",
+                title: "شركة عقاري للتطوير والتسويق العقارى",
+                description: "نبيع ونؤجر وندير عقارات سكنية وتجارية ونطوّر مشاريع متكاملة.",
             },
 
             social_links: {
@@ -159,29 +159,25 @@ const WebsiteContent = () => {
             },
 
             statistics: {
-                property_for_sale: 0,
-                happy_customer: 0,
-                year_of_experience: 0,
-                good_property_buy: 0,
+                property_for_sale: 4,
+                happy_customer: 200,
+                year_of_experience: 40,
+                good_property_buy: 400,
                 year_of_establishment: 2015,
             },
 
             services: {
-                title: "",
-                description: "",
-                items: [],
+                title: "كل ما تحتاجه عقارياً فى مكان واحد",
+                description: "من البيع والإيجار وإدارة الأملاك، إلى الاستشارة الاستثمارية والتطوير والتمويل — فريقنا بيتابع معك كل خطوة.",
+                items: items,
             },
             story: {
-                title: "",
-                subtitle: "",
-                description: "",
+                title: "18 سنة فى السوق العقارى",
+                subtitle: "بدأنا عام 2008 بمكتب صغير فى الرياض وصفقة واحدة. اليوم صار عندنا محفظة تضم أكثر من 1,200 عقار معروض، ومشاريع تطوير قائمة فى ثلاث مدن، وفريق من المستشارين والمهندسين ومسؤولى إدارة الأملاك.",
+                description: "مبدأنا واحد: العقار الصح للعميل الصح بالسعر الصح — ومتابعة بعد البيع مش بس لحد التوقيع.",
             },
         },
     });
-
-
-
-
     useEffect(() => {
         if (
             settings &&
@@ -195,15 +191,15 @@ const WebsiteContent = () => {
                 },
 
                 hero: {
-                    title: settings.hero?.title || "",
+                    title: settings.hero?.title || "ابحث عن منزل أحلامك بين أفخم العقارات",
                     subtitle:
-                        settings.hero?.subtitle || "",
+                        settings.hero?.subtitle || "فلل، شقق، بنتهاوس ومشاريع تطويرية  — مع مستشار عقارى يرافقك خطوة بخطوة.",
                 },
 
                 about: {
-                    title: settings.about?.title || "",
+                    title: settings.about?.title || "شركة عقاري للتطوير والتسويق العقارى",
                     description:
-                        settings.about?.description || "",
+                        settings.about?.description || "نبيع ونؤجر وندير عقارات سكنية وتجارية ونطوّر مشاريع متكاملة.",
                 },
 
                 social_links:
@@ -212,27 +208,43 @@ const WebsiteContent = () => {
                 contact_info:
                     settings.contact_info || {},
 
-                statistics:
-                    settings.statistics || {},
+                statistics: {
+                    property_for_sale:
+                        settings.statistics?.property_for_sale ?? 4,
+
+                    happy_customer:
+                        settings.statistics?.happy_customer ?? 200,
+
+                    year_of_experience:
+                        settings.statistics?.year_of_experience ?? 40,
+
+                    good_property_buy:
+                        settings.statistics?.good_property_buy ?? 400,
+
+                    year_of_establishment:
+                        settings.statistics?.year_of_establishment ?? 2015,
+                },
 
                 story:
-                    settings.story || {},
+                    settings.story || {
+                        title: "18 سنة فى السوق العقارى",
+                        subtitle: "بدأنا عام 2008 بمكتب صغير فى الرياض وصفقة واحدة. اليوم صار عندنا محفظة تضم أكثر من 1,200 عقار معروض، ومشاريع تطوير قائمة فى ثلاث مدن، وفريق من المستشارين والمهندسين ومسؤولى إدارة الأملاك.",
+                        description: "مبدأنا واحد: العقار الصح للعميل الصح بالسعر الصح — ومتابعة بعد البيع مش بس لحد التوقيع.",
+                    },
                 services: {
                     title:
-                        settings.services?.title || "",
+                        settings.services?.title || "كل ما تحتاجه عقارياً فى مكان واحد",
 
                     description:
-                        settings.services?.description || "",
-
+                        settings.services?.description || "من البيع والإيجار وإدارة الأملاك، إلى الاستشارة الاستثمارية والتطوير والتمويل — فريقنا بيتابع معك كل خطوة.",
                     items:
-                        settings.services?.items || [],
+                        settings.services?.items?.length
+                            ? settings.services.items
+                            : items,
                 },
             });
         }
     }, [resData]);
-
-
-
     const {
         mutate,
         isPending,
@@ -280,8 +292,6 @@ const WebsiteContent = () => {
 
         return res.data;
     };
-
-
     const handleSubmit = async (
         data: WebsiteSettingsType
     ) => {

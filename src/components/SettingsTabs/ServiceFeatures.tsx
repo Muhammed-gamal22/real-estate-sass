@@ -12,10 +12,9 @@ import { WebsiteSettingsType } from "@/types"
 
 const ServiceFeatures = ({
     serviceIndex,
-    realEstateIcons,
 }: {
     serviceIndex: number;
-    realEstateIcons: { name: string; icon: LucideIcon }[];
+    // realEstateIcons: { name: string; icon: LucideIcon }[];
 }) => {
     const { control } = useFormContext<WebsiteSettingsType>();
 

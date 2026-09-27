@@ -24,7 +24,7 @@ const LogoLayout = () => {
                 <ImageUploadBox
                     label="شعار الشركة"
                     currentUrl={
-                        settings?.logo?.url
+                        settings?.logo?.url || "/building-2.png"
                     }
                     onUpload={(file) =>
                         setLogoFile(file)
