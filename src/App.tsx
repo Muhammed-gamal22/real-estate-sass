@@ -35,7 +35,7 @@ const App = () => {
         <BrowserRouter>
           <Routes>
             <Route path="/login/:id" element={isAuthenticated ? <DashboardRedirect /> : <Login />} />
-            <Route path="companies/:id" element={isAuthenticated ? <PagesLayoutWrapper /> : <LoginRedirect />}>
+            <Route path="/companies/:id" element={isAuthenticated ? <PagesLayoutWrapper /> : <LoginRedirect />}>
               <Route index element={<Index />} />
               <Route path="properties" element={<Properties />} />
               <Route path="messages" element={<Messages />} />
