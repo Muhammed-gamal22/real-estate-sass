@@ -3,6 +3,7 @@ import DashboardHeader from '@/components/DashboardHeader'
 import DashboardSidebar from '@/components/DashboardSidebar'
 import { Outlet } from 'react-router-dom'
 
+
 const PagesLayoutWrapper = () => {
   return (
     <div className="min-h-screen  bg-background font-body">

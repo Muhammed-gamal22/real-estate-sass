@@ -1,12 +1,10 @@
 import { Badge } from "@/components/ui/badge";
-
-const leads = [
-  { name: "أحمد محمد", phone: "0501234567", property: "فيلا الرياض - حي النرجس", stage: "جديد", date: "منذ ساعتين" },
-  { name: "سارة العتيبي", phone: "0559876543", property: "شقة جدة - حي الروضة", stage: "متابعة", date: "منذ 5 ساعات" },
-  { name: "خالد الغامدي", phone: "0541112233", property: "أرض الدمام - حي الشاطئ", stage: "تفاوض", date: "أمس" },
-  { name: "نورة السلمان", phone: "0567778899", property: "شقة الرياض - حي العليا", stage: "مغلق", date: "منذ يومين" },
-  { name: "فهد الحربي", phone: "0523334455", property: "فيلا مكة - حي الشوقية", stage: "جديد", date: "منذ 3 أيام" },
-];
+import CustomLoader from "@/customs/CustomLoader";
+import EmptyBox from "@/customs/EmptyBox";
+import { getData } from "@/services/services";
+import { useQuery } from "@tanstack/react-query";
+import { PackageOpen } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const stageColors: Record<string, string> = {
   "جديد": "bg-info/10 text-info border-info/20",
@@ -16,11 +14,24 @@ const stageColors: Record<string, string> = {
 };
 
 const RecentLeads = () => {
+  const navigate = useNavigate()
+  const { data: dataResponse, isLoading, isError } = useQuery({
+    queryKey: ["latest_clients"],
+    queryFn: () => getData("/dashboard/latest_clients")
+  })
+  const latestClients = dataResponse?.latestClients || [];
+  const handleViewAllClients = () => {
+    navigate("leads")
+  }
   return (
-    <div className="glass-card rounded-xl p-5 animate-fade-in" style={{ animationDelay: "600ms" }}>
+    isLoading ? <div className="glass-card rounded-xl p-5 animate-fade-in" style={{ animationDelay: "600ms" }}>
+      <CustomLoader text="جارى تحميل العملاء المحتملين" />
+    </div> : latestClients.length === 0 && !isLoading && !isError ? <div className='lg:col-span-2' >
+      <EmptyBox title="لا يوجد عملاء" icon={<PackageOpen className="w-10 h-10 text-muted-foreground/50" />} />
+    </div> : (!isError && latestClients && latestClients.length > 0) && <div className="glass-card rounded-xl p-5 animate-fade-in" style={{ animationDelay: "600ms" }}>
       <div className="flex items-center justify-between mb-4">
         <h3 className="font-heading font-semibold text-lg text-foreground">أحدث العملاء المحتملين</h3>
-        <button className="text-sm text-primary font-medium hover:underline">عرض الكل</button>
+        <button onClick={handleViewAllClients} className="text-sm text-primary font-medium hover:underline">عرض الكل</button>
       </div>
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
@@ -34,17 +45,17 @@ const RecentLeads = () => {
             </tr>
           </thead>
           <tbody>
-            {leads.map((lead) => (
-              <tr key={lead.phone} className="border-b border-border/50 hover:bg-muted/50 transition-colors">
-                <td className="py-3 px-2 font-medium text-foreground">{lead.name}</td>
-                <td className="py-3 px-2 text-muted-foreground direction-ltr" dir="ltr">{lead.phone}</td>
-                <td className="py-3 px-2 text-muted-foreground">{lead.property}</td>
+            {latestClients?.map((client) => (
+              <tr key={client.client_phone} className="border-b border-border/50 hover:bg-muted/50 transition-colors">
+                <td className="py-3 px-2 font-medium text-foreground">{client.client_name}</td>
+                <td className="py-3 px-2 text-muted-foreground">{client.client_phone}</td>
+                <td className="py-3 px-2 text-muted-foreground">{client.property_interest}</td>
                 <td className="py-3 px-2">
-                  <span className={`inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium border ${stageColors[lead.stage]}`}>
-                    {lead.stage}
+                  <span className={`inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium border ${stageColors[client.stage]}`}>
+                    {client.stage}
                   </span>
                 </td>
-                <td className="py-3 px-2 text-muted-foreground text-xs">{lead.date}</td>
+                <td className="py-3 px-2 text-muted-foreground text-xs">{new Date(client.createdAt).toLocaleDateString()}</td>
               </tr>
             ))}
           </tbody>
