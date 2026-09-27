@@ -16,7 +16,7 @@ const DashboardHeader = () => {
   const { removeToken } = useTokenStore()
   const navigate = useNavigate();
   const { id } = useParams()
-  console.log(profile);
+  const redirect_url = import.meta.env.VITE_REDIRECT_TO
   return (
     <header className="flex items-center justify-between mb-8">
       <div>
@@ -48,7 +48,7 @@ const DashboardHeader = () => {
                 <Edit className="w-4 h-4 shrink-0" />
               </button>
               <button onClick={() => {
-                window.open(`http://localhost:3000/${id}`, "_blank")
+                window.open(`${redirect_url}/${id}`, "_blank")
               }} className="w-full items-center  flex text-xs gap-3 px-1 py-2 rounded-lg hover:text-white hover:bg-primary cursor-pointer  ">
                 <span>الدخول لموقع الشركة العام</span>
                 <Eye className="w-4 h-4 shrink-0" />
